@@ -11,12 +11,12 @@
     han: {
       words:['词组','春天 花朵 小草 阳光 河流 远山 白云 飞鸟','空格或逗号分词，每个词占一行。','词语练习'],
       single:['单字','永天地人山水日月','每字一行，先按上下文判断多音字。','汉字练习'],
-      article:['文章','床前明月光，疑是地上霜。\n举头望明月，低头思故乡。','粘贴文章自动生成拼音，保留标点和分段。','文章注音']
+      article:['文章','雨停了，我和爷爷沿着小河行走。\n经过银行门口时，一只蓝色的纸船从桥下漂了出来。','粘贴文章自动生成拼音，保留标点和分段。','文章注音']
     },
     en: {
       letters:['字母','ABCDEFGHIJKLMNOPQRSTUVWXYZ','每个英文字母占一行，可配对大小写。','字母练习'],
       vocab:['单词','apple banana orange lemon peach grape pear mango','空格或逗号分词，每个单词一行。','单词练习'],
-      paragraph:['段落','The sun is warm. The sky is blue.\nA little bird is singing in the tree.','自动折行，开启「插入空行」可跟写。','英语抄写']
+      paragraph:['段落','After the rain, Grandpa and I walk by the river.\nA blue paper boat floats out from under the bridge.','自动折行，开启「插入空行」可跟写。','英语抄写']
     },
     num: {
       digits:['单个数字','1234567890','每个数字独占一行。','数字练习'],
