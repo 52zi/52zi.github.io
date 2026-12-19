@@ -8,7 +8,7 @@ Choose **English** from the language menu at the top. Switching languages change
 
 To work offline, download and extract the entire project, then open `editor.html` in your browser. Text stays on your device. **Export before closing or reloading the page.** The browser remembers your theme and language, but not your drafts.
 
-## Make three exercises from one passage
+## Make four exercises from one passage
 
 Choose **Chinese → Passage** to open “A Paper Boat After Rain,” or paste your own text. **Finish editing the text before correcting pinyin.** Changing the source recalculates readings in context and clears manual corrections for that draft.
 
@@ -22,6 +22,7 @@ Choose **Chinese → Passage** to open “A Paper Boat After Rain,” or paste y
 | Read aloud | Read along | Pinyin stays with each character across line breaks. Adjust text size, pinyin color and tone marks. |
 | Practice pronunciation | Pinyin only | Pinyin replaces characters with known readings. Numbers and punctuation stay in place. |
 | Take dictation | Grid → Cross → Write characters | Write characters in the cells under the pinyin. Choose **Write pinyin** instead to fill in the lines above the characters. |
+| [Copy a passage](https://52zi.github.io/editor.html?type=copy) | Copywork | Add 0–3 tracing rows and 0–3 blank rows after each line. Trace the first few characters or the entire passage. Poems work too. |
 
 Switching between these layouts keeps your corrections. For one character or word per row with repeated tracing, choose **Characters** or **Words** and enter your text there. Each exercise has its own temporary draft.
 
@@ -44,7 +45,7 @@ Switching between these layouts keeps your corrections. For one character or wor
 
 - **Blank grid:** Choose **Chinese → Words**, click **Clear**, select **Cross** and turn off **Show pinyin**.
 - **Pinyin:** Type `ni3 hao3 lv4` to get `nǐ hǎo lǜ`, or choose **From Chinese** to convert characters.
-- **English:** Enter `ABC` and enable **Pair upper/lowercase** to practice `Aa Bb Cc`. For copywork, choose **Paragraph** and **Add blank rows**.
+- **English:** Enter `ABC` and enable **Pair upper/lowercase** to practice `Aa Bb Cc`. In [Paragraph](https://52zi.github.io/editor.html?type=paragraph), set tracing and blank rows separately.
 - **Numbers:** In **Groups**, separate numbers with spaces, as in `12 34 56`. **Sequence** keeps the order and line breaks you enter.
 
 ## Print or save a PDF

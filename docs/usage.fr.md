@@ -8,7 +8,7 @@ Choisissez **Français** dans le menu des langues en haut de la page. Le changem
 
 Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez `editor.html` dans votre navigateur. Le texte est traité sur votre appareil. **Exportez votre fiche avant de fermer ou de recharger la page.** Le navigateur mémorise la langue et le thème, mais pas les brouillons.
 
-## Un texte, trois exercices
+## Un texte, quatre exercices
 
 Choisissez **Chinois → Texte** pour ouvrir « Le bateau en papier » ou collez votre propre texte. **Terminez la rédaction avant de corriger le pinyin.** Toute modification du texte recalcule la prononciation en contexte et efface les corrections manuelles du brouillon concerné.
 
@@ -22,6 +22,7 @@ Choisissez **Chinois → Texte** pour ouvrir « Le bateau en papier » ou collez
 | Lire à voix haute | Lecture | Le pinyin suit chaque caractère, même en fin de ligne. Réglez la taille du texte, la couleur du pinyin et les tons. |
 | Travailler la prononciation | Pinyin seul | Le pinyin remplace les caractères dont la lecture est connue. Les chiffres et la ponctuation restent visibles. |
 | Faire une dictée | Grille → Croix → Écrire les hanzi | Écrivez les caractères sous le pinyin. Avec **Écrire le pinyin**, les lignes au-dessus des caractères restent vides. |
+| [Recopier un texte](https://52zi.github.io/editor.html?type=copy) | Copie | Ajoutez 0 à 3 lignes à repasser et 0 à 3 lignes vides sous chaque modèle. Repassez le début ou la totalité du texte ou du poème. |
 
 Vous pouvez passer d’une présentation à l’autre sans perdre vos corrections. Pour repasser un caractère ou un mot par ligne, choisissez **Caractères** ou **Mots** et saisissez le contenu. Chaque exercice a son propre brouillon temporaire.
 
@@ -44,7 +45,7 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 
 - **Grille vierge :** dans **Chinois → Mots**, cliquez sur **Effacer**, choisissez **Croix** et désactivez **Afficher le pinyin**.
 - **Pinyin :** saisissez `ni3 hao3 lv4` pour obtenir `nǐ hǎo lǜ` ou choisissez **Depuis le chinois** pour convertir des caractères.
-- **Anglais :** saisissez `ABC` et activez **Majuscules et minuscules** pour obtenir `Aa Bb Cc`. Pour recopier un passage, choisissez **Paragraphe** et **Ajouter des lignes vides**.
+- **Anglais :** saisissez `ABC` et activez **Majuscules et minuscules** pour obtenir `Aa Bb Cc`. Dans [Paragraphe](https://52zi.github.io/editor.html?type=paragraph), réglez séparément les lignes à repasser et les lignes vides.
 - **Chiffres :** dans **Groupes**, séparez les nombres par des espaces, par exemple `12 34 56`. **Suite** conserve l’ordre et les retours à la ligne.
 
 ## Imprimer ou enregistrer au format PDF

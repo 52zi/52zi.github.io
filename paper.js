@@ -64,6 +64,7 @@ const Paper = (() => {
       label.setAttribute('tabindex','0');
       label.setAttribute('aria-label',`${t('校正读音')} ${value}`);
     }
+    return label;
   }
   // 阅读排版中的 x 已按变宽字音对算好。纯拼音模式仍需画出没有拼音的标点等内容。
   function articleText(g, model, row, interactive) {
@@ -80,13 +81,16 @@ const Paper = (() => {
   }
   function squareText(g, model, cell, i, interactive) {
     const {o,pyHeight:h} = model;
+    const copy = o.format === 'copy';
+    const faint = cell.trace || !o.highlight;
     // 上下两层共用同一列中心。writePy 留出空注音区；dictate 只隐藏有注音的汉字。
     const x = (i+.5) * o.size;
     if (h && cell.py && o.study !== 'writePy') {
       const py = Layout.syllable(cell.py, o.tone);
       // 较长的音节（如 zhuāng）最多占列宽的 94%，避免碰到相邻格的读音。
       const fontSize = Math.min(h*.645, o.size*.94 / Layout.width(py,1));
-      reading(g,cell,py,x,h*2/3,fontSize,cell.trace || !o.highlight ? o.traceColor : muted,interactive);
+      const label = reading(g,cell,py,x,h*2/3,fontSize,copy ? o.copyInk : faint ? o.traceColor : muted,interactive);
+      if (copy && faint) label.setAttribute('fill-opacity',o.copyOpacity/100);
     }
     if (o.mode === 'han' && o.study === 'dictate' && cell.py) return;
     if (cell.paths) {
@@ -101,8 +105,9 @@ const Paper = (() => {
     }
     const isLatin = /^[\da-z]$/iu.test(cell.text);
     const size = o.size * (isLatin ? .88 : .72) * o.scale / 100;
-    text(g,cell.text,x,h + o.size*(.5 + o.offset/100) + size*(isLatin ? .36 : .34),size,
-      isLatin ? Layout.latin : fonts[o.font], cell.trace || !o.highlight ? o.traceColor : ink);
+    const glyph = text(g,cell.text,x,h + o.size*(.5 + o.offset/100) + size*(isLatin ? .36 : .34),size,
+      isLatin ? Layout.latin : fonts[o.font], copy ? o.copyInk : faint ? o.traceColor : ink);
+    if (copy && faint) glyph.setAttribute('fill-opacity',o.copyOpacity/100);
   }
 
   /**
@@ -185,6 +190,7 @@ const Paper = (() => {
         ctx.stroke(new Path2D(attr('d')));
       } else {
         ctx.fillStyle = attr('fill');
+        ctx.globalAlpha = Number(attr('fill-opacity') || 1);
         ctx.textAlign = attr('text-anchor') === 'middle' ? 'center' : 'left';
         ctx.translate(Number(attr('x')),Number(attr('y')));
         // 字号放大 100 倍、坐标反向缩小，避免毫米小数直接作为极小的 CSS 字号。

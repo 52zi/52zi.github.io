@@ -1,5 +1,12 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
+  '逐行抄写':['逐行抄寫','Copywork','書き写し'], '课文抄写':['課文抄寫','Copywork','文章の書き写し'],
+  '每行格数':['每行格數','Cells per row','一行のマス数'], '原文样式':['原文樣式','Source text','原文の表示'],
+  '深色范字':['深色範字','Solid model','濃い見本'], '整篇描红':['整篇描紅','Trace all','全文をなぞる'], '开头描红':['開頭描紅','Trace the start','冒頭をなぞる'],
+  '描红前几个字':['描紅前幾個字','Initial characters','冒頭の文字数'], '范字颜色':['範字顏色','Model color','見本の色'], '描红不透明度':['描紅不透明度','Trace opacity','なぞり字の濃さ'],
+  '每行追加描红':['每行追加描紅','Tracing rows','なぞり行数'], '每行追加留白':['每行追加留白','Blank rows','空行数'],
+  '每行原文下方可加描红行和空行，设为 0 即可关闭。':['每行原文下方可加描紅行和空行，設為 0 即可關閉。','Add tracing and blank rows below each line. Set either to 0 to omit it.','原文の各行の下になぞり行や空行を追加します。0 にすると省略できます。'],
+  '纸面空间不足，已减少跟写行。请缩小格子或页边距。':['紙面空間不足，已減少跟寫行。請縮小格子或頁邊距。','Fewer practice rows fit. Reduce the row height or margins.','用紙に収まるよう練習行を減らしました。行の高さか余白を小さくしてください。'],
   '笔顺':['筆順','Strokes','筆順'], '词表':['詞表','Word lists','単語集'], '古诗':['古詩','Poems','漢詩'],
   '笔顺练习':['筆順練習','Stroke order','筆順練習'], '姓名练习':['姓名練習','Name practice','名前の練習'], '古诗练习':['古詩練習','Poetry practice','漢詩の練習'],
   '小学{n}年级':['國小{n}年級','Grade {n}','小学{n}年生'], '选择练习素材':['選擇練習素材','Choose a practice set','練習素材を選択'],
@@ -118,6 +125,13 @@ const pageMessages = {
 
 // 扩展词条：[한국어, Español, Français, Tiếng Việt]。同一行对应上面的同名键。
 const extraMessages = {
+  '逐行抄写':['따라 쓰기','Copiar','Copie','Chép bài'], '课文抄写':['본문 따라 쓰기','Copia del texto','Copie de texte','Chép bài đọc'],
+  '每行格数':['한 줄 칸 수','Casillas por fila','Cases par ligne','Số ô mỗi dòng'], '原文样式':['원문 표시','Texto original','Texte original','Kiểu chữ mẫu'],
+  '深色范字':['진한 본보기','Modelo oscuro','Modèle foncé','Chữ mẫu đậm'], '整篇描红':['전체 따라 쓰기','Repasar todo','Tout repasser','Tô cả bài'], '开头描红':['첫 글자들 따라 쓰기','Repasar el inicio','Repasser le début','Tô phần đầu'],
+  '描红前几个字':['첫 글자 수','Caracteres iniciales','Premiers caractères','Số chữ đầu'], '范字颜色':['본보기 색','Color del modelo','Couleur du modèle','Màu chữ mẫu'], '描红不透明度':['따라 쓰기 불투명도','Opacidad del trazo','Opacité du tracé','Độ đậm chữ tô'],
+  '每行追加描红':['따라 쓸 줄 수','Filas para repasar','Lignes à repasser','Dòng tô thêm'], '每行追加留白':['빈 줄 수','Filas en blanco','Lignes vides','Dòng trống thêm'],
+  '每行原文下方可加描红行和空行，设为 0 即可关闭。':['각 줄 아래에 따라 쓸 줄과 빈 줄을 추가하세요. 0으로 설정하면 생략됩니다.','Añade filas para repasar o en blanco bajo cada línea. Pon 0 para omitirlas.','Ajoutez des lignes à repasser ou des lignes vides sous le modèle. Réglez sur 0 pour les omettre.','Thêm dòng để tô và dòng trống dưới mỗi dòng mẫu. Đặt về 0 để bỏ qua.'],
+  '纸面空间不足，已减少跟写行。请缩小格子或页边距。':['공간이 부족해 연습 줄을 줄였습니다. 줄 높이나 여백을 줄이세요.','Caben menos filas de práctica. Reduce la altura de fila o los márgenes.','Il manque de la place pour les lignes d’exercice. Réduisez leur hauteur ou les marges.','Đã giảm số dòng luyện viết vì thiếu chỗ. Hãy giảm chiều cao dòng hoặc lề.'],
   '笔顺':['필순','Trazos','Traits','Thứ tự nét'], '词表':['낱말','Listas','Listes','Từ vựng'], '古诗':['한시','Poemas','Poèmes','Thơ cổ'],
   '笔顺练习':['필순 연습','Orden de trazos','Ordre des traits','Luyện thứ tự nét'], '姓名练习':['이름 쓰기','Nombres','Noms','Luyện viết tên'], '古诗练习':['한시 연습','Poesía','Poésie','Luyện thơ cổ'],
   '小学{n}年级':['초등 {n}학년','{n}.º de primaria','Niveau {n}','Lớp {n}'], '选择练习素材':['연습 자료 선택','Elegir material','Choisir un exercice','Chọn bài luyện'],

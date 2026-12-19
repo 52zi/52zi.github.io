@@ -1,6 +1,7 @@
 // 首页和隐私说明。保留原诗、示例汉字与拼音；正文段落可以用 data-msg 指定短键。
 const pageMessages = {
-  '语文专项练习':['國語專項練習','Chinese practice','中国語の練習'],
+  '专项练习':['專項練習','Practice sets','練習メニュー'],
+  '课文抄写':['課文抄寫','Chinese copywork','中国語の書き写し'], '英文抄写':['英文抄寫','English copywork','英文の書き写し'],
   '汉字笔顺描红':['漢字筆順描紅','Trace Chinese strokes','漢字の筆順練習'],
   '姓名字帖':['姓名字帖','Name worksheets','名前の練習'],
   '一至六年级词语':['一至六年級詞語','Words for grades 1–6','小学1～6年生の単語'],
@@ -69,7 +70,8 @@ const pageMessages = {
 
 // 扩展词条：[한국어, Español, Français, Tiếng Việt]。
 const extraMessages = {
-  '语文专项练习':['중국어 연습','Práctica de chino','Exercices de chinois','Luyện tiếng Trung'],
+  '专项练习':['연습 모음','Ejercicios','Exercices','Bài tập'],
+  '课文抄写':['중국어 따라 쓰기','Copiar en chino','Copie en chinois','Chép tiếng Trung'], '英文抄写':['영어 따라 쓰기','Copiar en inglés','Copie en anglais','Chép tiếng Anh'],
   '汉字笔顺描红':['한자 필순 따라 쓰기','Repasar trazos chinos','Tracé des caractères','Tô chữ theo thứ tự nét'],
   '姓名字帖':['이름 쓰기','Practicar nombres','Écrire son nom','Luyện viết tên'],
   '一至六年级词语':['초등 1~6학년 낱말','Vocabulario de 1.º a 6.º','Vocabulaire des niveaux 1 à 6','Từ vựng lớp 1–6'],

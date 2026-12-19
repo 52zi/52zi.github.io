@@ -49,7 +49,7 @@
 <h2>开始使用</h2>
 <p>在页面顶部的语言菜单选择「简体中文」。切换语言只改变界面和默认页眉，练习原文、手动校音和自定义标题都会保留。首次使用默认白天模式，点击「夜晚」可以切换主题。打印和导出的纸张始终为白底。</p>
 <p>要离线使用，下载并解压整个项目，直接用浏览器打开 <code>editor.html</code>。练习内容在本机处理。<strong>关闭或刷新页面前请先导出</strong>，浏览器只记住语言和主题，不保存草稿。</p>
-<h2>同一篇文章，生成三种练习</h2>
+<h2>同一篇文章，生成四种练习</h2>
 <p>选「汉字字帖 → 文章」，打开内置示例《雨后的纸船》。也可以粘贴自己的文章。<strong>先定稿，再校音</strong>：编辑原文会重新计算上下文并清空当前稿的人工读音。</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -78,9 +78,15 @@
 <td>格子练写 → 田字格 → 看拼音写汉字</td>
 <td>拼音在上，下面留空格。改选「看汉字写拼音」则上方留空。</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">抄写</a></td>
+<td>逐行抄写</td>
+<td>每行范字后加 0–3 行描红、0–3 行空白。也可将原文设为开头描红或整篇描红。</td>
+</tr>
 </tbody>
 </table>
-<p>同一篇文章在三种排版之间切换会保留校音。要让每个字或每个词独占一行、后面重复描红，请改用「单字」或「词组」并填入练习内容。不同子类型各有一份草稿，刷新页面后重置。</p>
+<p>同一篇文章切换排版会保留校音。古诗也可逐行抄写。调「每行格数」会自动换算格宽，直接调「格子大小」则按毫米排满整格，以最后调整的选项为准。想只印浅色原文，选「整篇描红」，把两个追加行数都设为 0。</p>
+<p>要让每个字或每个词独占一行、后面重复描红，请改用「单字」或「词组」并填入练习内容。不同子类型各有一份草稿，刷新页面后重置。</p>
 <h2>校正读音</h2>
 <ul>
 <li><strong>改一处</strong>：点预览里的拼音，在候选读音中选择，或输入 <code>hang2</code>。对应的描红副本一起更新，其他位置的同一个字不受影响。</li>
@@ -100,7 +106,7 @@
 <ul>
 <li><strong>空白田字格</strong>：选「汉字字帖 → 词组」，点「清空」，选「田字格」，关闭「显示拼音」。</li>
 <li><strong>拼音字帖</strong>：直接输入 <code>ni3 hao3 lv4</code>，会得到 <code>nǐ hǎo lǜ</code>。选「汉字转拼音」可从汉字生成音节。</li>
-<li><strong>英文字帖</strong>：输入 <code>ABC</code>，打开「大小写成对」练习 <code>Aa Bb Cc</code>。选「段落」并打开「插入空行」可逐行抄写。</li>
+<li><strong>英文字帖</strong>：输入 <code>ABC</code>，打开「大小写成对」练习 <code>Aa Bb Cc</code>。选<a href="editor.html?type=paragraph">段落</a>可在四线格中逐行抄写，分别调整描红行和空行。</li>
 <li><strong>数字字帖</strong>：「数字组合」用空格分开，如 <code>12 34 56</code>；「连续书写」按输入顺序填格并保留换行。</li>
 </ul>
 <h2>打印前检查</h2>
@@ -120,7 +126,7 @@
 <h2>Get started</h2>
 <p>Choose <strong>English</strong> from the language menu at the top. Switching languages changes the controls and default header, but keeps your text, custom title and pronunciation corrections. The site starts in light mode. Choose <strong>Dark</strong> to switch themes. Printed sheets and exported images always have a white background.</p>
 <p>To work offline, download and extract the entire project, then open <code>editor.html</code> in your browser. Text stays on your device. <strong>Export before closing or reloading the page.</strong> The browser remembers your theme and language, but not your drafts.</p>
-<h2>Make three exercises from one passage</h2>
+<h2>Make four exercises from one passage</h2>
 <p>Choose <strong>Chinese → Passage</strong> to open “A Paper Boat After Rain,” or paste your own text. <strong>Finish editing the text before correcting pinyin.</strong> Changing the source recalculates readings in context and clears manual corrections for that draft.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -149,6 +155,11 @@
 <td>Grid → Cross → Write characters</td>
 <td>Write characters in the cells under the pinyin. Choose <strong>Write pinyin</strong> instead to fill in the lines above the characters.</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">Copy a passage</a></td>
+<td>Copywork</td>
+<td>Add 0–3 tracing rows and 0–3 blank rows after each line. Trace the first few characters or the entire passage. Poems work too.</td>
+</tr>
 </tbody>
 </table>
 <p>Switching between these layouts keeps your corrections. For one character or word per row with repeated tracing, choose <strong>Characters</strong> or <strong>Words</strong> and enter your text there. Each exercise has its own temporary draft.</p>
@@ -171,7 +182,7 @@
 <ul>
 <li><strong>Blank grid:</strong> Choose <strong>Chinese → Words</strong>, click <strong>Clear</strong>, select <strong>Cross</strong> and turn off <strong>Show pinyin</strong>.</li>
 <li><strong>Pinyin:</strong> Type <code>ni3 hao3 lv4</code> to get <code>nǐ hǎo lǜ</code>, or choose <strong>From Chinese</strong> to convert characters.</li>
-<li><strong>English:</strong> Enter <code>ABC</code> and enable <strong>Pair upper/lowercase</strong> to practice <code>Aa Bb Cc</code>. For copywork, choose <strong>Paragraph</strong> and <strong>Add blank rows</strong>.</li>
+<li><strong>English:</strong> Enter <code>ABC</code> and enable <strong>Pair upper/lowercase</strong> to practice <code>Aa Bb Cc</code>. In <a href="editor.html?type=paragraph">Paragraph</a>, set tracing and blank rows separately.</li>
 <li><strong>Numbers:</strong> In <strong>Groups</strong>, separate numbers with spaces, as in <code>12 34 56</code>. <strong>Sequence</strong> keeps the order and line breaks you enter.</li>
 </ul>
 <h2>Print or save a PDF</h2>
@@ -191,7 +202,7 @@
 <h2>Primeros pasos</h2>
 <p>Elige <strong>Español</strong> en el menú de idiomas de la parte superior. Al cambiar de idioma se traducen los controles y el encabezado predeterminado. Se conservan el texto, el título personalizado y las correcciones. La primera vez se usa el modo claro. Pulsa <strong>Oscuro</strong> para cambiarlo. Las fichas impresas y las imágenes exportadas siempre tienen fondo blanco.</p>
 <p>Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre <code>editor.html</code> en el navegador. El texto se procesa en tu dispositivo. <strong>Exporta la ficha antes de cerrar o recargar la página.</strong> El navegador recuerda el idioma y el tema, pero no los borradores.</p>
-<h2>Un texto, tres ejercicios</h2>
+<h2>Un texto, cuatro ejercicios</h2>
 <p>Elige <strong>Chino → Texto</strong> para abrir «El barco de papel» o pega tu propio texto. <strong>Termina de editar el original antes de corregir el pinyin.</strong> Si cambias el texto, se recalculan las lecturas según el contexto y se borran las correcciones manuales de ese borrador.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -220,6 +231,11 @@
 <td>Cuadrícula → Cruz → Escribir hanzi</td>
 <td>Escribe los caracteres debajo del pinyin. Con <strong>Escribir pinyin</strong> quedan líneas vacías encima de los caracteres.</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">Copiar un texto</a></td>
+<td>Copiar</td>
+<td>Añade de 0 a 3 filas para repasar y de 0 a 3 en blanco bajo cada línea. Repasa el inicio o todo el texto, también en poemas.</td>
+</tr>
 </tbody>
 </table>
 <p>Puedes alternar entre estos diseños sin perder las correcciones. Para repasar un carácter o una palabra por fila, selecciona <strong>Caracteres</strong> o <strong>Palabras</strong> e introduce el contenido. Cada ejercicio tiene un borrador temporal propio.</p>
@@ -242,7 +258,7 @@
 <ul>
 <li><strong>Cuadrícula vacía:</strong> elige <strong>Chino → Palabras</strong>, pulsa <strong>Borrar</strong>, selecciona <strong>Cruz</strong> y desactiva <strong>Mostrar pinyin</strong>.</li>
 <li><strong>Pinyin:</strong> escribe <code>ni3 hao3 lv4</code> para obtener <code>nǐ hǎo lǜ</code> o elige <strong>Desde chino</strong> para convertir caracteres.</li>
-<li><strong>Inglés:</strong> escribe <code>ABC</code> y activa <strong>Mayúsculas y minúsculas</strong> para practicar <code>Aa Bb Cc</code>. Para copiar un texto, elige <strong>Párrafo</strong> y <strong>Añadir filas vacías</strong>.</li>
+<li><strong>Inglés:</strong> escribe <code>ABC</code> y activa <strong>Mayúsculas y minúsculas</strong> para practicar <code>Aa Bb Cc</code>. En <a href="editor.html?type=paragraph">Párrafo</a>, ajusta las filas para repasar y las filas en blanco por separado.</li>
 <li><strong>Números:</strong> en <strong>Grupos</strong>, separa los números con espacios, por ejemplo <code>12 34 56</code>. <strong>Secuencia</strong> respeta el orden y los saltos de línea.</li>
 </ul>
 <h2>Imprimir o guardar en PDF</h2>
@@ -262,7 +278,7 @@
 <h2>Premiers pas</h2>
 <p>Choisissez <strong>Français</strong> dans le menu des langues en haut de la page. Le changement de langue traduit les commandes et l’en-tête par défaut. Votre texte, votre titre personnalisé et vos corrections restent en place. Le mode clair est actif à la première visite. Cliquez sur <strong>Sombre</strong> pour changer de thème. Les impressions et les images exportées gardent un fond blanc.</p>
 <p>Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez <code>editor.html</code> dans votre navigateur. Le texte est traité sur votre appareil. <strong>Exportez votre fiche avant de fermer ou de recharger la page.</strong> Le navigateur mémorise la langue et le thème, mais pas les brouillons.</p>
-<h2>Un texte, trois exercices</h2>
+<h2>Un texte, quatre exercices</h2>
 <p>Choisissez <strong>Chinois → Texte</strong> pour ouvrir « Le bateau en papier » ou collez votre propre texte. <strong>Terminez la rédaction avant de corriger le pinyin.</strong> Toute modification du texte recalcule la prononciation en contexte et efface les corrections manuelles du brouillon concerné.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -291,6 +307,11 @@
 <td>Grille → Croix → Écrire les hanzi</td>
 <td>Écrivez les caractères sous le pinyin. Avec <strong>Écrire le pinyin</strong>, les lignes au-dessus des caractères restent vides.</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">Recopier un texte</a></td>
+<td>Copie</td>
+<td>Ajoutez 0 à 3 lignes à repasser et 0 à 3 lignes vides sous chaque modèle. Repassez le début ou la totalité du texte ou du poème.</td>
+</tr>
 </tbody>
 </table>
 <p>Vous pouvez passer d’une présentation à l’autre sans perdre vos corrections. Pour repasser un caractère ou un mot par ligne, choisissez <strong>Caractères</strong> ou <strong>Mots</strong> et saisissez le contenu. Chaque exercice a son propre brouillon temporaire.</p>
@@ -313,7 +334,7 @@
 <ul>
 <li><strong>Grille vierge :</strong> dans <strong>Chinois → Mots</strong>, cliquez sur <strong>Effacer</strong>, choisissez <strong>Croix</strong> et désactivez <strong>Afficher le pinyin</strong>.</li>
 <li><strong>Pinyin :</strong> saisissez <code>ni3 hao3 lv4</code> pour obtenir <code>nǐ hǎo lǜ</code> ou choisissez <strong>Depuis le chinois</strong> pour convertir des caractères.</li>
-<li><strong>Anglais :</strong> saisissez <code>ABC</code> et activez <strong>Majuscules et minuscules</strong> pour obtenir <code>Aa Bb Cc</code>. Pour recopier un passage, choisissez <strong>Paragraphe</strong> et <strong>Ajouter des lignes vides</strong>.</li>
+<li><strong>Anglais :</strong> saisissez <code>ABC</code> et activez <strong>Majuscules et minuscules</strong> pour obtenir <code>Aa Bb Cc</code>. Dans <a href="editor.html?type=paragraph">Paragraphe</a>, réglez séparément les lignes à repasser et les lignes vides.</li>
 <li><strong>Chiffres :</strong> dans <strong>Groupes</strong>, séparez les nombres par des espaces, par exemple <code>12 34 56</code>. <strong>Suite</strong> conserve l’ordre et les retours à la ligne.</li>
 </ul>
 <h2>Imprimer ou enregistrer au format PDF</h2>
@@ -333,7 +354,7 @@
 <h2>はじめに</h2>
 <p>画面上部の言語メニューで「日本語」を選びます。言語を切り替えると操作画面と既定のヘッダーが変わります。原文、修正した読み、自分で付けた表題はそのままです。初回はライトモードです。「ダーク」で切り替えても、印刷と画像出力は白地のままです。</p>
 <p>オフラインではプロジェクト一式をダウンロードして展開し、ブラウザーで <code>editor.html</code> を開きます。文章は端末内で処理されます。<strong>ページを閉じたり再読み込みしたりする前に出力してください。</strong> 言語とテーマは記憶されますが、下書きは消えます。</p>
-<h2>一つの文章で三つの練習</h2>
+<h2>一つの文章で四つの練習</h2>
 <p>「漢字 → 文章」で例文「雨上がりの紙の舟」を開くか、自分の文章を貼り付けます。<strong>原文を確定してから読みを直してください。</strong> 原文を編集すると文脈に合わせて読みが再計算され、その下書きの修正が消えます。</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -362,9 +383,14 @@
 <td>マス練習 → 田字マス → 漢字を書く</td>
 <td>ピンインの下に漢字を書きます。「ピンインを書く」なら漢字の上の四線が空欄になります。</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">文章の書き写し</a></td>
+<td>書き写し</td>
+<td>各行の下になぞり行と空行をそれぞれ0～3行追加します。文章や漢詩の冒頭だけ、または全文をなぞることもできます。</td>
+</tr>
 </tbody>
 </table>
-<p>三つのレイアウトを切り替えても読みの修正は残ります。一行に一文字または一語ずつ繰り返しなぞるには、「一文字」または「単語」を選んで入力します。練習の種類ごとに下書きが一時保存されます。</p>
+<p>レイアウトを切り替えても読みの修正は残ります。一行に一文字または一語ずつ繰り返しなぞるには、「一文字」または「単語」を選んで入力します。練習の種類ごとに下書きが一時保存されます。</p>
 <h2>ピンインを修正する</h2>
 <ul>
 <li><strong>一か所だけ</strong>：プレビューのピンインを押し、候補を選ぶか <code>hang2</code> と入力します。その箇所のなぞり字にも反映されますが、別の箇所にある同じ漢字の読みは変わりません。</li>
@@ -384,7 +410,7 @@
 <ul>
 <li><strong>空白の田字マス</strong>：「漢字 → 単語」で「クリア」を押し、「田字マス」を選んで「ピンインを表示」をオフにします。</li>
 <li><strong>ピンイン</strong>：<code>ni3 hao3 lv4</code> と入力すると <code>nǐ hǎo lǜ</code> になります。「漢字から変換」も使えます。</li>
-<li><strong>英字</strong>：<code>ABC</code> を入力し「大文字と小文字のペア」をオンにすると <code>Aa Bb Cc</code> を練習できます。書き写しには「段落」と「空行を挿入」を使います。</li>
+<li><strong>英字</strong>：<code>ABC</code> を入力し「大文字と小文字のペア」をオンにすると <code>Aa Bb Cc</code> を練習できます。<a href="editor.html?type=paragraph">段落</a>ではなぞり行と空行の数を別々に設定できます。</li>
 <li><strong>数字</strong>：「数の組」では <code>12 34 56</code> のように空白で区切ります。「続け書き」は入力順と改行を保ちます。</li>
 </ul>
 <h2>印刷と PDF 保存</h2>
@@ -404,7 +430,7 @@
 <h2>시작하기</h2>
 <p>화면 위쪽의 언어 메뉴에서 <strong>한국어</strong>를 선택하세요. 언어를 바꾸면 화면과 기본 머리글이 바뀌고, 원문과 직접 수정한 발음, 직접 쓴 제목은 유지됩니다. 처음에는 밝은 화면이 표시됩니다. <strong>어둡게</strong>를 눌러도 인쇄물과 내보낸 이미지는 흰 바탕입니다.</p>
 <p>오프라인에서는 프로젝트 전체를 내려받아 압축을 풀고 브라우저에서 <code>editor.html</code>을 여세요. 글은 기기에서 처리됩니다. <strong>페이지를 닫거나 새로 고치기 전에 연습지를 내보내세요.</strong> 언어와 테마는 기억하지만 초안은 사라집니다.</p>
-<h2>글 한 편으로 세 가지 연습하기</h2>
+<h2>글 한 편으로 네 가지 연습하기</h2>
 <p><strong>한자 → 본문</strong>에서 예문 「비 온 뒤의 종이배」를 열거나 직접 글을 붙여 넣으세요. <strong>원문을 완성한 뒤 병음을 수정하세요.</strong> 원문을 편집하면 문맥에 따라 발음을 다시 계산하고 해당 초안의 수동 수정을 지웁니다.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -433,9 +459,14 @@
 <td>칸 연습 → 십자 → 한자 쓰기</td>
 <td>병음 아래 빈칸에 한자를 씁니다. <strong>병음 쓰기</strong>를 선택하면 한자 위에 병음을 쓸 자리가 생깁니다.</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">본문 따라 쓰기</a></td>
+<td>따라 쓰기</td>
+<td>각 줄 아래에 따라 쓸 줄과 빈 줄을 각각 0~3줄 추가합니다. 글이나 한시의 첫 몇 글자 또는 전체를 따라 쓸 수 있습니다.</td>
+</tr>
 </tbody>
 </table>
-<p>세 가지 배치를 바꾸어도 발음 수정은 유지됩니다. 한 줄에 한 글자나 한 낱말씩 반복해서 쓰려면 <strong>한 글자</strong> 또는 <strong>낱말</strong>을 선택하고 내용을 입력하세요. 연습 종류마다 별도의 초안이 있습니다.</p>
+<p>배치를 바꾸어도 발음 수정은 유지됩니다. 한 줄에 한 글자나 한 낱말씩 반복해서 쓰려면 <strong>한 글자</strong> 또는 <strong>낱말</strong>을 선택하고 내용을 입력하세요. 연습 종류마다 별도의 초안이 있습니다.</p>
 <h2>병음 고치기</h2>
 <ul>
 <li><strong>한 곳만 수정:</strong> 미리 보기에서 병음을 누르고 후보를 선택하거나 <code>hang2</code>를 입력하세요. 해당 위치를 따라 쓰는 글자도 함께 바뀌지만 다른 위치의 같은 글자는 바뀌지 않습니다.</li>
@@ -455,7 +486,7 @@
 <ul>
 <li><strong>빈 십자 칸:</strong> <strong>한자 → 낱말</strong>에서 <strong>지우기</strong>를 누르고 <strong>십자</strong>를 선택한 뒤 <strong>병음 표시</strong>를 끄세요.</li>
 <li><strong>병음:</strong> <code>ni3 hao3 lv4</code>를 입력하면 <code>nǐ hǎo lǜ</code>가 됩니다. <strong>한자 변환</strong>으로 한자에서 병음을 만들 수도 있습니다.</li>
-<li><strong>영어:</strong> <code>ABC</code>를 입력하고 <strong>대소문자 짝짓기</strong>를 켜면 <code>Aa Bb Cc</code>를 연습할 수 있습니다. 문단을 베껴 쓰려면 <strong>문단</strong>과 <strong>빈 줄 추가</strong>를 선택하세요.</li>
+<li><strong>영어:</strong> <code>ABC</code>를 입력하고 <strong>대소문자 짝짓기</strong>를 켜면 <code>Aa Bb Cc</code>를 연습할 수 있습니다. <a href="editor.html?type=paragraph">문단</a>에서 따라 쓸 줄과 빈 줄 수를 따로 정하세요.</li>
 <li><strong>숫자:</strong> <strong>숫자 묶음</strong>에서는 <code>12 34 56</code>처럼 띄어 쓰세요. <strong>이어 쓰기</strong>는 입력 순서와 줄 바꿈을 유지합니다.</li>
 </ul>
 <h2>인쇄 및 PDF 저장</h2>
@@ -475,7 +506,7 @@
 <h2>Bắt đầu</h2>
 <p>Chọn <strong>Tiếng Việt</strong> trong trình đơn ngôn ngữ ở đầu trang. Khi đổi ngôn ngữ, các nút và đầu trang mặc định sẽ được dịch. Văn bản gốc, tiêu đề tự đặt và cách đọc đã sửa vẫn được giữ nguyên. Lần đầu mở trang, giao diện ở chế độ sáng. Nhấn <strong>Tối</strong> để đổi chế độ. Bản in và ảnh xuất ra luôn có nền trắng.</p>
 <p>Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở <code>editor.html</code> trong trình duyệt. Văn bản được xử lý trên thiết bị. <strong>Hãy xuất phiếu trước khi đóng hoặc tải lại trang.</strong> Trình duyệt ghi nhớ ngôn ngữ và giao diện nhưng không lưu bản nháp.</p>
-<h2>Một bài đọc, ba cách luyện</h2>
+<h2>Một bài đọc, bốn cách luyện</h2>
 <p>Chọn <strong>Chữ Hán → Bài đọc</strong> để mở bài mẫu “Thuyền giấy sau mưa” hoặc dán văn bản của bạn. <strong>Hoàn tất văn bản trước khi sửa pinyin.</strong> Khi bạn sửa bản gốc, trình soạn sẽ xác định lại cách đọc theo ngữ cảnh và xóa các chỉnh sửa pinyin trong bản nháp đó.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -504,9 +535,14 @@
 <td>Luyện ô → Ô chữ 田 → Viết chữ Hán</td>
 <td>Viết chữ Hán vào ô dưới pinyin. Chọn <strong>Viết pinyin</strong> nếu muốn điền cách đọc phía trên chữ Hán.</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">Chép bài đọc</a></td>
+<td>Chép bài</td>
+<td>Thêm 0–3 dòng tô và 0–3 dòng trống dưới mỗi dòng mẫu. Có thể tô vài chữ đầu hoặc toàn bộ bài đọc hay bài thơ.</td>
+</tr>
 </tbody>
 </table>
-<p>Chuyển giữa ba bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn <strong>Từng chữ</strong> hoặc <strong>Từ</strong> rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.</p>
+<p>Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn <strong>Từng chữ</strong> hoặc <strong>Từ</strong> rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.</p>
 <h2>Sửa pinyin</h2>
 <ul>
 <li><strong>Sửa một chỗ:</strong> nhấn vào pinyin trong bản xem trước rồi chọn gợi ý hoặc nhập <code>hang2</code>. Các bản tô theo của chữ đó cũng được cập nhật. Cùng chữ ấy ở vị trí khác vẫn giữ cách đọc cũ.</li>
@@ -526,7 +562,7 @@
 <ul>
 <li><strong>Ô chữ 田 trống:</strong> chọn <strong>Chữ Hán → Từ</strong>, nhấn <strong>Xóa</strong>, chọn <strong>Ô chữ 田</strong> rồi tắt <strong>Hiện pinyin</strong>.</li>
 <li><strong>Pinyin:</strong> nhập <code>ni3 hao3 lv4</code> để có <code>nǐ hǎo lǜ</code>, hoặc chọn <strong>Từ chữ Hán</strong> để chuyển đổi.</li>
-<li><strong>Tiếng Anh:</strong> nhập <code>ABC</code> và bật <strong>Ghép chữ hoa và thường</strong> để luyện <code>Aa Bb Cc</code>. Muốn chép bài, chọn <strong>Đoạn văn</strong> rồi bật <strong>Thêm hàng trống</strong>.</li>
+<li><strong>Tiếng Anh:</strong> nhập <code>ABC</code> và bật <strong>Ghép chữ hoa và thường</strong> để luyện <code>Aa Bb Cc</code>. Trong <a href="editor.html?type=paragraph">Đoạn văn</a>, đặt riêng số dòng tô và dòng trống.</li>
 <li><strong>Chữ số:</strong> trong <strong>Nhóm số</strong>, dùng dấu cách để tách nhóm, ví dụ <code>12 34 56</code>. <strong>Dãy số</strong> giữ thứ tự nhập và chỗ xuống dòng.</li>
 </ul>
 <h2>In hoặc lưu PDF</h2>
@@ -546,7 +582,7 @@
 <h2>開始使用</h2>
 <p>在頁面上方的語言選單選「繁體中文」。切換語言只會改變介面和預設頁首，原文、手動修正的讀音和自訂標題都會保留。首次開啟時使用日間模式，按「夜間」即可切換。列印和匯出的紙張一律為白底。</p>
 <p>如要離線使用，請下載並解壓縮整個專案，用瀏覽器開啟 <code>editor.html</code>。文字在本機處理。<strong>重新整理或關閉頁面前請先匯出</strong>，瀏覽器只會記住語言和主題，不會儲存草稿。</p>
-<h2>用同一篇文章做三種練習</h2>
+<h2>用同一篇文章做四種練習</h2>
 <p>選「漢字字帖 → 文章」，開啟內建範例《雨後的紙船》，或貼上自己的文章。<strong>先定稿，再校音</strong>：更動原文會重新判讀上下文，清除這份草稿的手動校音。</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
 经过银行门口时，一只蓝色的纸船从桥下漂了出来。
@@ -575,9 +611,14 @@
 <td>格子練寫 → 田字格 → 看拼音寫漢字</td>
 <td>在拼音下方寫漢字。改選「看漢字寫拼音」則在上方填寫拼音。</td>
 </tr>
+<tr>
+<td><a href="editor.html?type=copy">抄寫</a></td>
+<td>逐行抄寫</td>
+<td>每行範字後加 0–3 行描紅及 0–3 行空白。也可選開頭或整篇描紅。</td>
+</tr>
 </tbody>
 </table>
-<p>切換這三種排版會保留校音。要讓每個字或詞獨佔一行並重複描紅，請選「單字」或「詞組」再輸入內容。每種練習都有自己的暫存草稿。</p>
+<p>切換排版會保留校音。古詩也能逐行抄寫。每行格數與格子大小會連動，以最後調整的項目為準。要讓每個字或詞獨佔一行並重複描紅，請選「單字」或「詞組」再輸入內容。每種練習都有自己的暫存草稿。</p>
 <h2>校正讀音</h2>
 <ul>
 <li><strong>單一位置</strong>：點選預覽中的拼音，選擇候選讀音或輸入 <code>hang2</code>。這個位置和對應的描紅字會一起更新，其他相同漢字不受影響。</li>
@@ -597,7 +638,7 @@
 <ul>
 <li><strong>空白田字格</strong>：選「漢字字帖 → 詞組」，按「清空」，選「田字格」並關閉「顯示拼音」。</li>
 <li><strong>拼音字帖</strong>：直接輸入 <code>ni3 hao3 lv4</code> 可得到 <code>nǐ hǎo lǜ</code>，也可選「漢字轉拼音」。</li>
-<li><strong>英文字帖</strong>：輸入 <code>ABC</code>，開啟「大小寫成對」即可練習 <code>Aa Bb Cc</code>。選「段落」並開啟「插入空行」可逐行抄寫。</li>
+<li><strong>英文字帖</strong>：輸入 <code>ABC</code>，開啟「大小寫成對」即可練習 <code>Aa Bb Cc</code>。選<a href="editor.html?type=paragraph">段落</a>可調整描紅及空白行數。</li>
 <li><strong>數字字帖</strong>：「數字組合」用空格分隔，如 <code>12 34 56</code>；「連續書寫」保留輸入順序和換行。</li>
 </ul>
 <h2>列印前檢查</h2>

@@ -156,12 +156,12 @@ const Layout = (() => {
    * span 取汉字与拼音所需宽度的较大值并留间隙；x 是相对行左端的中心坐标。
    * 纯拼音模式只为有读音的项省去汉字，数字、标点仍按原文绘制。
    */
+  const closing = /^[，。、；：？！）》”’…,.!?;:]$/u;
   function articleRows(tokens, o, available) {
     const only = o.format === 'pinyin';
     const size = o.articleSize * 25.4 / 72;
     const pySize = only ? size * .82 : size * .48;
     const rows = [];
-    const closing = /^[，。、；：？！）》”’…,.!?;:]$/u;
     for (const line of groupsOf(tokens,t => t.text === '\n')) {
       const cells = line.map(t => {
         const py = t.py ? syllable(t.py,o.tone) : '';
@@ -200,6 +200,29 @@ const Layout = (() => {
 
   const passage = variant => variant === 'article' || variant === 'poems';
 
+  // 抄写按原文累计计数，标点占格但不占「开头描红」名额。切行不改变校音 id。
+  function copyRows(tokens, cols, o) {
+    const rows = [];
+    let count = 0;
+    for (const line of groupsOf(tokens,t => t.text === '\n')) {
+      if (!line.length) rows.push([]);
+      for (let i=0;i<line.length;) {
+        let end = Math.min(i+cols,line.length);
+        if (end<line.length && closing.test(line[end].text)) {
+          let last = end-1;
+          while (last>i && closing.test(line[last].text)) last--;
+          if (last>i) end = last;
+        }
+        rows.push(line.slice(i,end).map(cell => {
+          const trace = o.copyStyle === 'all' || (o.copyStyle === 'first' && /[\p{L}\p{N}]/u.test(cell.text) && ++count <= o.copyFirst);
+          return trace ? {...cell,trace:true} : cell;
+        }));
+        i = end;
+      }
+    }
+    return rows;
+  }
+
   // 每一行（包括跨页续行）重印完整范字。步骤格只引用轮廓，不再生成注音。
   function strokeRows(rows, line, cols) {
     for (const token of line) {
@@ -216,6 +239,7 @@ const Layout = (() => {
 
   /** 方格排版：先按手动换行分段，再按子类型确定“一次练习”的单位。 */
   function squareRows(o, tokens, cols) {
+    if (o.format === 'copy') return copyRows(tokens,cols,o);
     const rows = [];
     const continuous = passage(o.variant) || o.variant === 'sequence';
     for (const line of groupsOf(tokens, t => t.text === '\n')) {
@@ -312,10 +336,19 @@ const Layout = (() => {
     const tokens = o.mode === 'han' || o.variant === 'fromHan' ? annotate(source, fixes)
       : Array.from(source, text => ({text}));
     const available = o.paper.width - o.marginLeft - o.marginRight;
-    const article = passage(o.variant) && o.format !== 'grid' ? articleRows(tokens,o,available) : null;
+    const copy = o.format === 'copy';
+    const follow = copy || o.variant === 'paragraph';
+    const article = passage(o.variant) && !copy && o.format !== 'grid' ? articleRows(tokens,o,available) : null;
+    // 按列数铺满或按毫米放整格，两种调节方式以最后改动者为准。换纸时只约束本次快照。
+    let columnRange;
+    if (copy) {
+      columnRange = {min:Math.floor(available/24),max:Math.floor(available/8)};
+      const n = Math.max(columnRange.min,Math.min(columnRange.max,o.copyCols));
+      o = {...o,study:'normal',highlight:true,size:o.copyCols ? Math.min(24,available/n) : o.copySize};
+    }
     const square = !article && (o.mode === 'han' || o.mode === 'num');
     const pyHeight = square && o.mode === 'han' && (o.showPy || o.study !== 'normal') ? o.size * .42 : 0;
-    const cols = Math.floor(available / o.size);
+    const cols = Math.floor(available / o.size + 1e-9);
     // 多余宽度在“扣完非对称边距的区域”内均分，而非相对整张纸居中。
     const w = square ? cols * o.size : available;
     const left = o.marginLeft + (available - w) / 2;
@@ -330,15 +363,21 @@ const Layout = (() => {
     const perPage = Math.floor((bottom - top - (o.showPageNo ? 6 : 0) + o.gap) / pitch);
     const rows = article ? article.rows : square ? squareRows(o,tokens,cols) : ruledRows(o,source,tokens,w);
     // 小纸横向配合大边距时可能仅能放下一行，此时优先排范字，避免零容量分页。
-    const stride = o.blank && perPage >= 2 ? 2 : 1;
+    const traces = follow ? o.copyTraces : 0;
+    const blanks = follow ? o.copyBlanks : Number(o.blank);
+    const stride = Math.max(1,Math.min(1+traces+blanks,perPage));
     const capacity = Math.max(1,Math.floor(perPage / stride));
-    // 先按原文行分组，再插练习行，保证两行不跨页。空白练习纸也至少有一页。
+    // 范字、描红、空行整组换页。原文和复制拼音始终只有一份。
     const pages = [];
     for (let i = 0; i < Math.max(1, rows.length); i += capacity) {
       const part = rows.slice(i, i + capacity);
-      pages.push(stride === 2 ? part.flatMap(row => [row, []]) : part);
+      pages.push(stride === 1 ? part : part.flatMap(row => {
+        const trace = traces ? row.map(c => ({...c,trace:true})) : null;
+        return Array.from({length:stride},(_,j) => j===0 ? row : j<=traces ? trace : []);
+      }));
     }
-    return {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight,pages};
+    return {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight,pages,
+      columnRange,shortened:stride < 1+traces+blanks};
   }
   return {paginate, syllable, checkedSyllable, width, latin, plainPinyin, parsePinyin};
 })();

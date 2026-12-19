@@ -77,3 +77,7 @@ const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'
 - 搜索「免费字帖生成器」「小学语文工具」：首页说明免费范围、无水印和离线用法。
 - 搜索「汉字转拼音」「整篇课文注音」「看拼音写词语」：从编辑器和使用指南进入具体练习，保留多音字示例和打印参数。
 - 墨格提供笔顺描红、姓名字帖、自编年级词表和古诗练习。按特定课本选字或 Excel 批量导入可参考上表其他工具。文章输入上限为 10000 个 UTF-16 代码单元，长文建议分批打印，PNG 和 SVG 每次导出当前页。
+
+### 文章抄写
+
+查阅蜻蜓字帖的[古诗段落模板](https://www.qtzt.com/templates/gushi-duanluo)和[公开生成器](https://www.qtzt.com/generate?paper=hz-article&template=gushi-duanluo)，可设置每行格数、格子大小、字体、开头描字数量和透明度。墨格在原有 SVG 毫米排版中实现[逐行抄写](https://52zi.github.io/editor.html?type=copy)，复用文章与古诗草稿，按「原文 → 描红行 → 空行」成组分页。英文段落共用跟写行设置和分页逻辑。

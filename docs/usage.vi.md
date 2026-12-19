@@ -8,7 +8,7 @@ Chọn **Tiếng Việt** trong trình đơn ngôn ngữ ở đầu trang. Khi �
 
 Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở `editor.html` trong trình duyệt. Văn bản được xử lý trên thiết bị. **Hãy xuất phiếu trước khi đóng hoặc tải lại trang.** Trình duyệt ghi nhớ ngôn ngữ và giao diện nhưng không lưu bản nháp.
 
-## Một bài đọc, ba cách luyện
+## Một bài đọc, bốn cách luyện
 
 Chọn **Chữ Hán → Bài đọc** để mở bài mẫu “Thuyền giấy sau mưa” hoặc dán văn bản của bạn. **Hoàn tất văn bản trước khi sửa pinyin.** Khi bạn sửa bản gốc, trình soạn sẽ xác định lại cách đọc theo ngữ cảnh và xóa các chỉnh sửa pinyin trong bản nháp đó.
 
@@ -22,8 +22,9 @@ Chọn **Chữ Hán → Bài đọc** để mở bài mẫu “Thuyền giấy s
 | Đọc thành tiếng | Kèm pinyin | Pinyin luôn đi cùng chữ Hán khi xuống dòng. Có thể chỉnh cỡ chữ, màu pinyin và dấu thanh. |
 | Luyện phát âm | Chỉ pinyin | Chữ Hán có cách đọc được thay bằng pinyin. Chữ số và dấu câu được giữ lại. |
 | Viết chính tả | Luyện ô → Ô chữ 田 → Viết chữ Hán | Viết chữ Hán vào ô dưới pinyin. Chọn **Viết pinyin** nếu muốn điền cách đọc phía trên chữ Hán. |
+| [Chép bài đọc](https://52zi.github.io/editor.html?type=copy) | Chép bài | Thêm 0–3 dòng tô và 0–3 dòng trống dưới mỗi dòng mẫu. Có thể tô vài chữ đầu hoặc toàn bộ bài đọc hay bài thơ. |
 
-Chuyển giữa ba bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn **Từng chữ** hoặc **Từ** rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.
+Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn **Từng chữ** hoặc **Từ** rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.
 
 ## Sửa pinyin
 
@@ -44,7 +45,7 @@ Chuyển giữa ba bố cục vẫn giữ các cách đọc đã sửa. Để t�
 
 - **Ô chữ 田 trống:** chọn **Chữ Hán → Từ**, nhấn **Xóa**, chọn **Ô chữ 田** rồi tắt **Hiện pinyin**.
 - **Pinyin:** nhập `ni3 hao3 lv4` để có `nǐ hǎo lǜ`, hoặc chọn **Từ chữ Hán** để chuyển đổi.
-- **Tiếng Anh:** nhập `ABC` và bật **Ghép chữ hoa và thường** để luyện `Aa Bb Cc`. Muốn chép bài, chọn **Đoạn văn** rồi bật **Thêm hàng trống**.
+- **Tiếng Anh:** nhập `ABC` và bật **Ghép chữ hoa và thường** để luyện `Aa Bb Cc`. Trong [Đoạn văn](https://52zi.github.io/editor.html?type=paragraph), đặt riêng số dòng tô và dòng trống.
 - **Chữ số:** trong **Nhóm số**, dùng dấu cách để tách nhóm, ví dụ `12 34 56`. **Dãy số** giữ thứ tự nhập và chỗ xuống dòng.
 
 ## In hoặc lưu PDF

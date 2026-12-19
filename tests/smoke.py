@@ -74,7 +74,7 @@ def check_practice(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.on('request', lambda r: bundles.append(r.url) if '/vendor/strokes.js' in r.url else None)
     page.goto(Path('index.html').resolve().as_uri())
-    assert page.locator('.practiceLinks a').count() == 4
+    assert page.locator('.practiceLinks a').count() == 6
     page.click('.practiceLinks a[href*="type=grades"]')
     sheet = page.locator('#sheet')
     source = page.locator('#source')
@@ -172,6 +172,88 @@ def check_practice(page):
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
             assert page.input_value('#title') and '{n}' not in page.input_value('#title')
     assert len(bundles) == 1 and not errors, (bundles, errors)
+
+
+def check_copywork(page):
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
+    page.set_default_timeout(8000)
+    page.goto(Path('index.html').resolve().as_uri())
+    page.click('.practiceLinks a[href*="type=copy"]')
+    page.evaluate('document.fonts.ready')
+    rows = page.locator('#sheet g')
+    assert page.input_value('#title') == '课文抄写'
+    assert rows.nth(0).text_content() == rows.nth(1).text_content() and not rows.nth(2).text_content()
+    page.fill('#source','银行，行走。')
+    page.fill('#plainText','yin2 xing2，xing2 zou3。')
+    page.click('[data-format=grid]')
+    page.select_option('#study','dictate')
+    assert '银' not in rows.first.text_content()
+    page.click('[data-format=copy]')
+    assert page.locator('#sheet [data-read="1"]').all_text_contents() == ['xíng']*2
+    assert '银' in rows.first.text_content()
+    page.fill('#copyCols','20')
+    assert page.input_value('#copySize') == '9'
+    page.select_option('#copyStyle','first')
+    page.fill('#copyFirst','3')
+    page.fill('#copyOpacity','35')
+    page.click('[data-grid=mi]')
+    page.wait_for_function('document.querySelector("#sheet g path[stroke-dasharray]") !== null')
+    faded = 'text[fill-opacity="0.35"]:not([data-read])'
+    assert rows.first.locator(faded).all_text_contents() == ['银','行','行']
+    assert rows.nth(1).locator(faded).all_text_contents() == list('银行，行走。')
+    assert page.input_value('#plainText') == 'yín xíng，xíng zǒu。'
+    # 导出图的描红透明度和格宽应与预览一致，换格线不能恢复普通格子模式的尺寸。
+    page.uncheck('#showPy')
+    for fmt in ['svg','png']:
+        page.click('#download')
+        with page.expect_download() as event:
+            page.click('#'+fmt)
+        data = event.value.path().read_bytes()
+        if fmt == 'svg':
+            glyphs = ElementTree.fromstring(data).findall('.//{*}g/{*}text')
+            assert len(glyphs)==12 and float(glyphs[0].get('x')) == 4.5
+            assert glyphs[0].get('fill-opacity')=='0.35' and not glyphs[4].get('fill-opacity')
+        else:
+            image = fitz.Pixmap(data)
+            # 同一「走」字：第一行深色，第二行 35% 不透明度。
+            def darkest(y):
+                return min(image.pixel(x,j)[0] for x in range(607,700) for j in range(y,y+94))
+            assert darkest(348)<55 and 155<darkest(490)<200
+    page.fill('#copySize','12')
+    assert page.input_value('#copyCols') == '15'
+    page.check('#showPy')
+    page.select_option('#copyStyle','model')
+    page.fill('#source','春'*15+'，'+'夏'*44+'秋')
+    assert rows.first.locator('[data-read]').count() == 14
+    assert page.inner_text('#pageNum') == '1 / 2'
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
+        assert len(doc)==2 and '秋' not in doc[0].get_text() and doc[1].get_text().count('秋')==2
+    page.select_option('#paperSize','A5')
+    page.click('[data-orientation=landscape]')
+    page.fill('#copySize','24')
+    page.fill('#copyTraces','3')
+    page.fill('#copyBlanks','3')
+    assert page.is_visible('#copyWarning') and page.input_value('#copyCols')=='7'
+    page.select_option('#paperSize','A4')
+    page.click('[data-orientation=portrait]')
+    page.click('[data-variant=poems]')
+    page.click('[data-format=copy]')
+    page.select_option('#copyStyle','all')
+    page.fill('#copyTraces','0')
+    page.fill('#copyBlanks','0')
+    assert '孟浩然' in page.input_value('#title') and rows.locator('[data-read][fill-opacity]').count()==20
+    page.set_viewport_size({'width':320,'height':820})
+    for lang in ['zh-CN','zh-TW','ja','ko','en','es','fr','vi']:
+        page.select_option('#language',lang)
+        assert page.evaluate('document.body.scrollWidth <= innerWidth')
+    page.click('[data-mode=en]')
+    page.click('[data-variant=paragraph]')
+    page.fill('#source','One.\nTwo.')
+    page.fill('#copyTraces','2')
+    assert rows.all_text_contents()[:8] == ['One.']*3+['']+['Two.']*3+['']
+    assert not errors, errors
 
 
 def check_paper_sizes(page):
@@ -428,6 +510,7 @@ if __name__ == '__main__':
             check_preferences(browser.new_page(offline=True,color_scheme='dark'))
             check_paper_sizes(browser.new_page(offline=True,color_scheme='light'))
             check_practice(browser.new_page(offline=True))
+            check_copywork(browser.new_page(offline=True))
         finally:
             browser.close()
     print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, strokes, names, grades, poems, mobile, languages and themes')

@@ -8,7 +8,7 @@ Elige **Español** en el menú de idiomas de la parte superior. Al cambiar de id
 
 Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre `editor.html` en el navegador. El texto se procesa en tu dispositivo. **Exporta la ficha antes de cerrar o recargar la página.** El navegador recuerda el idioma y el tema, pero no los borradores.
 
-## Un texto, tres ejercicios
+## Un texto, cuatro ejercicios
 
 Elige **Chino → Texto** para abrir «El barco de papel» o pega tu propio texto. **Termina de editar el original antes de corregir el pinyin.** Si cambias el texto, se recalculan las lecturas según el contexto y se borran las correcciones manuales de ese borrador.
 
@@ -22,6 +22,7 @@ Elige **Chino → Texto** para abrir «El barco de papel» o pega tu propio text
 | Leer en voz alta | Lectura | El pinyin acompaña a cada carácter incluso al cambiar de línea. Puedes ajustar el tamaño, el color del pinyin y los tonos. |
 | Practicar la pronunciación | Solo pinyin | Se sustituyen los caracteres que tienen lectura y se conservan las cifras y los signos de puntuación. |
 | Hacer un dictado | Cuadrícula → Cruz → Escribir hanzi | Escribe los caracteres debajo del pinyin. Con **Escribir pinyin** quedan líneas vacías encima de los caracteres. |
+| [Copiar un texto](https://52zi.github.io/editor.html?type=copy) | Copiar | Añade de 0 a 3 filas para repasar y de 0 a 3 en blanco bajo cada línea. Repasa el inicio o todo el texto, también en poemas. |
 
 Puedes alternar entre estos diseños sin perder las correcciones. Para repasar un carácter o una palabra por fila, selecciona **Caracteres** o **Palabras** e introduce el contenido. Cada ejercicio tiene un borrador temporal propio.
 
@@ -44,7 +45,7 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 
 - **Cuadrícula vacía:** elige **Chino → Palabras**, pulsa **Borrar**, selecciona **Cruz** y desactiva **Mostrar pinyin**.
 - **Pinyin:** escribe `ni3 hao3 lv4` para obtener `nǐ hǎo lǜ` o elige **Desde chino** para convertir caracteres.
-- **Inglés:** escribe `ABC` y activa **Mayúsculas y minúsculas** para practicar `Aa Bb Cc`. Para copiar un texto, elige **Párrafo** y **Añadir filas vacías**.
+- **Inglés:** escribe `ABC` y activa **Mayúsculas y minúsculas** para practicar `Aa Bb Cc`. En [Párrafo](https://52zi.github.io/editor.html?type=paragraph), ajusta las filas para repasar y las filas en blanco por separado.
 - **Números:** en **Grupos**, separa los números con espacios, por ejemplo `12 34 56`. **Secuencia** respeta el orden y los saltos de línea.
 
 ## Imprimir o guardar en PDF

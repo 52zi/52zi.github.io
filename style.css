@@ -74,6 +74,11 @@ textarea{width:100%;display:block;min-height:88px;resize:vertical;line-height:1.
 p{margin:9px 0 0}
 #tones{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
 #articleTools .seg{margin:14px 0 5px}
+#articleTools .seg button{min-height:34px;height:auto;line-height:1.3;overflow-wrap:anywhere;padding:5px 2px}
+#copyTools{margin-top:10px;border:1px solid var(--line);border-radius:9px;padding:5px 10px}
+#copyTools .row{min-height:38px;gap:6px}
+#copyTools input[type=range]{width:39%}
+#copyWarning{color:var(--red);margin:4px 0}
 #pinyinEditor .between{margin:12px 0 6px;gap:6px}
 #pinyinEditor label{margin-right:auto;color:var(--ink);font-size:14px;font-weight:550}
 #plainText{font:15px/1.65 Andika,sans-serif;border:1px solid #d8e1dc;border-radius:8px;padding:8px 11px;min-height:70px}

@@ -6,22 +6,22 @@
   <title>在线制作田字格字帖、汉字转拼音与看拼音写词语｜墨格字帖</title>
   <link rel="canonical" href="https://52zi.github.io/editor.html">
   <link rel="icon" href="mark.svg">
-  <meta name="description" content="输入生字、姓名或整篇课文，自动注音，逐字校正多音字。制作田字格笔顺描红、姓名字帖、小学一至六年级词语练习和古诗默写卷。免登录，免费打印无水印 PDF。">
+  <meta name="description" content="输入生字、姓名或整篇课文，自动注音，逐字校正多音字。生成中英文抄写纸、田字格笔顺描红、姓名字帖、小学词语练习和古诗默写卷。免登录，免费打印无水印 PDF。">
   <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印,笔顺描红,姓名字帖,小学词语练习,古诗默写">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=practice1">
+  <link rel="stylesheet" href="style.css?v=copy1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=practice1"></script>
+  <script defer src="editor-messages.js?v=copy1"></script>
   <script defer src="interface.js?v=practice1"></script>
   <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
   <script defer src="practice.js?v=practice1"></script>
-  <script defer src="layout.js?v=practice1"></script>
-  <script defer src="paper.js?v=practice1"></script>
-  <script defer src="app.js?v=practice1"></script>
+  <script defer src="layout.js?v=copy1"></script>
+  <script defer src="paper.js?v=copy1"></script>
+  <script defer src="app.js?v=copy1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -67,7 +67,19 @@
             <button data-format="reading">整篇注音</button>
             <button data-format="pinyin">纯拼音</button>
             <button data-format="grid">格子练写</button>
+            <button data-format="copy">逐行抄写</button>
           </div>
+        </div>
+        <div id="copyTools" hidden>
+          <div id="copyHan">
+            <label class="row">每行格数<input type="range" id="copyCols" min="1" max="52"><output for="copyCols"></output></label>
+            <label class="row">格子大小<input type="range" id="copySize" min="8" max="24" step="0.1"><output for="copySize"></output></label>
+            <label class="row">原文样式<select id="copyStyle"><option value="model">深色范字</option><option value="all">整篇描红</option><option value="first">开头描红</option></select></label>
+            <label class="row" hidden>描红前几个字<input type="range" id="copyFirst" min="1" max="100"><output for="copyFirst"></output></label>
+          </div>
+          <label class="row">每行追加描红<input type="range" id="copyTraces" min="0" max="3"><output for="copyTraces"></output></label>
+          <label class="row">每行追加留白<input type="range" id="copyBlanks" min="0" max="3"><output for="copyBlanks"></output></label>
+          <p id="copyWarning" role="status" hidden>纸面空间不足，已减少跟写行。请缩小格子或页边距。</p>
         </div>
         <!-- 拼音编辑器与原文分开：无效编辑可留在这里，预览继续使用上次有效读音。 -->
         <div id="pinyinEditor" hidden>
@@ -112,6 +124,8 @@
         <label class="row" id="fontRow">汉字字体<select id="font"><option value="kai">楷体</option><option value="song">宋体</option><option value="hei">黑体</option><option value="fang">仿宋</option><option value="yahei">微软雅黑</option></select></label>
         <label class="row" id="articleSizeRow">正文字号<input type="range" id="articleSize" min="14" max="32"><output for="articleSize"></output></label>
         <label class="row" id="pyColorRow">拼音颜色<input type="color" id="pyColor"></label>
+        <label class="row" hidden>范字颜色<input id="copyInk" type="color"></label>
+        <label class="row" hidden>描红不透明度<input type="range" id="copyOpacity" min="10" max="100" step="5"><output for="copyOpacity"></output></label>
         <div id="gridRow" class="seg" aria-label="格子类型">
           <button data-grid="tian"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path stroke-dasharray="2 2" d="M2 10h16M10 2v16"/></svg>田字格</button>
           <button data-grid="mi"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path stroke-dasharray="2 2" d="M2 10h16M10 2v16M2 2l16 16M2 18 18 2"/></svg>米字格</button>

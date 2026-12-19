@@ -72,6 +72,8 @@
 
 启用「插入空行」时先按 `floor(8 / 2) = 4` 行原文切页，再为每行追加空行。空输入也生成一页。扩展纸型或滑块范围时，必须确保 `cols` 和 `capacity` 始终大于 0，否则切行或分页循环不能前进。
 
+`?type=copy` 直接打开文章的 `copy` 排版。`copyCols` 为 0 时以 `copySize` 的毫米数排整格，否则按列数反算实际格宽。只在排版快照里覆盖格宽和练习方式，返回普通格子时仍沿用原设置。中英文抄写以 `1 + copyTraces + copyBlanks` 行为一组；整组放不下时优先保留原文并提示。描红副本从换行后的单元生成，沿用原文的校音 id。
+
 ## 更新多语言使用指南
 
 修改 `docs/usage.md` 和 `docs/usage.<语言代码>.md`。第一段依次链接文档中心、文章示例和 PDF 样张。运行 `python -m pip install markdown-it-py` 后，在仓库根目录执行 `python docs/build_guide.py`，将生成的 `guide.html` 与 Markdown 一起提交。仅更新指南需要此步骤；网页本身不依赖 Python 或在线翻译服务。
