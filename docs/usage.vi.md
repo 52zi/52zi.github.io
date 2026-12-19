@@ -1,0 +1,53 @@
+# Tạo và in phiếu luyện viết
+
+[Tất cả ngôn ngữ](README.md) · [Mở bài đọc mẫu](https://52zi.github.io/editor.html?type=article) · [Xem mẫu in](../examples.pdf)
+
+## Bắt đầu
+
+Chọn **Tiếng Việt** trong trình đơn ngôn ngữ ở đầu trang. Khi đổi ngôn ngữ, các nút và đầu trang mặc định sẽ được dịch. Văn bản gốc, tiêu đề tự đặt và cách đọc đã sửa vẫn được giữ nguyên. Lần đầu mở trang, giao diện ở chế độ sáng. Nhấn **Tối** để đổi chế độ. Bản in và ảnh xuất ra luôn có nền trắng.
+
+Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở `editor.html` trong trình duyệt. Văn bản được xử lý trên thiết bị. **Hãy xuất phiếu trước khi đóng hoặc tải lại trang.** Trình duyệt ghi nhớ ngôn ngữ và giao diện nhưng không lưu bản nháp.
+
+## Một bài đọc, ba cách luyện
+
+Chọn **Chữ Hán → Bài đọc** để mở bài mẫu “Thuyền giấy sau mưa” hoặc dán văn bản của bạn. **Hoàn tất văn bản trước khi sửa pinyin.** Khi bạn sửa bản gốc, trình soạn sẽ xác định lại cách đọc theo ngữ cảnh và xóa các chỉnh sửa pinyin trong bản nháp đó.
+
+```text
+雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+```
+
+| Mục tiêu | Chọn | Kết quả |
+|---|---|---|
+| Đọc thành tiếng | Kèm pinyin | Pinyin luôn đi cùng chữ Hán khi xuống dòng. Có thể chỉnh cỡ chữ, màu pinyin và dấu thanh. |
+| Luyện phát âm | Chỉ pinyin | Chữ Hán có cách đọc được thay bằng pinyin. Chữ số và dấu câu được giữ lại. |
+| Viết chính tả | Luyện ô → Ô chữ 田 → Viết chữ Hán | Viết chữ Hán vào ô dưới pinyin. Chọn **Viết pinyin** nếu muốn điền cách đọc phía trên chữ Hán. |
+
+Chuyển giữa ba bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn **Từng chữ** hoặc **Từ** rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.
+
+## Sửa pinyin
+
+- **Sửa một chỗ:** nhấn vào pinyin trong bản xem trước rồi chọn gợi ý hoặc nhập `hang2`. Các bản tô theo của chữ đó cũng được cập nhật. Cùng chữ ấy ở vị trí khác vẫn giữ cách đọc cũ.
+- **Sửa nhiều chỗ:** sửa trong ô **Pinyin**. Ví dụ, `银行 行走` tương ứng với `yín háng xíng zǒu`. Mỗi chữ Hán có một âm tiết, cách nhau bằng dấu cách. Giữ nguyên dấu câu và phần tiếng Anh.
+- **Chỉ đánh dấu thanh một lần:** dùng `háng` hoặc `hang2`, không dùng `háng2`. Nhập `lv4` để có `lǜ`. Hãy tự kiểm tra tên người, địa danh và cách đọc tùy ngữ cảnh.
+- **Cảnh báo màu đỏ:** kiểm tra số âm tiết và dấu câu. Bản xem trước vẫn dùng pinyin hợp lệ gần nhất. Nhấn **Tạo lại** bên cạnh Pinyin để xóa mọi chỉnh sửa cách đọc trong bản nháp hiện tại.
+- **Sao chép hết:** sao chép pinyin của tất cả các trang theo tùy chọn dấu thanh hiện tại, không kèm các chỗ tự ngắt dòng theo chiều rộng giấy. Nếu trình duyệt chặn thao tác này, hãy sao chép phần đã chọn theo cách thủ công.
+
+## Các bài tập khác
+
+- **Ô chữ 田 trống:** chọn **Chữ Hán → Từ**, nhấn **Xóa**, chọn **Ô chữ 田** rồi tắt **Hiện pinyin**.
+- **Pinyin:** nhập `ni3 hao3 lv4` để có `nǐ hǎo lǜ`, hoặc chọn **Từ chữ Hán** để chuyển đổi.
+- **Tiếng Anh:** nhập `ABC` và bật **Ghép chữ hoa và thường** để luyện `Aa Bb Cc`. Muốn chép bài, chọn **Đoạn văn** rồi bật **Thêm hàng trống**.
+- **Chữ số:** trong **Nhóm số**, dùng dấu cách để tách nhóm, ví dụ `12 34 56`. **Dãy số** giữ thứ tự nhập và chỗ xuống dòng.
+
+## In hoặc lưu PDF
+
+Mặc định là A4 dọc. Bạn cũng có thể chọn A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter hoặc Legal. Khi đổi khổ hoặc hướng giấy, trình soạn sẽ chia lại trang và trở về trang đầu.
+
+1. Trong **Thiết lập trang**, chọn khổ giấy và hướng **Dọc** hoặc **Ngang**. Chỉnh lề theo thứ tự trên, dưới, trái, phải và chừa phần mép máy in không in được. Tắt **Đầu trang** để ẩn tiêu đề, họ tên và ngày. Số trang có tùy chọn riêng.
+2. Nếu số lần tô ít hơn đã chọn, hàng có thể không đủ chỗ cho cả nhóm tiếp theo. Hãy giảm cỡ ô, giảm lề hai bên hoặc tắt **Cách ô giữa các nhóm**.
+3. Nên dùng PDF hoặc PNG khi chia sẻ. PNG và SVG chỉ xuất trang hiện tại. SVG không nhúng phông chữ của thiết bị. Khi thấy nhiều trang cùng lúc, hãy kiểm tra số trang trên thanh công cụ và đường viền trang đang chọn.
+4. Với phiếu nhiều trang, nhấn **In / PDF** rồi chọn **Tất cả**, **Trang này** hoặc **Chọn trang**. Ví dụ, từ 3 đến 5 sẽ tạo ba trang và giữ số trang gốc. Trong hộp thoại in của trình duyệt, chọn tất cả các trang.
+5. Nếu tài liệu dài hơn 50 trang, 50 trang đầu được chọn sẵn. Thay đổi phạm vi để in từng đợt. `Ctrl+P` chuẩn bị toàn bộ tài liệu. Chọn đúng khổ và hướng giấy, đặt tỉ lệ 100%, không thêm lề và tắt đầu trang, chân trang của trình duyệt.
+
+**Ô in ra bị nhỏ?** In thử mẫu **Từ** ở khổ A4 dọc với thiết lập mặc định. Mười ô rộng 18 mm phải có tổng chiều rộng 180 mm. Kiểm tra tùy chọn vừa trang và tỉ lệ trong trình điều khiển máy in. Thu phóng bản xem trước không ảnh hưởng đến kích thước in.

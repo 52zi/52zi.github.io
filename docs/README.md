@@ -1,5 +1,11 @@
 # 墨格字帖文档
 
+## [使用与打印 · User guide](https://52zi.github.io/guide.html)
+
+[简体中文](usage.md) · [繁體中文](usage.zh-TW.md) · [English](usage.en.md) · [日本語](usage.ja.md) · [한국어](usage.ko.md) · [Español](usage.es.md) · [Français](usage.fr.md) · [Tiếng Việt](usage.vi.md)
+
+## 项目文档
+
 | 要做的事 | 从这里开始 |
 |---|---|
 | 把课文变成拼音读物、描红纸或默写题 | [使用与打印](usage.md) · [五页样张](../examples.pdf) |

@@ -1,0 +1,575 @@
+<!doctype html>
+<!-- 由 docs/build_guide.py 生成，请编辑 docs/usage*.md。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>使用与打印 · 墨格字帖</title>
+  <link rel="icon" href="mark.svg">
+  <script src="preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="home.css?v=8lang1">
+  <link rel="stylesheet" href="preferences.css?v=8lang1">
+  <style>
+    .prose{max-width:800px;overflow-wrap:anywhere}
+    .prose h1{font-size:clamp(28px,5vw,40px);margin-top:0}
+    .prose h2{border-top:1px solid var(--line);padding-top:24px}
+    .prose p,.prose li{margin:10px 0;color:var(--copy);font-size:16px}
+    .prose strong{color:var(--ink)}
+    .prose ul,.prose ol{padding-left:1.4em}
+    .prose a{text-decoration:underline;text-underline-offset:4px}
+    .prose code{font:inherit;background:var(--soft,#edf4ef);padding:1px 4px;border-radius:4px}
+    .prose pre{white-space:pre-wrap;background:var(--soft,#edf4ef);padding:16px;border-radius:10px;font:inherit}
+    .prose pre code{padding:0}
+    table{border-collapse:collapse;font-size:15px;width:100%}
+    th,td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:10px}
+    th{background:var(--soft,#edf4ef)}
+    @media(max-width:560px){.prose{padding-top:32px}table{font-size:14px}td,th{padding:6px}td:first-child{width:24%}td:nth-child(2){width:32%}}
+    @media print{header{display:none}.prose{max-width:none;padding:0}tr,li,pre{break-inside:avoid}h2{break-after:avoid}}
+  </style>
+  <script>
+    const pageMessages = {}, extraMessages = {};
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (Object.hasOwn(Preferences.languages,requested)) document.documentElement.lang = requested;
+  </script>
+  <script defer src="interface.js?v=guide1"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt="">墨格字帖</a>
+    <div class="preferences"></div>
+    <a class="homeLink" href="index.html">返回首页</a>
+  </div></header>
+  <main class="wrap prose" translate="no">
+<article lang="zh-CN">
+<h1>使用与打印</h1>
+<p><a href="editor.html?type=article">打开文章示例</a> · <a href="examples.pdf">查看打印样张</a></p>
+<h2>开始使用</h2>
+<p>在页面顶部的语言菜单选择「简体中文」。切换语言只改变界面和默认页眉，练习原文、手动校音和自定义标题都会保留。首次使用默认白天模式，点击「夜晚」可以切换主题。打印和导出的纸张始终为白底。</p>
+<p>要离线使用，下载并解压整个项目，直接用浏览器打开 <code>editor.html</code>。练习内容在本机处理。<strong>关闭或刷新页面前请先导出</strong>，浏览器只记住语言和主题，不保存草稿。</p>
+<h2>同一篇文章，生成三种练习</h2>
+<p>选「汉字字帖 → 文章」，打开内置示例《雨后的纸船》。也可以粘贴自己的文章。<strong>先定稿，再校音</strong>：编辑原文会重新计算上下文并清空当前稿的人工读音。</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>选择</th>
+<th>纸面效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带读</td>
+<td>整篇注音</td>
+<td>拼音随对应汉字换行。可调字号、拼音颜色和声调。</td>
+</tr>
+<tr>
+<td>练拼读</td>
+<td>纯拼音</td>
+<td>有读音的汉字只显示拼音，保留标点、数字等其他内容。</td>
+</tr>
+<tr>
+<td>默写</td>
+<td>格子练写 → 田字格 → 看拼音写汉字</td>
+<td>拼音在上，下面留空格。改选「看汉字写拼音」则上方留空。</td>
+</tr>
+</tbody>
+</table>
+<p>同一篇文章在三种排版之间切换会保留校音。要让每个字或每个词独占一行、后面重复描红，请改用「单字」或「词组」并填入练习内容。不同子类型各有一份草稿，刷新页面后重置。</p>
+<h2>校正读音</h2>
+<ul>
+<li><strong>改一处</strong>：点预览里的拼音，在候选读音中选择，或输入 <code>hang2</code>。对应的描红副本一起更新，其他位置的同一个字不受影响。</li>
+<li><strong>批量改</strong>：在「生成拼音」里编辑。<code>银行 行走</code> 对应 <code>yín háng xíng zǒu</code>。一个汉字一个音节，用空格分隔，保留原文里的标点和英文。</li>
+<li><strong>声调只写一次</strong>：写 <code>háng</code> 或 <code>hang2</code>，不要写 <code>háng2</code>。<code>lv4</code> 表示 <code>lǜ</code>。单字和全文校音会检查单音节拼写，不能替代对人名、地名和语境读音的核对。</li>
+<li><strong>无法同步</strong>：先核对音节数量和标点。出现红色提示时，预览暂用上一次有效的结果。点击「重新注音」会清除当前草稿的全部校音。</li>
+<li><strong>复制全文</strong>：复制的是当前声调设置下的整段拼音，不含因纸张宽度产生的自动折行。浏览器限制剪贴板访问时，按提示手动复制。</li>
+</ul>
+<h2>其他练习</h2>
+<ul>
+<li><strong>空白田字格</strong>：选「汉字字帖 → 词组」，点「清空」，选「田字格」，关闭「显示拼音」。</li>
+<li><strong>拼音字帖</strong>：直接输入 <code>ni3 hao3 lv4</code>，会得到 <code>nǐ hǎo lǜ</code>。选「汉字转拼音」可从汉字生成音节。</li>
+<li><strong>英文字帖</strong>：输入 <code>ABC</code>，打开「大小写成对」练习 <code>Aa Bb Cc</code>。选「段落」并打开「插入空行」可逐行抄写。</li>
+<li><strong>数字字帖</strong>：「数字组合」用空格分开，如 <code>12 34 56</code>；「连续书写」按输入顺序填格并保留换行。</li>
+</ul>
+<h2>打印前检查</h2>
+<p>默认是 A4 纵向。也可以选 A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter 或 Legal。切换纸张或方向会重新分页并返回第一页。</p>
+<ol>
+<li>在「页面设置」选择纸张尺寸和「纵向 / 横向」，再调整四边距，顺序是上、下、左、右。B5、16K 有多种规格，请按下拉框中的毫米尺寸核对。关闭「显示页眉」即可同时去掉标题、姓名和日期；页码独立控制。实物打印时要给打印机的不可打印区域留余量。</li>
+<li>字帖里出现整组描红比设定次数少，通常是这一行放不下完整的下一组。缩小格宽、减少左右边距或关闭组间空格即可增大容量。</li>
+<li>发给别人用 PDF 或 PNG。PNG 和 SVG 只导出当前页；SVG 未嵌入本机字体。缩小时如果能同时看到多页，按工具栏页码和纸张外框核对目标页。</li>
+<li>多页字帖点击「打印 / PDF」，选择「全部页面」「当前页」或「指定页码」。例如填 3 到 5，会准备三页，保留原始页脚编号。到浏览器打印窗口选「全部」，无需再次输入范围。</li>
+<li>超过 50 页时默认准备前 50 页，可改为其他范围。长文建议分批打印；直接按 Ctrl+P 会准备完整文档。打印或另存 PDF 时核对纸张和方向，选 100% 缩放、无额外边距，并关闭<strong>浏览器</strong>的页眉和页脚。</li>
+</ol>
+<p><strong>纸上格宽不对？</strong> 先用默认 18 mm、10 列的词组模板打印一页。用尺量一整行外框，目标宽度为 180 mm。若整体等比例缩小，先检查打印对话框里的「适合页面」及打印机驱动缩放；网页预览的缩放比例不改变格宽。</p>
+</article>
+<article lang="en" hidden>
+<h1>Using and printing worksheets</h1>
+<p><a href="editor.html?type=article">Open the sample passage</a> · <a href="examples.pdf">View sample sheets</a></p>
+<h2>Get started</h2>
+<p>Choose <strong>English</strong> from the language menu at the top. Switching languages changes the controls and default header, but keeps your text, custom title and pronunciation corrections. The site starts in light mode. Choose <strong>Dark</strong> to switch themes. Printed sheets and exported images always have a white background.</p>
+<p>To work offline, download and extract the entire project, then open <code>editor.html</code> in your browser. Text stays on your device. <strong>Export before closing or reloading the page.</strong> The browser remembers your theme and language, but not your drafts.</p>
+<h2>Make three exercises from one passage</h2>
+<p>Choose <strong>Chinese → Passage</strong> to open “A Paper Boat After Rain,” or paste your own text. <strong>Finish editing the text before correcting pinyin.</strong> Changing the source recalculates readings in context and clears manual corrections for that draft.</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Choose</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read aloud</td>
+<td>Read along</td>
+<td>Pinyin stays with each character across line breaks. Adjust text size, pinyin color and tone marks.</td>
+</tr>
+<tr>
+<td>Practice pronunciation</td>
+<td>Pinyin only</td>
+<td>Pinyin replaces characters with known readings. Numbers and punctuation stay in place.</td>
+</tr>
+<tr>
+<td>Take dictation</td>
+<td>Grid → Cross → Write characters</td>
+<td>Write characters in the cells under the pinyin. Choose <strong>Write pinyin</strong> instead to fill in the lines above the characters.</td>
+</tr>
+</tbody>
+</table>
+<p>Switching between these layouts keeps your corrections. For one character or word per row with repeated tracing, choose <strong>Characters</strong> or <strong>Words</strong> and enter your text there. Each exercise has its own temporary draft.</p>
+<h2>Correct pinyin</h2>
+<ul>
+<li><strong>One occurrence:</strong> Click a reading in the preview. Pick a suggestion or enter <code>hang2</code>. Its tracing copies change too, but the same character elsewhere keeps its own reading.</li>
+<li><strong>Several readings:</strong> Edit the <strong>Pinyin</strong> box. For example, <code>银行 行走</code> becomes <code>yín háng xíng zǒu</code>. Use one syllable per character, separated by spaces. Keep punctuation and English text intact.</li>
+<li><strong>Mark the tone once:</strong> Use <code>háng</code> or <code>hang2</code>, not <code>háng2</code>. Type <code>lv4</code> for <code>lǜ</code>. Check names, places and context-dependent readings yourself.</li>
+<li><strong>Red warning:</strong> Check the syllable count and punctuation. The preview keeps the last valid reading. <strong>Reset</strong> next to Pinyin clears all corrections for this draft.</li>
+<li><strong>Copy all:</strong> Copies pinyin from every page using the current tone setting, without automatic line wraps. If the browser blocks clipboard access, copy the selected text manually.</li>
+</ul>
+<h2>Other exercises</h2>
+<ul>
+<li><strong>Blank grid:</strong> Choose <strong>Chinese → Words</strong>, click <strong>Clear</strong>, select <strong>Cross</strong> and turn off <strong>Show pinyin</strong>.</li>
+<li><strong>Pinyin:</strong> Type <code>ni3 hao3 lv4</code> to get <code>nǐ hǎo lǜ</code>, or choose <strong>From Chinese</strong> to convert characters.</li>
+<li><strong>English:</strong> Enter <code>ABC</code> and enable <strong>Pair upper/lowercase</strong> to practice <code>Aa Bb Cc</code>. For copywork, choose <strong>Paragraph</strong> and <strong>Add blank rows</strong>.</li>
+<li><strong>Numbers:</strong> In <strong>Groups</strong>, separate numbers with spaces, as in <code>12 34 56</code>. <strong>Sequence</strong> keeps the order and line breaks you enter.</li>
+</ul>
+<h2>Print or save a PDF</h2>
+<p>The default is A4 portrait. Other sizes are A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter and Legal. Changing size or orientation repaginates the worksheet and returns to page one.</p>
+<ol>
+<li>In <strong>Page setup</strong>, choose the paper size and <strong>Portrait</strong> or <strong>Landscape</strong>. Set margins in this order: top, bottom, left, right. Allow for the printer’s nonprintable edges. Turning off <strong>Header</strong> hides the title, name and date. Page numbers are independent.</li>
+<li>If a tracing repeat is missing, a complete copy may not fit on that row. Reduce the cell size or side margins, or turn off <strong>Space between groups</strong>.</li>
+<li>Use PDF or PNG for sharing. PNG and SVG export only the current page. SVG does not embed local fonts. If several pages are visible, check the toolbar page number and highlighted page outline.</li>
+<li>For multiple pages, click <strong>Print / PDF</strong> and choose <strong>All pages</strong>, <strong>Current page</strong> or <strong>Page range</strong>. Selecting 3–5 prepares three pages with their original numbers. Choose <strong>All</strong> in the browser’s print dialog to print those three pages.</li>
+<li>For more than 50 pages, the first 50 are preselected. Change the range to print in batches. <code>Ctrl+P</code> prepares the entire document. Match the paper size and orientation, use 100% scale with no extra margins, and disable browser headers and footers.</li>
+</ol>
+<p><strong>Cells too small?</strong> Print a test page using the default A4 portrait Words template. Ten 18 mm cells should measure 180 mm across. Check “Fit to page” and printer driver scaling. Preview zoom does not affect print size.</p>
+</article>
+<article lang="es" hidden>
+<h1>Cómo crear e imprimir fichas</h1>
+<p><a href="editor.html?type=article">Abrir el texto de ejemplo</a> · <a href="examples.pdf">Ver fichas de muestra</a></p>
+<h2>Primeros pasos</h2>
+<p>Elige <strong>Español</strong> en el menú de idiomas de la parte superior. Al cambiar de idioma se traducen los controles y el encabezado predeterminado. Se conservan el texto, el título personalizado y las correcciones. La primera vez se usa el modo claro. Pulsa <strong>Oscuro</strong> para cambiarlo. Las fichas impresas y las imágenes exportadas siempre tienen fondo blanco.</p>
+<p>Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre <code>editor.html</code> en el navegador. El texto se procesa en tu dispositivo. <strong>Exporta la ficha antes de cerrar o recargar la página.</strong> El navegador recuerda el idioma y el tema, pero no los borradores.</p>
+<h2>Un texto, tres ejercicios</h2>
+<p>Elige <strong>Chino → Texto</strong> para abrir «El barco de papel» o pega tu propio texto. <strong>Termina de editar el original antes de corregir el pinyin.</strong> Si cambias el texto, se recalculan las lecturas según el contexto y se borran las correcciones manuales de ese borrador.</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Selección</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leer en voz alta</td>
+<td>Lectura</td>
+<td>El pinyin acompaña a cada carácter incluso al cambiar de línea. Puedes ajustar el tamaño, el color del pinyin y los tonos.</td>
+</tr>
+<tr>
+<td>Practicar la pronunciación</td>
+<td>Solo pinyin</td>
+<td>Se sustituyen los caracteres que tienen lectura y se conservan las cifras y los signos de puntuación.</td>
+</tr>
+<tr>
+<td>Hacer un dictado</td>
+<td>Cuadrícula → Cruz → Escribir hanzi</td>
+<td>Escribe los caracteres debajo del pinyin. Con <strong>Escribir pinyin</strong> quedan líneas vacías encima de los caracteres.</td>
+</tr>
+</tbody>
+</table>
+<p>Puedes alternar entre estos diseños sin perder las correcciones. Para repasar un carácter o una palabra por fila, selecciona <strong>Caracteres</strong> o <strong>Palabras</strong> e introduce el contenido. Cada ejercicio tiene un borrador temporal propio.</p>
+<h2>Corregir el pinyin</h2>
+<ul>
+<li><strong>Una aparición:</strong> pulsa una lectura en la vista previa. Elige una sugerencia o escribe <code>hang2</code>. También cambian las copias para repasar, pero no el mismo carácter en otras posiciones.</li>
+<li><strong>Varias lecturas:</strong> edita el campo <strong>Pinyin</strong>. Por ejemplo, <code>银行 行走</code> corresponde a <code>yín háng xíng zǒu</code>. Separa las sílabas con espacios, una por carácter. Conserva la puntuación y el texto en inglés.</li>
+<li><strong>Marca el tono una sola vez:</strong> usa <code>háng</code> o <code>hang2</code>, nunca <code>háng2</code>. Escribe <code>lv4</code> para obtener <code>lǜ</code>. Revisa los nombres propios, los lugares y las lecturas que dependen del contexto.</li>
+<li><strong>Aviso rojo:</strong> comprueba el número de sílabas y la puntuación. La vista previa conserva la última versión válida. <strong>Restaurar</strong> junto a Pinyin borra todas las correcciones del borrador actual.</li>
+<li><strong>Copiar todo:</strong> copia el pinyin de todas las páginas con la configuración actual de tonos y sin los saltos de línea automáticos. Si el navegador bloquea el portapapeles, copia manualmente la selección.</li>
+</ul>
+<h2>Otros ejercicios</h2>
+<ul>
+<li><strong>Cuadrícula vacía:</strong> elige <strong>Chino → Palabras</strong>, pulsa <strong>Borrar</strong>, selecciona <strong>Cruz</strong> y desactiva <strong>Mostrar pinyin</strong>.</li>
+<li><strong>Pinyin:</strong> escribe <code>ni3 hao3 lv4</code> para obtener <code>nǐ hǎo lǜ</code> o elige <strong>Desde chino</strong> para convertir caracteres.</li>
+<li><strong>Inglés:</strong> escribe <code>ABC</code> y activa <strong>Mayúsculas y minúsculas</strong> para practicar <code>Aa Bb Cc</code>. Para copiar un texto, elige <strong>Párrafo</strong> y <strong>Añadir filas vacías</strong>.</li>
+<li><strong>Números:</strong> en <strong>Grupos</strong>, separa los números con espacios, por ejemplo <code>12 34 56</code>. <strong>Secuencia</strong> respeta el orden y los saltos de línea.</li>
+</ul>
+<h2>Imprimir o guardar en PDF</h2>
+<p>El formato inicial es A4 vertical. También puedes elegir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter o Legal. Al cambiar el tamaño o la orientación se vuelven a distribuir las páginas y se muestra la primera.</p>
+<ol>
+<li>En <strong>Página</strong>, elige el papel y la orientación <strong>Vertical</strong> u <strong>Horizontal</strong>. Ajusta los márgenes superior, inferior, izquierdo y derecho respetando la zona no imprimible. Desactiva <strong>Encabezado</strong> para ocultar el título, el nombre y la fecha. La numeración se controla por separado.</li>
+<li>Si faltan repeticiones, puede que no quepa otro grupo completo en la fila. Reduce la celda o los márgenes laterales, o desactiva <strong>Espacio entre grupos</strong>.</li>
+<li>Para compartir, usa PDF o PNG. PNG y SVG solo exportan la página actual. SVG no incluye las fuentes locales. Si ves varias páginas, comprueba el número de la barra de herramientas y el contorno resaltado.</li>
+<li>En fichas de varias páginas, pulsa <strong>Imprimir / PDF</strong> y elige <strong>Todas</strong>, <strong>Página actual</strong> o <strong>Intervalo</strong>. Del 3 al 5 se preparan tres páginas con sus números originales. En el diálogo del navegador elige todas las páginas.</li>
+<li>Si hay más de 50 páginas, se preseleccionan las primeras 50. Cambia el intervalo para imprimir por lotes. <code>Ctrl+P</code> prepara el documento entero. Usa el mismo papel y orientación, escala del 100 %, sin márgenes adicionales ni encabezados o pies del navegador.</li>
+</ol>
+<p><strong>¿Las celdas salen pequeñas?</strong> Imprime una ficha de <strong>Palabras</strong> en A4 vertical con los ajustes iniciales. Diez celdas de 18 mm deben medir 180 mm en total. Revisa «Ajustar a página» y la escala del controlador de la impresora. El zoom de la vista previa no altera la impresión.</p>
+</article>
+<article lang="fr" hidden>
+<h1>Créer et imprimer des fiches</h1>
+<p><a href="editor.html?type=article">Ouvrir le texte d’exemple</a> · <a href="examples.pdf">Voir les modèles imprimables</a></p>
+<h2>Premiers pas</h2>
+<p>Choisissez <strong>Français</strong> dans le menu des langues en haut de la page. Le changement de langue traduit les commandes et l’en-tête par défaut. Votre texte, votre titre personnalisé et vos corrections restent en place. Le mode clair est actif à la première visite. Cliquez sur <strong>Sombre</strong> pour changer de thème. Les impressions et les images exportées gardent un fond blanc.</p>
+<p>Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez <code>editor.html</code> dans votre navigateur. Le texte est traité sur votre appareil. <strong>Exportez votre fiche avant de fermer ou de recharger la page.</strong> Le navigateur mémorise la langue et le thème, mais pas les brouillons.</p>
+<h2>Un texte, trois exercices</h2>
+<p>Choisissez <strong>Chinois → Texte</strong> pour ouvrir « Le bateau en papier » ou collez votre propre texte. <strong>Terminez la rédaction avant de corriger le pinyin.</strong> Toute modification du texte recalcule la prononciation en contexte et efface les corrections manuelles du brouillon concerné.</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Objectif</th>
+<th>Sélection</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire à voix haute</td>
+<td>Lecture</td>
+<td>Le pinyin suit chaque caractère, même en fin de ligne. Réglez la taille du texte, la couleur du pinyin et les tons.</td>
+</tr>
+<tr>
+<td>Travailler la prononciation</td>
+<td>Pinyin seul</td>
+<td>Le pinyin remplace les caractères dont la lecture est connue. Les chiffres et la ponctuation restent visibles.</td>
+</tr>
+<tr>
+<td>Faire une dictée</td>
+<td>Grille → Croix → Écrire les hanzi</td>
+<td>Écrivez les caractères sous le pinyin. Avec <strong>Écrire le pinyin</strong>, les lignes au-dessus des caractères restent vides.</td>
+</tr>
+</tbody>
+</table>
+<p>Vous pouvez passer d’une présentation à l’autre sans perdre vos corrections. Pour repasser un caractère ou un mot par ligne, choisissez <strong>Caractères</strong> ou <strong>Mots</strong> et saisissez le contenu. Chaque exercice a son propre brouillon temporaire.</p>
+<h2>Corriger le pinyin</h2>
+<ul>
+<li><strong>Une occurrence :</strong> cliquez sur la lecture dans l’aperçu. Sélectionnez une proposition ou saisissez <code>hang2</code>. La correction s’applique aussi aux copies à repasser, sans modifier les autres occurrences du caractère.</li>
+<li><strong>Plusieurs lectures :</strong> modifiez le champ <strong>Pinyin</strong>. Par exemple, <code>银行 行走</code> donne <code>yín háng xíng zǒu</code>. Séparez les syllabes par des espaces, à raison d’une par caractère. Conservez la ponctuation et les mots anglais.</li>
+<li><strong>Un seul ton :</strong> écrivez <code>háng</code> ou <code>hang2</code>, jamais <code>háng2</code>. Tapez <code>lv4</code> pour obtenir <code>lǜ</code>. Vérifiez les noms propres, les lieux et les lectures qui dépendent du contexte.</li>
+<li><strong>Avertissement rouge :</strong> vérifiez le nombre de syllabes et la ponctuation. L’aperçu conserve la dernière version valide. <strong>Rétablir</strong> à côté de Pinyin efface toutes les corrections du brouillon en cours.</li>
+<li><strong>Tout copier :</strong> copie le pinyin de toutes les pages avec le réglage actuel des tons, sans les retours automatiques à la ligne. Si le navigateur bloque le presse-papiers, copiez la sélection manuellement.</li>
+</ul>
+<h2>Autres exercices</h2>
+<ul>
+<li><strong>Grille vierge :</strong> dans <strong>Chinois → Mots</strong>, cliquez sur <strong>Effacer</strong>, choisissez <strong>Croix</strong> et désactivez <strong>Afficher le pinyin</strong>.</li>
+<li><strong>Pinyin :</strong> saisissez <code>ni3 hao3 lv4</code> pour obtenir <code>nǐ hǎo lǜ</code> ou choisissez <strong>Depuis le chinois</strong> pour convertir des caractères.</li>
+<li><strong>Anglais :</strong> saisissez <code>ABC</code> et activez <strong>Majuscules et minuscules</strong> pour obtenir <code>Aa Bb Cc</code>. Pour recopier un passage, choisissez <strong>Paragraphe</strong> et <strong>Ajouter des lignes vides</strong>.</li>
+<li><strong>Chiffres :</strong> dans <strong>Groupes</strong>, séparez les nombres par des espaces, par exemple <code>12 34 56</code>. <strong>Suite</strong> conserve l’ordre et les retours à la ligne.</li>
+</ul>
+<h2>Imprimer ou enregistrer au format PDF</h2>
+<p>Le format initial est A4 portrait. Vous pouvez aussi choisir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter ou Legal. Tout changement de format ou d’orientation recalcule la pagination et réaffiche la première page.</p>
+<ol>
+<li>Dans <strong>Mise en page</strong>, choisissez le papier et l’orientation <strong>Portrait</strong> ou <strong>Paysage</strong>. Réglez les marges dans l’ordre haut, bas, gauche, droite en tenant compte des bords non imprimables. Désactivez <strong>En-tête</strong> pour masquer le titre, le nom et la date. La pagination se règle séparément.</li>
+<li>S’il manque une répétition, la ligne est peut-être trop courte pour un groupe entier de plus. Réduisez la taille des cases ou les marges latérales, ou désactivez <strong>Espacer les groupes</strong>.</li>
+<li>Pour partager, préférez le PDF ou le PNG. Les formats PNG et SVG n’exportent que la page active. Le SVG n’intègre pas les polices locales. Si plusieurs pages sont visibles, vérifiez le numéro dans la barre d’outils et le contour de la page sélectionnée.</li>
+<li>Pour une fiche de plusieurs pages, cliquez sur <strong>Imprimer / PDF</strong>, puis sur <strong>Toutes</strong>, <strong>Page active</strong> ou <strong>Sélection</strong>. La plage 3 à 5 prépare trois pages avec leurs numéros d’origine. Dans la fenêtre d’impression du navigateur, choisissez toutes les pages.</li>
+<li>Au-delà de 50 pages, les 50 premières sont présélectionnées. Modifiez la plage pour imprimer par lots. <code>Ctrl+P</code> prépare le document entier. Vérifiez le papier et l’orientation, imprimez à 100 % sans marges supplémentaires et désactivez les en-têtes et pieds de page du navigateur.</li>
+</ol>
+<p><strong>Cases trop petites ?</strong> Imprimez une fiche <strong>Mots</strong> au format A4 portrait avec les réglages par défaut. Dix cases de 18 mm doivent mesurer 180 mm au total. Vérifiez l’option d’ajustement à la page et l’échelle du pilote d’impression. Le zoom de l’aperçu ne modifie pas la taille imprimée.</p>
+</article>
+<article lang="ja" hidden>
+<h1>練習シートの作り方と印刷</h1>
+<p><a href="editor.html?type=article">例文を開く</a> · <a href="examples.pdf">印刷見本</a></p>
+<h2>はじめに</h2>
+<p>画面上部の言語メニューで「日本語」を選びます。言語を切り替えると操作画面と既定のヘッダーが変わります。原文、修正した読み、自分で付けた表題はそのままです。初回はライトモードです。「ダーク」で切り替えても、印刷と画像出力は白地のままです。</p>
+<p>オフラインではプロジェクト一式をダウンロードして展開し、ブラウザーで <code>editor.html</code> を開きます。文章は端末内で処理されます。<strong>ページを閉じたり再読み込みしたりする前に出力してください。</strong> 言語とテーマは記憶されますが、下書きは消えます。</p>
+<h2>一つの文章で三つの練習</h2>
+<p>「漢字 → 文章」で例文「雨上がりの紙の舟」を開くか、自分の文章を貼り付けます。<strong>原文を確定してから読みを直してください。</strong> 原文を編集すると文脈に合わせて読みが再計算され、その下書きの修正が消えます。</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>選択する項目</th>
+<th>紙面の見え方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音読</td>
+<td>読み付き</td>
+<td>改行しても漢字とピンインが一緒に並びます。文字サイズ、ピンインの色、声調の表示を調整できます。</td>
+</tr>
+<tr>
+<td>発音練習</td>
+<td>ピンインのみ</td>
+<td>読みのある漢字をピンインに置き換え、数字や句読点は残します。</td>
+</tr>
+<tr>
+<td>書き取り</td>
+<td>マス練習 → 田字マス → 漢字を書く</td>
+<td>ピンインの下に漢字を書きます。「ピンインを書く」なら漢字の上の四線が空欄になります。</td>
+</tr>
+</tbody>
+</table>
+<p>三つのレイアウトを切り替えても読みの修正は残ります。一行に一文字または一語ずつ繰り返しなぞるには、「一文字」または「単語」を選んで入力します。練習の種類ごとに下書きが一時保存されます。</p>
+<h2>ピンインを修正する</h2>
+<ul>
+<li><strong>一か所だけ</strong>：プレビューのピンインを押し、候補を選ぶか <code>hang2</code> と入力します。その箇所のなぞり字にも反映されますが、別の箇所にある同じ漢字の読みは変わりません。</li>
+<li><strong>まとめて修正</strong>：「ピンイン」欄で編集します。例：<code>银行 行走</code> → <code>yín háng xíng zǒu</code>。漢字一字に一音節を対応させ、空白で区切ります。原文の句読点と英字は残します。</li>
+<li><strong>声調は一度だけ</strong>：<code>háng</code> または <code>hang2</code> と書き、<code>háng2</code> は使いません。<code>lv4</code> は <code>lǜ</code> になります。人名、地名、文脈によって変わる読みはご自身で確認してください。</li>
+<li><strong>赤い警告</strong>：音節数と句読点を確認します。プレビューは直前の有効な読みを使います。「再生成」を押すと現在の下書きの修正がすべて消えます。</li>
+<li><strong>すべてコピー</strong>：現在の声調設定で全ページのピンインをコピーします。紙幅による折り返しは含みません。ブラウザーがコピーを制限する場合は選択された文字を手動でコピーします。</li>
+</ul>
+<h2>その他の練習</h2>
+<ul>
+<li><strong>空白の田字マス</strong>：「漢字 → 単語」で「クリア」を押し、「田字マス」を選んで「ピンインを表示」をオフにします。</li>
+<li><strong>ピンイン</strong>：<code>ni3 hao3 lv4</code> と入力すると <code>nǐ hǎo lǜ</code> になります。「漢字から変換」も使えます。</li>
+<li><strong>英字</strong>：<code>ABC</code> を入力し「大文字と小文字のペア」をオンにすると <code>Aa Bb Cc</code> を練習できます。書き写しには「段落」と「空行を挿入」を使います。</li>
+<li><strong>数字</strong>：「数の組」では <code>12 34 56</code> のように空白で区切ります。「続け書き」は入力順と改行を保ちます。</li>
+</ul>
+<h2>印刷と PDF 保存</h2>
+<p>既定は A4 縦向きです。A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter、Legal も選べます。用紙サイズや向きを変えると改ページが再計算され、先頭ページに戻ります。</p>
+<ol>
+<li>「ページ設定」で用紙サイズと「縦向き」または「横向き」を選び、上・下・左・右の余白を設定します。プリンターの印刷できない範囲を考慮してください。「ヘッダー」をオフにすると表題、氏名、日付が消えます。ページ番号は別に設定できます。</li>
+<li>なぞり字の回数が少ないときは、次の一組が行に収まりません。マスか左右の余白を小さくするか、「グループ間を一マス空ける」をオフにします。</li>
+<li>共有には PDF か PNG が適しています。PNG と SVG は現在のページのみです。SVG に端末のフォントは埋め込まれません。複数ページが見えるときはツールバーのページ番号と枠を確認します。</li>
+<li>複数ページの場合は「印刷 / PDF」で「すべて」「現在のページ」「範囲を指定」から選びます。3～5 を指定すると、元の番号を保った三ページが準備されます。ブラウザーの印刷画面では全ページを選びます。</li>
+<li>50 ページを超えると先頭の 50 ページが選択されます。範囲を変えて分割印刷できます。<code>Ctrl+P</code> では全文を準備します。用紙と向きを合わせ、倍率 100%、追加余白なしにし、ブラウザーのヘッダーとフッターをオフにします。</li>
+</ol>
+<p><strong>マスが小さいとき</strong>：既定の A4 縦向きの「単語」で試し刷りします。18 mm のマス十個で横幅は 180 mm です。「用紙に合わせる」とプリンタードライバーの倍率を確認してください。プレビューのズームは印刷寸法に影響しません。</p>
+</article>
+<article lang="ko" hidden>
+<h1>연습지 만들기와 인쇄</h1>
+<p><a href="editor.html?type=article">예문 열기</a> · <a href="examples.pdf">인쇄 예시</a></p>
+<h2>시작하기</h2>
+<p>화면 위쪽의 언어 메뉴에서 <strong>한국어</strong>를 선택하세요. 언어를 바꾸면 화면과 기본 머리글이 바뀌고, 원문과 직접 수정한 발음, 직접 쓴 제목은 유지됩니다. 처음에는 밝은 화면이 표시됩니다. <strong>어둡게</strong>를 눌러도 인쇄물과 내보낸 이미지는 흰 바탕입니다.</p>
+<p>오프라인에서는 프로젝트 전체를 내려받아 압축을 풀고 브라우저에서 <code>editor.html</code>을 여세요. 글은 기기에서 처리됩니다. <strong>페이지를 닫거나 새로 고치기 전에 연습지를 내보내세요.</strong> 언어와 테마는 기억하지만 초안은 사라집니다.</p>
+<h2>글 한 편으로 세 가지 연습하기</h2>
+<p><strong>한자 → 본문</strong>에서 예문 「비 온 뒤의 종이배」를 열거나 직접 글을 붙여 넣으세요. <strong>원문을 완성한 뒤 병음을 수정하세요.</strong> 원문을 편집하면 문맥에 따라 발음을 다시 계산하고 해당 초안의 수동 수정을 지웁니다.</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>목표</th>
+<th>선택</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>소리 내어 읽기</td>
+<td>병음 표시</td>
+<td>줄이 바뀌어도 한자와 병음이 함께 표시됩니다. 글자 크기, 병음 색상과 성조 표시를 조절할 수 있습니다.</td>
+</tr>
+<tr>
+<td>발음 연습</td>
+<td>병음만</td>
+<td>발음이 있는 한자는 병음으로 바뀌고 숫자와 문장 부호는 남습니다.</td>
+</tr>
+<tr>
+<td>받아쓰기</td>
+<td>칸 연습 → 십자 → 한자 쓰기</td>
+<td>병음 아래 빈칸에 한자를 씁니다. <strong>병음 쓰기</strong>를 선택하면 한자 위에 병음을 쓸 자리가 생깁니다.</td>
+</tr>
+</tbody>
+</table>
+<p>세 가지 배치를 바꾸어도 발음 수정은 유지됩니다. 한 줄에 한 글자나 한 낱말씩 반복해서 쓰려면 <strong>한 글자</strong> 또는 <strong>낱말</strong>을 선택하고 내용을 입력하세요. 연습 종류마다 별도의 초안이 있습니다.</p>
+<h2>병음 고치기</h2>
+<ul>
+<li><strong>한 곳만 수정:</strong> 미리 보기에서 병음을 누르고 후보를 선택하거나 <code>hang2</code>를 입력하세요. 해당 위치를 따라 쓰는 글자도 함께 바뀌지만 다른 위치의 같은 글자는 바뀌지 않습니다.</li>
+<li><strong>여러 곳 수정:</strong> <strong>병음</strong> 입력란에서 고치세요. 예를 들어 <code>银行 行走</code>는 <code>yín háng xíng zǒu</code>입니다. 한자 하나에 한 음절씩 띄어 쓰고 원문의 문장 부호와 영문은 남겨 두세요.</li>
+<li><strong>성조는 한 번만:</strong> <code>háng</code> 또는 <code>hang2</code>를 쓰고 <code>háng2</code>는 쓰지 마세요. <code>lv4</code>는 <code>lǜ</code>입니다. 인명, 지명, 문맥에 따라 달라지는 발음은 직접 확인하세요.</li>
+<li><strong>빨간 경고:</strong> 음절 수와 문장 부호를 확인하세요. 미리 보기에는 직전의 유효한 병음이 표시됩니다. 병음 옆의 <strong>초기화</strong>를 누르면 현재 초안에서 수정한 발음이 모두 지워집니다.</li>
+<li><strong>모두 복사:</strong> 현재 성조 설정으로 모든 쪽의 병음을 복사합니다. 용지 너비에 따른 자동 줄 바꿈은 제외됩니다. 브라우저에서 복사를 제한하면 선택된 내용을 직접 복사하세요.</li>
+</ul>
+<h2>다른 연습</h2>
+<ul>
+<li><strong>빈 십자 칸:</strong> <strong>한자 → 낱말</strong>에서 <strong>지우기</strong>를 누르고 <strong>십자</strong>를 선택한 뒤 <strong>병음 표시</strong>를 끄세요.</li>
+<li><strong>병음:</strong> <code>ni3 hao3 lv4</code>를 입력하면 <code>nǐ hǎo lǜ</code>가 됩니다. <strong>한자 변환</strong>으로 한자에서 병음을 만들 수도 있습니다.</li>
+<li><strong>영어:</strong> <code>ABC</code>를 입력하고 <strong>대소문자 짝짓기</strong>를 켜면 <code>Aa Bb Cc</code>를 연습할 수 있습니다. 문단을 베껴 쓰려면 <strong>문단</strong>과 <strong>빈 줄 추가</strong>를 선택하세요.</li>
+<li><strong>숫자:</strong> <strong>숫자 묶음</strong>에서는 <code>12 34 56</code>처럼 띄어 쓰세요. <strong>이어 쓰기</strong>는 입력 순서와 줄 바꿈을 유지합니다.</li>
+</ul>
+<h2>인쇄 및 PDF 저장</h2>
+<p>기본 용지는 A4 세로입니다. A3, A5, B5(176 × 250 mm), 16K(184 × 260 mm), Letter, Legal도 지원합니다. 크기나 방향을 바꾸면 쪽을 다시 나누고 첫 쪽으로 돌아갑니다.</p>
+<ol>
+<li><strong>쪽 설정</strong>에서 용지 크기와 <strong>세로</strong> 또는 <strong>가로</strong>를 선택하세요. 프린터가 인쇄할 수 없는 부분을 고려해 위, 아래, 왼쪽, 오른쪽 여백을 조정하세요. <strong>머리글</strong>을 끄면 제목, 이름, 날짜가 사라집니다. 쪽 번호는 따로 설정합니다.</li>
+<li>따라 쓰기 횟수가 적다면 다음 묶음이 한 줄에 다 들어가지 않는 경우입니다. 칸이나 좌우 여백을 줄이거나 <strong>묶음 사이 한 칸</strong>을 끄세요.</li>
+<li>공유할 때는 PDF나 PNG가 좋습니다. PNG와 SVG는 현재 쪽만 저장합니다. SVG에는 기기의 글꼴이 포함되지 않습니다. 여러 쪽이 보이면 도구 모음의 쪽 번호와 강조된 테두리를 확인하세요.</li>
+<li>여러 쪽이면 <strong>인쇄 / PDF</strong>에서 <strong>전체</strong>, <strong>현재 쪽</strong>, <strong>범위 지정</strong> 중 하나를 선택하세요. 3~5쪽을 지정하면 원래 쪽 번호를 유지한 세 쪽이 준비됩니다. 브라우저 인쇄 창에서는 전체를 선택하세요.</li>
+<li>50쪽을 넘으면 처음 50쪽이 미리 선택됩니다. 범위를 바꿔 나누어 인쇄하세요. <code>Ctrl+P</code>는 문서 전체를 준비합니다. 용지와 방향을 맞추고 배율 100%, 추가 여백 없음으로 설정한 뒤 브라우저 머리글과 바닥글을 끄세요.</li>
+</ol>
+<p><strong>칸이 작게 인쇄되나요?</strong> 기본 A4 세로 낱말 연습지를 시험 인쇄하세요. 18 mm 칸 열 개의 너비는 180 mm입니다. 용지 맞춤 옵션과 프린터 드라이버 배율을 확인하세요. 미리 보기 확대율은 인쇄 크기에 영향을 주지 않습니다.</p>
+</article>
+<article lang="vi" hidden>
+<h1>Tạo và in phiếu luyện viết</h1>
+<p><a href="editor.html?type=article">Mở bài đọc mẫu</a> · <a href="examples.pdf">Xem mẫu in</a></p>
+<h2>Bắt đầu</h2>
+<p>Chọn <strong>Tiếng Việt</strong> trong trình đơn ngôn ngữ ở đầu trang. Khi đổi ngôn ngữ, các nút và đầu trang mặc định sẽ được dịch. Văn bản gốc, tiêu đề tự đặt và cách đọc đã sửa vẫn được giữ nguyên. Lần đầu mở trang, giao diện ở chế độ sáng. Nhấn <strong>Tối</strong> để đổi chế độ. Bản in và ảnh xuất ra luôn có nền trắng.</p>
+<p>Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở <code>editor.html</code> trong trình duyệt. Văn bản được xử lý trên thiết bị. <strong>Hãy xuất phiếu trước khi đóng hoặc tải lại trang.</strong> Trình duyệt ghi nhớ ngôn ngữ và giao diện nhưng không lưu bản nháp.</p>
+<h2>Một bài đọc, ba cách luyện</h2>
+<p>Chọn <strong>Chữ Hán → Bài đọc</strong> để mở bài mẫu “Thuyền giấy sau mưa” hoặc dán văn bản của bạn. <strong>Hoàn tất văn bản trước khi sửa pinyin.</strong> Khi bạn sửa bản gốc, trình soạn sẽ xác định lại cách đọc theo ngữ cảnh và xóa các chỉnh sửa pinyin trong bản nháp đó.</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Mục tiêu</th>
+<th>Chọn</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đọc thành tiếng</td>
+<td>Kèm pinyin</td>
+<td>Pinyin luôn đi cùng chữ Hán khi xuống dòng. Có thể chỉnh cỡ chữ, màu pinyin và dấu thanh.</td>
+</tr>
+<tr>
+<td>Luyện phát âm</td>
+<td>Chỉ pinyin</td>
+<td>Chữ Hán có cách đọc được thay bằng pinyin. Chữ số và dấu câu được giữ lại.</td>
+</tr>
+<tr>
+<td>Viết chính tả</td>
+<td>Luyện ô → Ô chữ 田 → Viết chữ Hán</td>
+<td>Viết chữ Hán vào ô dưới pinyin. Chọn <strong>Viết pinyin</strong> nếu muốn điền cách đọc phía trên chữ Hán.</td>
+</tr>
+</tbody>
+</table>
+<p>Chuyển giữa ba bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn <strong>Từng chữ</strong> hoặc <strong>Từ</strong> rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.</p>
+<h2>Sửa pinyin</h2>
+<ul>
+<li><strong>Sửa một chỗ:</strong> nhấn vào pinyin trong bản xem trước rồi chọn gợi ý hoặc nhập <code>hang2</code>. Các bản tô theo của chữ đó cũng được cập nhật. Cùng chữ ấy ở vị trí khác vẫn giữ cách đọc cũ.</li>
+<li><strong>Sửa nhiều chỗ:</strong> sửa trong ô <strong>Pinyin</strong>. Ví dụ, <code>银行 行走</code> tương ứng với <code>yín háng xíng zǒu</code>. Mỗi chữ Hán có một âm tiết, cách nhau bằng dấu cách. Giữ nguyên dấu câu và phần tiếng Anh.</li>
+<li><strong>Chỉ đánh dấu thanh một lần:</strong> dùng <code>háng</code> hoặc <code>hang2</code>, không dùng <code>háng2</code>. Nhập <code>lv4</code> để có <code>lǜ</code>. Hãy tự kiểm tra tên người, địa danh và cách đọc tùy ngữ cảnh.</li>
+<li><strong>Cảnh báo màu đỏ:</strong> kiểm tra số âm tiết và dấu câu. Bản xem trước vẫn dùng pinyin hợp lệ gần nhất. Nhấn <strong>Tạo lại</strong> bên cạnh Pinyin để xóa mọi chỉnh sửa cách đọc trong bản nháp hiện tại.</li>
+<li><strong>Sao chép hết:</strong> sao chép pinyin của tất cả các trang theo tùy chọn dấu thanh hiện tại, không kèm các chỗ tự ngắt dòng theo chiều rộng giấy. Nếu trình duyệt chặn thao tác này, hãy sao chép phần đã chọn theo cách thủ công.</li>
+</ul>
+<h2>Các bài tập khác</h2>
+<ul>
+<li><strong>Ô chữ 田 trống:</strong> chọn <strong>Chữ Hán → Từ</strong>, nhấn <strong>Xóa</strong>, chọn <strong>Ô chữ 田</strong> rồi tắt <strong>Hiện pinyin</strong>.</li>
+<li><strong>Pinyin:</strong> nhập <code>ni3 hao3 lv4</code> để có <code>nǐ hǎo lǜ</code>, hoặc chọn <strong>Từ chữ Hán</strong> để chuyển đổi.</li>
+<li><strong>Tiếng Anh:</strong> nhập <code>ABC</code> và bật <strong>Ghép chữ hoa và thường</strong> để luyện <code>Aa Bb Cc</code>. Muốn chép bài, chọn <strong>Đoạn văn</strong> rồi bật <strong>Thêm hàng trống</strong>.</li>
+<li><strong>Chữ số:</strong> trong <strong>Nhóm số</strong>, dùng dấu cách để tách nhóm, ví dụ <code>12 34 56</code>. <strong>Dãy số</strong> giữ thứ tự nhập và chỗ xuống dòng.</li>
+</ul>
+<h2>In hoặc lưu PDF</h2>
+<p>Mặc định là A4 dọc. Bạn cũng có thể chọn A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter hoặc Legal. Khi đổi khổ hoặc hướng giấy, trình soạn sẽ chia lại trang và trở về trang đầu.</p>
+<ol>
+<li>Trong <strong>Thiết lập trang</strong>, chọn khổ giấy và hướng <strong>Dọc</strong> hoặc <strong>Ngang</strong>. Chỉnh lề theo thứ tự trên, dưới, trái, phải và chừa phần mép máy in không in được. Tắt <strong>Đầu trang</strong> để ẩn tiêu đề, họ tên và ngày. Số trang có tùy chọn riêng.</li>
+<li>Nếu số lần tô ít hơn đã chọn, hàng có thể không đủ chỗ cho cả nhóm tiếp theo. Hãy giảm cỡ ô, giảm lề hai bên hoặc tắt <strong>Cách ô giữa các nhóm</strong>.</li>
+<li>Nên dùng PDF hoặc PNG khi chia sẻ. PNG và SVG chỉ xuất trang hiện tại. SVG không nhúng phông chữ của thiết bị. Khi thấy nhiều trang cùng lúc, hãy kiểm tra số trang trên thanh công cụ và đường viền trang đang chọn.</li>
+<li>Với phiếu nhiều trang, nhấn <strong>In / PDF</strong> rồi chọn <strong>Tất cả</strong>, <strong>Trang này</strong> hoặc <strong>Chọn trang</strong>. Ví dụ, từ 3 đến 5 sẽ tạo ba trang và giữ số trang gốc. Trong hộp thoại in của trình duyệt, chọn tất cả các trang.</li>
+<li>Nếu tài liệu dài hơn 50 trang, 50 trang đầu được chọn sẵn. Thay đổi phạm vi để in từng đợt. <code>Ctrl+P</code> chuẩn bị toàn bộ tài liệu. Chọn đúng khổ và hướng giấy, đặt tỉ lệ 100%, không thêm lề và tắt đầu trang, chân trang của trình duyệt.</li>
+</ol>
+<p><strong>Ô in ra bị nhỏ?</strong> In thử mẫu <strong>Từ</strong> ở khổ A4 dọc với thiết lập mặc định. Mười ô rộng 18 mm phải có tổng chiều rộng 180 mm. Kiểm tra tùy chọn vừa trang và tỉ lệ trong trình điều khiển máy in. Thu phóng bản xem trước không ảnh hưởng đến kích thước in.</p>
+</article>
+<article lang="zh-TW" hidden>
+<h1>使用與列印</h1>
+<p><a href="editor.html?type=article">開啟文章範例</a> · <a href="examples.pdf">查看列印樣張</a></p>
+<h2>開始使用</h2>
+<p>在頁面上方的語言選單選「繁體中文」。切換語言只會改變介面和預設頁首，原文、手動修正的讀音和自訂標題都會保留。首次開啟時使用日間模式，按「夜間」即可切換。列印和匯出的紙張一律為白底。</p>
+<p>如要離線使用，請下載並解壓縮整個專案，用瀏覽器開啟 <code>editor.html</code>。文字在本機處理。<strong>重新整理或關閉頁面前請先匯出</strong>，瀏覽器只會記住語言和主題，不會儲存草稿。</p>
+<h2>用同一篇文章做三種練習</h2>
+<p>選「漢字字帖 → 文章」，開啟內建範例《雨後的紙船》，或貼上自己的文章。<strong>先定稿，再校音</strong>：更動原文會重新判讀上下文，清除這份草稿的手動校音。</p>
+<pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>目標</th>
+<th>選擇</th>
+<th>紙面效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跟讀</td>
+<td>整篇標音</td>
+<td>拼音跟著漢字換行。可調整字級、拼音顏色和聲調。</td>
+</tr>
+<tr>
+<td>拼讀</td>
+<td>純拼音</td>
+<td>有讀音的漢字只顯示拼音，保留標點和數字。</td>
+</tr>
+<tr>
+<td>默寫</td>
+<td>格子練寫 → 田字格 → 看拼音寫漢字</td>
+<td>在拼音下方寫漢字。改選「看漢字寫拼音」則在上方填寫拼音。</td>
+</tr>
+</tbody>
+</table>
+<p>切換這三種排版會保留校音。要讓每個字或詞獨佔一行並重複描紅，請選「單字」或「詞組」再輸入內容。每種練習都有自己的暫存草稿。</p>
+<h2>校正讀音</h2>
+<ul>
+<li><strong>單一位置</strong>：點選預覽中的拼音，選擇候選讀音或輸入 <code>hang2</code>。這個位置和對應的描紅字會一起更新，其他相同漢字不受影響。</li>
+<li><strong>整段修改</strong>：在「產生拼音」編輯，例如 <code>银行 行走</code> 對應 <code>yín háng xíng zǒu</code>。一個漢字對應一個音節，用空格分隔，保留原文的標點和英文。</li>
+<li><strong>聲調只標一次</strong>：用 <code>háng</code> 或 <code>hang2</code>，不要寫 <code>háng2</code>。<code>lv4</code> 代表 <code>lǜ</code>。人名、地名及多音字仍需自行核對。</li>
+<li><strong>紅色提示</strong>：檢查音節數和標點。預覽會保留上一次有效的讀音。「重新標音」會清除目前草稿的全部校音。</li>
+<li><strong>複製全文拼音</strong>：依目前聲調設定複製所有頁面，不含排版自動加入的換行。若瀏覽器限制存取剪貼簿，請依提示手動複製。</li>
+</ul>
+<h2>其他練習</h2>
+<ul>
+<li><strong>空白田字格</strong>：選「漢字字帖 → 詞組」，按「清空」，選「田字格」並關閉「顯示拼音」。</li>
+<li><strong>拼音字帖</strong>：直接輸入 <code>ni3 hao3 lv4</code> 可得到 <code>nǐ hǎo lǜ</code>，也可選「漢字轉拼音」。</li>
+<li><strong>英文字帖</strong>：輸入 <code>ABC</code>，開啟「大小寫成對」即可練習 <code>Aa Bb Cc</code>。選「段落」並開啟「插入空行」可逐行抄寫。</li>
+<li><strong>數字字帖</strong>：「數字組合」用空格分隔，如 <code>12 34 56</code>；「連續書寫」保留輸入順序和換行。</li>
+</ul>
+<h2>列印前檢查</h2>
+<p>預設為 A4 直向。也可選 A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter 或 Legal。變更紙張或方向後會重新分頁並回到第一頁。</p>
+<ol>
+<li>在「頁面設定」選擇紙張尺寸、「直向」或「橫向」。依上、下、左、右調整邊界，留意印表機無法列印的區域。關閉「顯示頁首」可隱藏標題、姓名和日期；頁碼另行控制。</li>
+<li>描紅次數不足時，通常是下一組無法完整放入同一行。請縮小格子、減少左右邊界或關閉「組間空一格」。</li>
+<li>分享時建議用 PDF 或 PNG。PNG 和 SVG 只匯出目前頁面，SVG 不會嵌入本機字型。若同時看見多頁，請核對工具列頁碼與紙張外框。</li>
+<li>多頁字帖按「列印 / PDF」，選「所有頁面」、「目前頁面」或「指定頁碼」。例如指定 3 到 5 會產生三頁並保留原頁碼。瀏覽器列印視窗請選全部。</li>
+<li>超過 50 頁時預選前 50 頁，可改為其他範圍。長文建議分批列印；<code>Ctrl+P</code> 會準備全文。列印或儲存 PDF 時，請確認紙張和方向相符，縮放設為 100%，不加額外邊界，並關閉瀏覽器的頁首和頁尾。</li>
+</ol>
+<p><strong>格子太小？</strong> 用預設 A4 直向詞組範本試印。每格 18 mm，十格總寬應為 180 mm。請檢查是否開啟「符合頁面」或印表機驅動程式的縮放。預覽縮放不會影響實際尺寸。</p>
+</article>
+  </main>
+  <script>
+    function showGuide() {
+      const lang = document.documentElement.lang;
+      for (const article of document.querySelectorAll('main article')) {
+        article.hidden = article.lang !== lang;
+        if (!article.hidden) document.title = article.querySelector('h1').textContent + ' · Moge Zitie';
+      }
+      if (!Preferences.local) {
+        const url = new URL(location.href);
+        url.searchParams.set('lang',lang);
+        history.replaceState(history.state,'',url);
+      }
+    }
+    document.addEventListener('DOMContentLoaded',() => {
+      showGuide();
+      document.addEventListener('moge-language',showGuide);
+    });
+  </script>
+</body>
+</html>

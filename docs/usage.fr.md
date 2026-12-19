@@ -1,0 +1,53 @@
+# Créer et imprimer des fiches
+
+[Toutes les langues](README.md) · [Ouvrir le texte d’exemple](https://52zi.github.io/editor.html?type=article) · [Voir les modèles imprimables](../examples.pdf)
+
+## Premiers pas
+
+Choisissez **Français** dans le menu des langues en haut de la page. Le changement de langue traduit les commandes et l’en-tête par défaut. Votre texte, votre titre personnalisé et vos corrections restent en place. Le mode clair est actif à la première visite. Cliquez sur **Sombre** pour changer de thème. Les impressions et les images exportées gardent un fond blanc.
+
+Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez `editor.html` dans votre navigateur. Le texte est traité sur votre appareil. **Exportez votre fiche avant de fermer ou de recharger la page.** Le navigateur mémorise la langue et le thème, mais pas les brouillons.
+
+## Un texte, trois exercices
+
+Choisissez **Chinois → Texte** pour ouvrir « Le bateau en papier » ou collez votre propre texte. **Terminez la rédaction avant de corriger le pinyin.** Toute modification du texte recalcule la prononciation en contexte et efface les corrections manuelles du brouillon concerné.
+
+```text
+雨停了，我和爷爷沿着小河行走。
+经过银行门口时，一只蓝色的纸船从桥下漂了出来。
+```
+
+| Objectif | Sélection | Résultat |
+|---|---|---|
+| Lire à voix haute | Lecture | Le pinyin suit chaque caractère, même en fin de ligne. Réglez la taille du texte, la couleur du pinyin et les tons. |
+| Travailler la prononciation | Pinyin seul | Le pinyin remplace les caractères dont la lecture est connue. Les chiffres et la ponctuation restent visibles. |
+| Faire une dictée | Grille → Croix → Écrire les hanzi | Écrivez les caractères sous le pinyin. Avec **Écrire le pinyin**, les lignes au-dessus des caractères restent vides. |
+
+Vous pouvez passer d’une présentation à l’autre sans perdre vos corrections. Pour repasser un caractère ou un mot par ligne, choisissez **Caractères** ou **Mots** et saisissez le contenu. Chaque exercice a son propre brouillon temporaire.
+
+## Corriger le pinyin
+
+- **Une occurrence :** cliquez sur la lecture dans l’aperçu. Sélectionnez une proposition ou saisissez `hang2`. La correction s’applique aussi aux copies à repasser, sans modifier les autres occurrences du caractère.
+- **Plusieurs lectures :** modifiez le champ **Pinyin**. Par exemple, `银行 行走` donne `yín háng xíng zǒu`. Séparez les syllabes par des espaces, à raison d’une par caractère. Conservez la ponctuation et les mots anglais.
+- **Un seul ton :** écrivez `háng` ou `hang2`, jamais `háng2`. Tapez `lv4` pour obtenir `lǜ`. Vérifiez les noms propres, les lieux et les lectures qui dépendent du contexte.
+- **Avertissement rouge :** vérifiez le nombre de syllabes et la ponctuation. L’aperçu conserve la dernière version valide. **Rétablir** à côté de Pinyin efface toutes les corrections du brouillon en cours.
+- **Tout copier :** copie le pinyin de toutes les pages avec le réglage actuel des tons, sans les retours automatiques à la ligne. Si le navigateur bloque le presse-papiers, copiez la sélection manuellement.
+
+## Autres exercices
+
+- **Grille vierge :** dans **Chinois → Mots**, cliquez sur **Effacer**, choisissez **Croix** et désactivez **Afficher le pinyin**.
+- **Pinyin :** saisissez `ni3 hao3 lv4` pour obtenir `nǐ hǎo lǜ` ou choisissez **Depuis le chinois** pour convertir des caractères.
+- **Anglais :** saisissez `ABC` et activez **Majuscules et minuscules** pour obtenir `Aa Bb Cc`. Pour recopier un passage, choisissez **Paragraphe** et **Ajouter des lignes vides**.
+- **Chiffres :** dans **Groupes**, séparez les nombres par des espaces, par exemple `12 34 56`. **Suite** conserve l’ordre et les retours à la ligne.
+
+## Imprimer ou enregistrer au format PDF
+
+Le format initial est A4 portrait. Vous pouvez aussi choisir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter ou Legal. Tout changement de format ou d’orientation recalcule la pagination et réaffiche la première page.
+
+1. Dans **Mise en page**, choisissez le papier et l’orientation **Portrait** ou **Paysage**. Réglez les marges dans l’ordre haut, bas, gauche, droite en tenant compte des bords non imprimables. Désactivez **En-tête** pour masquer le titre, le nom et la date. La pagination se règle séparément.
+2. S’il manque une répétition, la ligne est peut-être trop courte pour un groupe entier de plus. Réduisez la taille des cases ou les marges latérales, ou désactivez **Espacer les groupes**.
+3. Pour partager, préférez le PDF ou le PNG. Les formats PNG et SVG n’exportent que la page active. Le SVG n’intègre pas les polices locales. Si plusieurs pages sont visibles, vérifiez le numéro dans la barre d’outils et le contour de la page sélectionnée.
+4. Pour une fiche de plusieurs pages, cliquez sur **Imprimer / PDF**, puis sur **Toutes**, **Page active** ou **Sélection**. La plage 3 à 5 prépare trois pages avec leurs numéros d’origine. Dans la fenêtre d’impression du navigateur, choisissez toutes les pages.
+5. Au-delà de 50 pages, les 50 premières sont présélectionnées. Modifiez la plage pour imprimer par lots. `Ctrl+P` prépare le document entier. Vérifiez le papier et l’orientation, imprimez à 100 % sans marges supplémentaires et désactivez les en-têtes et pieds de page du navigateur.
+
+**Cases trop petites ?** Imprimez une fiche **Mots** au format A4 portrait avec les réglages par défaut. Dix cases de 18 mm doivent mesurer 180 mm au total. Vérifiez l’option d’ajustement à la page et l’échelle du pilote d’impression. Le zoom de l’aperçu ne modifie pas la taille imprimée.

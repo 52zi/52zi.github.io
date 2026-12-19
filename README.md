@@ -2,6 +2,10 @@
 
 [网站首页](https://52zi.github.io/) · [在线制作字帖](https://52zi.github.io/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [联系邮箱](mailto:brave.yhm@gmail.com)
 
+**[使用指南 · User guide](https://52zi.github.io/guide.html)**
+
+[简体中文](docs/usage.md) · [繁體中文](docs/usage.zh-TW.md) · [English](docs/usage.en.md) · [日本語](docs/usage.ja.md) · [한국어](docs/usage.ko.md) · [Español](docs/usage.es.md) · [Français](docs/usage.fr.md) · [Tiếng Việt](docs/usage.vi.md)
+
 墨格字帖是一款可以离线使用的字帖生成器。输入一篇课文，先核对多音字，再用同一份校音结果生成跟读稿、田字格练习纸和默写卷。英文、数字和拼音也有独立模板。
 
 双击 [index.html](index.html) 查看介绍与样张，或直接打开 [editor.html](editor.html) 制作字帖。整个目录可以复制到另一台电脑，无需安装 Node、PHP 或启动服务器。练习文本在本机处理，切换模式暂存草稿，刷新后重置。

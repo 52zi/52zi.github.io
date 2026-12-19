@@ -3,6 +3,7 @@ const t = (() => {
   const root = document.documentElement;
   const columns = {'zh-TW':0,en:1,ja:2,ko:3,es:4,fr:5,vi:6};
   const messages = {
+    '使用与打印指南':['使用與列印指南','User and printing guide','使い方と印刷','사용 및 인쇄 안내','Guía de uso e impresión','Guide d’utilisation et d’impression','Hướng dẫn sử dụng và in'],
     '首页':['首頁','Home','ホーム','홈','Inicio','Accueil','Trang chủ'],
     '返回首页':['返回首頁','Home','ホーム','홈','Inicio','Accueil','Trang chủ'],
     '界面语言':['介面語言','Language','表示言語','언어','Idioma','Langue','Ngôn ngữ'],
