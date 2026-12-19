@@ -114,8 +114,9 @@ const Paper = (() => {
     }
     labels.forEach((label,i) => {
       const x = left + w - slot*(labels.length-i) + 4;
-      const gap = document.documentElement.lang === 'en' ? 12 : 9;
-      text(svg,t(label),x,top-6,3.4,fonts.hei,muted,'start');
+      const caption = t(label);
+      const gap = Math.min(slot-8,Math.max(9,Layout.width(caption,3.4)+2));
+      text(svg,caption,x,top-6,3.4,fonts.hei,muted,'start');
       path(svg,`M${x+gap} ${top-5.5}h${slot-4-gap}`,'#a2afa9');
     });
     // 按物理行数而非已有内容行数绘制，使末页余下的行也有可供练写的格线。

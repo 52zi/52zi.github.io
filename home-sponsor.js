@@ -7,7 +7,18 @@
     slot: ''       // AdSense 展示广告单元 ID
   };
   const container = document.getElementById('sponsor');
-  if (!config.enabled || !container || location.protocol !== 'https:' ||
+  if (!container) return;
+
+  // 预览只展示本地样式，即使正式站点已投放，也不创建广告单元或发起广告请求。
+  if (new URLSearchParams(location.search).get('ads') === 'preview') {
+    const preview = document.getElementById('adPreview');
+    container.hidden = preview.hidden = false;
+    new ResizeObserver(() => {
+      document.getElementById('adDimensions').textContent = `${preview.offsetWidth} × ${preview.offsetHeight} px`;
+    }).observe(preview);
+    return;
+  }
+  if (!config.enabled || location.protocol !== 'https:' ||
       !config.host || location.hostname !== config.host ||
       !/^ca-pub-\d{16}$/.test(config.client) || !/^\d+$/.test(config.slot)) return;
 

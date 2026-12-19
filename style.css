@@ -122,8 +122,8 @@ dialog .actions{margin-top:20px}
 .seg svg,.switch{flex-shrink:0}
 .row select{flex-shrink:0}
 #pinyinEditor .between,.status{flex-wrap:wrap}
-@media(max-width:1160px){header{padding:0 14px;gap:12px}.actions{gap:6px}.primary,.outline{padding:0 9px}nav{gap:13px}nav button{font-size:14px}.paperinfo span{display:none}.bar{padding:0 12px}}
-@media(max-width:1080px){
+@media(max-width:1210px){header{padding:0 14px;gap:12px}.actions{gap:6px}.primary,.outline{padding:0 9px}nav{gap:13px}nav button{font-size:14px}.paperinfo span{display:none}.bar{padding:0 12px}}
+@media(max-width:1150px){
   header{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:57px 43px;height:100px;gap:0 14px}
   nav{grid-column:1/-1;width:100%;justify-content:space-evenly}
   main{height:calc(100dvh - 100px)}
@@ -134,7 +134,7 @@ dialog .actions{margin-top:20px}
   main{display:block;height:auto}aside{width:auto;padding:0 18px;overflow:visible;border-right:0}section{padding:16px 0}.heading{margin-bottom:10px}
   article{border-top:1px solid var(--line)}.bar{height:45px}.row{min-height:40px}#workspace{flex:none;padding:14px;max-height:85dvh}.status{padding:0 10px;font-size:11px}.zoom,.pages{gap:2px}
 }
-@media(max-width:710px){
+@media(max-width:760px){
   header{grid-template-columns:1fr auto;grid-template-rows:55px auto 43px}
   header>.actions{grid-column:1/-1;padding-bottom:3px}
   header>.actions>*,#download{flex:1}

@@ -12,14 +12,26 @@ def check_preferences(page):
     page.set_default_timeout(5000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto(Path('index.html').resolve().as_uri())
-    assert page.get_attribute('html', 'data-theme') == 'dark'
+    requests = []
+    page.on('request', lambda r: requests.append(r.url) if r.url.startswith('http') else None)
+    page.goto(Path('index.html').resolve().as_uri() + '?ads=preview#sponsor')
+    assert page.is_visible('#adPreview') and not page.locator('ins.adsbygoogle').count()
+    # 即使系统使用深色，首次打开仍是白天模式，手动选择后再跨页沿用。
+    assert page.get_attribute('html', 'data-theme') == 'light'
+    page.click('#themeToggle')
     page.select_option('#language', 'en')
     page.click('.lead a[href*="type=article"]')
+    assert page.get_attribute('html', 'data-theme') == 'dark'
     assert page.inner_text('.homeLink') == 'Home'
     page.fill('#source', '银行')
     page.fill('#title', '标题')
     page.fill('#plainText', 'yin2 xing2')
+    page.set_viewport_size({'width':320,'height':800})
+    for lang,home in [('ko','홈'),('es','Inicio'),('fr','Accueil'),('vi','Trang chủ')]:
+        page.select_option('#language',lang)
+        assert page.inner_text('.homeLink') == home
+        assert page.evaluate('document.body.scrollWidth <= innerWidth')
+        assert page.locator('[data-read]').last.text_content() == 'xíng'
     page.select_option('#language', 'ja')
     assert page.inner_text('.homeLink') == 'ホーム'
     assert page.input_value('#source') == '银行' and page.input_value('#title') == '标题'
@@ -51,6 +63,7 @@ def check_preferences(page):
     assert page.inner_text('.compact').startswith('進入編輯器')
     page.click('footer a[href*="privacy.html"]')
     assert page.inner_text('h1') == '隱私說明'
+    assert not requests, requests
     assert not errors, errors
 
 

@@ -15,7 +15,7 @@
 .languagePicker{position:relative}
 .languagePicker svg{position:absolute;left:9px;pointer-events:none}
 .languagePicker:after{content:'';position:absolute;right:12px;top:13px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none}
-#language{appearance:none;font:inherit;color:inherit;background:none;cursor:pointer;width:116px;height:100%;padding:0 23px 0 33px;border:0;border-radius:inherit}
+#language{appearance:none;font:inherit;color:inherit;background:none;cursor:pointer;width:130px;height:100%;padding:0 23px 0 33px;border:0;border-radius:inherit}
 #language option{background:var(--panel);color:var(--ink)}
 .homeLink:hover,.languagePicker:hover,#themeToggle:hover{border-color:var(--green);color:var(--green);background:var(--soft,#edf6ef)}
 .homeLink:focus-visible,#themeToggle:focus-visible,#language:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
@@ -23,10 +23,10 @@ header .top .preferences{margin-left:auto}
 header .top nav{margin-inline:auto}
 header .top nav+.preferences{margin-left:0}
 header .top .brand{white-space:nowrap}
-html:lang(en) .brand{letter-spacing:0;font-family:Georgia,serif}
-html:lang(en) .hero h1{letter-spacing:-.035em;line-height:1.12;font-size:clamp(44px,4.9vw,68px)}
-html:lang(en) .kicker{letter-spacing:.04em}
-html:lang(en) .guide h2{font-size:clamp(24px,2.3vw,32px)}
+html:not(:lang(zh),:lang(ja)) .brand{letter-spacing:0;font-family:Georgia,serif}
+html:not(:lang(zh),:lang(ja)) .hero h1{letter-spacing:-.035em;line-height:1.12;font-size:clamp(42px,4.9vw,68px)}
+html:not(:lang(zh),:lang(ja)) .kicker{letter-spacing:.04em}
+html:not(:lang(zh),:lang(ja)) .guide h2{font-size:clamp(24px,2.3vw,32px)}
 @media(max-width:1040px){header .top nav{display:none}}
 @media(max-width:740px){
   .identity{gap:9px}
@@ -36,21 +36,21 @@ html:lang(en) .guide h2{font-size:clamp(24px,2.3vw,32px)}
   .homeLink{padding:0 8px}
   .languagePicker svg{left:8px}
   .languagePicker:after{top:12px}
-  html:lang(en) .hero h1{font-size:clamp(35px,10vw,49px)}
+  html:not(:lang(zh),:lang(ja)) .hero h1{font-size:clamp(35px,10vw,49px)}
 }
 @media(max-width:560px){
   .top .languagePicker{width:37px;justify-content:center}
   .top .languagePicker:after{display:none}
   .top .languagePicker svg{position:static}
   .top #language{position:absolute;inset:0;width:100%;padding:0;opacity:0}
-  .editorPage #language{width:108px;padding-left:30px;padding-right:18px;font-size:13px}
+  .editorPage #language{width:118px;padding-left:30px;padding-right:18px;font-size:13px}
   .editorPage #themeToggle{padding:0 7px;font-size:13px}
   .languagePicker:focus-within{outline:2px solid var(--focus);outline-offset:2px}
   header .top .brand{font-size:19px;letter-spacing:0;gap:5px}
   header .top .compact{padding-inline:9px}
 }
-@media(max-width:440px){.identity .brand span{display:none}.identity .brand{gap:0}}
-@media(max-width:365px){.editorPage #language{width:95px;padding-left:9px}.editorPage .languagePicker svg{display:none}.identity{gap:5px}}
+@media(max-width:500px){.identity .brand span{display:none}.identity .brand{gap:0}.prose h1{font-size:clamp(28px,8.5vw,38px);letter-spacing:0}}
+@media(max-width:365px){.editorPage #language{width:95px;padding-left:9px}.editorPage .languagePicker svg{display:none}.identity{gap:5px}.editorPage #themeToggle svg{display:none}}
 @media(max-width:400px){
   header .top .compact span{display:none}
   header .top .brand img{width:27px;height:27px}

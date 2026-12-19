@@ -1,21 +1,25 @@
-// 中文为 HTML 中的默认文案。词条依次是繁中、英文、日文；具名参数只替换一次。
+// 简中使用 HTML 原文。其余词条依次为繁中、英语、日语、韩语、西语、法语、越南语。
 const t = (() => {
   const root = document.documentElement;
+  const columns = {'zh-TW':0,en:1,ja:2,ko:3,es:4,fr:5,vi:6};
   const messages = {
-    '首页':['首頁','Home','ホーム'], '返回首页':['返回首頁','Home','ホーム'],
-    '界面语言':['介面語言','Language','表示言語'],
-    '语言与外观':['語言與外觀','Language and appearance','言語と外観'],
-    '夜晚':['夜間','Dark','ダーク'], '白天':['日間','Light','ライト'],
-    '切换到夜晚模式':['切換到夜間模式','Switch to dark mode','ダークモードに切り替え'],
-    '切换到白天模式':['切換到日間模式','Switch to light mode','ライトモードに切り替え'],
-    '墨格字帖':['墨格字帖','Moge Zitie','墨格字帖'],
-    '汉字字帖':['漢字字帖','Chinese','漢字'], '英文字帖':['英文字帖','English','英字'],
-    '数字字帖':['數字字帖','Numbers','数字'], '拼音字帖':['拼音字帖','Pinyin','ピンイン'],
-    '字帖类型':['字帖類型','Worksheets','練習の種類'],
-    ...pageMessages
+    '首页':['首頁','Home','ホーム','홈','Inicio','Accueil','Trang chủ'],
+    '返回首页':['返回首頁','Home','ホーム','홈','Inicio','Accueil','Trang chủ'],
+    '界面语言':['介面語言','Language','表示言語','언어','Idioma','Langue','Ngôn ngữ'],
+    '语言与外观':['語言與外觀','Language and appearance','言語と外観','언어 및 테마','Idioma y aspecto','Langue et thème','Ngôn ngữ và giao diện'],
+    '夜晚':['夜間','Dark','ダーク','어둡게','Oscuro','Sombre','Tối'], '白天':['日間','Light','ライト','밝게','Claro','Clair','Sáng'],
+    '切换到夜晚模式':['切換到夜間模式','Switch to dark mode','ダークモードに切り替え','다크 모드로 전환','Activar modo oscuro','Passer en mode sombre','Chuyển sang chế độ tối'],
+    '切换到白天模式':['切換到日間模式','Switch to light mode','ライトモードに切り替え','라이트 모드로 전환','Activar modo claro','Passer en mode clair','Chuyển sang chế độ sáng'],
+    '墨格字帖':['墨格字帖','Moge Zitie','墨格字帖','Moge Zitie','Moge Zitie','Moge Zitie','Moge Zitie'],
+    '汉字字帖':['漢字字帖','Chinese','漢字','한자','Chino','Chinois','Chữ Hán'], '英文字帖':['英文字帖','English','英字','영어','Inglés','Anglais','Tiếng Anh'],
+    '数字字帖':['數字字帖','Numbers','数字','숫자','Números','Chiffres','Chữ số'], '拼音字帖':['拼音字帖','Pinyin','ピンイン','병음','Pinyin','Pinyin','Pinyin'],
+    '字帖类型':['字帖類型','Worksheets','練習の種類','연습지 종류','Fichas','Fiches','Loại phiếu']
   };
+  for (const [key,values] of Object.entries(pageMessages)) {
+    messages[key] = values.concat(extraMessages[key] || []);
+  }
   function translate(key,params={},fallback=key) {
-    const index = {'zh-TW':0,en:1,ja:2}[root.lang];
+    const index = columns[root.lang];
     const text = messages[key]?.[index] ?? fallback;
     return text.replace(/\{(\w+)\}/g,(_,name)=>params[name]);
   }

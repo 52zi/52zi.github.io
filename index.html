@@ -7,13 +7,13 @@
   <meta name="description" content="用课文、生字或单词制作练字纸。墨格字帖提供汉字自动注音、田字格描红、拼音默写和英文数字练习，支持 A4、A5 等多种纸张打印、保存 PDF 和导出图片。">
   <link rel="canonical" href="https://52zi.github.io/">
   <link rel="icon" href="mark.svg">
-  <script src="preferences.js?v=73bcbe5"></script>
-  <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="preferences.css?v=73bcbe5">
-  <script defer src="site-messages.js?v=73bcbe5"></script>
-  <script defer src="interface.js?v=73bcbe5"></script>
+  <script src="preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="home.css?v=8lang1">
+  <link rel="stylesheet" href="preferences.css?v=8lang1">
+  <script defer src="site-messages.js?v=8lang1"></script>
+  <script defer src="interface.js?v=8lang1"></script>
   <!-- 网站验证和广告上线步骤见 docs/adsense.md。默认不加载第三方脚本。 -->
-  <script defer src="home-sponsor.js"></script>
+  <script defer src="home-sponsor.js?v=8lang1"></script>
 </head>
 <body>
   <header><div class="wrap top">
@@ -100,7 +100,13 @@
       </ol>
     </section>
     <!-- 仅首页有此广告容器；未启用时不占位。与操作入口分隔。 -->
-    <aside id="sponsor" class="wrap" aria-label="广告" hidden><span>广告</span></aside>
+    <aside id="sponsor" class="wrap" aria-label="广告" hidden>
+      <span class="adLabel">广告</span>
+      <div id="adPreview" hidden>
+        <svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="3"/><path d="M1 7h30M5 4h1m3 0h1M8 12h16M8 17h10"/></svg>
+        <div><strong>广告位预览</strong><small>Google AdSense · <span id="adDimensions"></span></small></div>
+      </div>
+    </aside>
     <section class="wrap block faq" id="faq">
       <h2>常见问题</h2>
       <details><summary>怎么制作一张空白田字格？</summary><p>进入汉字字帖，清空练习内容，选择田字格。若不需要上方的拼音栏，关闭「显示拼音」。也可以单独关闭页眉和页码。</p></details>
