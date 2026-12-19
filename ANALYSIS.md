@@ -1,0 +1,57 @@
+# 字帖生成器方案：从阅读注音到可打印练习纸
+
+**选型：本地注音用 pinyin-pro，纸张排版用 SVG，PDF 用浏览器打印。** 四类字帖共享纸张尺寸、分页和导出；差异在于输入如何分组、每行怎样画辅助线。普通田字格无需笔顺字库。
+
+## 1. Z2H 实测
+
+以下依据浏览器加载的公开页面、静态脚本、网络请求和一份实际导出的 PDF。前端显示什么、调用什么服务与服务内部使用什么算法是不同问题。
+
+| 页面 | 界面行为或资源 | 本地对应实现 |
+|---|---|---|
+| [词组](https://z2h.cn/cizu) | 默认「你好 世界」，空格/逗号分词；可切换拼音、首字高亮、空行空列、方格、字体、字号与偏移、描红数量和颜色。开启注音后请求 `/api/pinyin`，页面还请求 `/api/subfont`。 | 整段注音后分词；词组放不下时不截断描红；使用系统中文字体。 |
+| [字母](https://z2h.cn/alphabet) / [单词](https://z2h.cn/word) / [段落](https://z2h.cn/paragraph) | 分别以字母、词汇、段落为单位，字母可成对，段落可插入空行。观察到 `EnItalic` WOFF2。 | Andika 字体测宽；字母配对、按词重复、按词折行。 |
+| [数字](https://z2h.cn/number) | 既可输入单个数字也可输入数字串，支持行高、偏移、空列及描红。 | 单个、组合、连续三种解析方式，共用方格绘制。 |
+| [拼音](https://z2h.cn/pinyin) | 可直接写带调音节，提供韵母快捷输入；加载 `Pinyin1` WOFF2。 | 手输带调韵母、数字调号或从汉字转换，四线三格按基线定位。 |
+
+### 能确认的库和导出流程
+
+- **Next.js / React**：`/_next/static/chunks/`、Turbopack 引导脚本和 React 组件。组件上有 `data-radix-*`，脚本内可见 Zustand persist、Lucide 的标识。样式类类似 Tailwind/shadcn，不能仅凭类名锁定完整依赖或版本。
+- **Canvas 2D**：各页预览都能找到 `canvas.paper-canvas.print-page`。实测 CSS 尺寸约 792 × 1119，绘图缓冲约 1583 × 2237。公开脚本中格线使用 `strokeRect`、`setLineDash` 等操作，先根据行高、注音区、页边距计算行列，再逐行绘制。
+- **jsPDF**：导出菜单提供 PDF 和 PNG。公开导出逻辑按页取 Canvas 的 JPEG，依次 `addImage`、`addPage` 并保存。词组样张 PDF 的 `Producer` 为 `jsPDF 4.2.1`，第一页含 1 张图、0 个矢量绘图对象。这个结论针对导出按钮，不代表浏览器打印路径。
+- **拼音与字体服务**：拼音开关触发接口请求，`/api/subfont` 名称和前端调用显示它用于按需处理字体。仅从浏览器侧不能确认服务端是否使用 `pinyin-pro`、`pypinyin` 或哪种字体裁剪工具。离线版不依赖这两个接口。
+
+复核方法：打开 `/cizu`，在开发者工具 Network 清空记录后切换拼音；在 Elements 看 `canvas.paper-canvas`；用「导出为 PDF」下载后检查 PDF 属性与页面对象。前端构建文件名会随版本变化。
+
+## 2. 喵字帖其实有两条路线
+
+1. [文章注音](https://miaozitie.80wdb.com/pinyin) 的[源文件](https://github.com/caicaicai/miaozitie/blob/HEAD/pinyin.html)直接加载 `pinyin-pro.min.js`，`convertToPinyin()` 一次传入全文，按设置取 `symbol` 或 `none`，用 `<ruby>行<rt>háng</rt></ruby>` 表示汉字和拼音，再以 `@media print`、`window.print()` 打印。适合阅读，但 ruby 受字宽和浏览器换行影响，不能保证田字格等宽。
+2. 同仓库 [moxie.html](https://github.com/caicaicai/miaozitie/blob/HEAD/moxie.html) 已经有**看拼音写汉字**：`getPinyinSafe(item, toneType)` 加 `.grid-container`，两条 CSS 虚线交叉形成空田字格。另见 [chaozi.html](https://github.com/caicaicai/miaozitie/blob/HEAD/chaozi.html) 和 [bihua.html](https://github.com/caicaicai/miaozitie/blob/HEAD/bihua.html)，后两者还用 Hanzi Writer 做笔画展示。`/pinyin` 本身并不需要 Hanzi Writer。
+
+如果只改喵字帖，最小改动是在原文输入区增加「阅读 / 田字格」开关，保留阅读分支；练字分支改用固定宽度的字音对，上面注音、下面画格并根据练习方式显示字。只需默写时优先试仓库里的 `moxie.html`。要同时兼顾英文、数字、拼音和精确分页时，统一纸张渲染更容易维护。
+
+## 3. 三个参考仓库
+
+| 开源参考 | 核对位置与实现 | 建议借鉴 |
+|---|---|---|
+| [bunian/tianzigebishun](https://github.com/bunian/tianzigebishun/blob/master/tzg.php) | PHP `Pinyin.php`、逐字笔顺 JSON、SVG `path`；README 指向 Make Me a Hanzi 和 hanzi-writer-data。 | 第 n 步画前 n 条路径，用颜色强调新笔画。代码与数据需分别核对授权。 |
+| [xxNull-lsk/Copybook](https://github.com/xxNull-lsk/Copybook/blob/master/pubspec.yaml) | Flutter/Dart，`pdf`、`printing`、`sqflite` 及本地字体。README 有全描、半描、不描、普通、看拼音写汉字等模式。仓库标 BSD-3-Clause。 | 借鉴练习方式和可调参数。适合另做桌面/移动应用，Web 版无需引入 Flutter。 |
+| [pengshulin/copybook_generator](https://github.com/pengshulin/copybook_generator/blob/master/CopybookGeneratorApp.py) | wxPython + `svgwrite` 以厘米画 SVG；`pypinyin` 注音；CairoSVG 转单页 PDF，`pdfrw` 合并。代码分 `draw_cell_pinyin` 与 `draw_text_pinyin`。 | 最接近本项目的打印思路。保留物理单位和图文分层；把逐字 `pinyin(c)` 改为先按语境注音。 |
+
+本项目独立实现排版，未搬用上述项目的字库、字体或网页脚本。喵字帖 README 标 MIT；bunian 与 pengshulin 两个仓库本次查看的根目录未见独立 LICENSE，若直接复用先确认授权。
+
+## 4. 本地实现的关键
+
+**第一步：先注音，后分行。** 在 `layout.js` 中取结构化结果，而非把拼音字符串按空格拆开再和原文硬配对：
+
+```js
+const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'});
+// token.origin / token.pinyin：银 yín、行 háng、行 xíng、走 zǒu
+```
+
+同一个「行」在两处读音不同。如果先逐字转换，或先把「银」「行」拆到两页，就丢失上下文。按结果中的 `origin` 保留标点、换行、非汉字，再分组；不需要用 `indexOf` 回查重复段落。人工改音以原文出现位置为键，描红副本共享该位置。
+
+**第二步：让拼音和字使用同一列中心。** 设格宽为 `s`，左边为 `x0`，则第 `i` 格的文字、拼音中心均为 `x0 + (i+0.5) × s`。在 `paper.js` 中上下两块共用一条边线；田字格为方框加虚线十字，米字格再加两条对角线。长音节用 `measureText` 缩小字号，不让拼音把格子撑宽。默写只改变要画的文字，格线坐标不变。
+
+**第三步：按毫米分页。** `viewBox="0 0 210 297"` 对应竖向 A4。默认边距 15 mm、格宽 18 mm，故每行 `floor((210−30)/18)=10` 格。拼音区高 `0.42 × 18=7.56` mm，间距 3 mm，扣除页眉 14 mm 和页码预留 6 mm 后，每页能排 8 行。四边可独立设置，隐藏页眉或页码会释放对应空间。插空行时按两行一组分页。连续滚动时按需渲染可视区域附近的页面，左右翻页时只渲染当前页，打印前渲染所有页，打印后释放。
+
+**后续优先级：** 先用实体纸校准字体与毫米尺寸，再考虑逐笔 SVG。仅打印笔顺时读取 `strokes` 即可；需要动画或交互判定才引入 [Hanzi Writer](https://hanziwriter.org/)。具体工作见 [TODO](TODO.md)。
