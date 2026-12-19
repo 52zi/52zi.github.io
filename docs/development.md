@@ -8,7 +8,9 @@
 
 首页 `index.html` 有独立样式和可选的[广告接入点](adsense.md)。`editor.html?type=article` 打开文章模板；`type` 只接受 `modes` 中已有的子类型，缺省或未知值回到汉字词组。链接中不包含用户输入的内容。
 
-编辑器 `editor.html` 用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`layout.js`、`paper.js`、`app.js`。`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#修改与检查)。
+各页先由 `preferences.js` 设置首屏语言和主题，再按顺序加载对应的词典（`site-messages.js` 或 `editor-messages.js`）及 `interface.js`。界面静态文案以简体中文为键，也可在纯文本元素上指定 `data-msg`。动态文案用 `t('文案 {n}',{n})`，原文、手工标题和拼音均不作为翻译键。深色界面样式在 `preferences.css` 的 `@media screen` 内。
+
+编辑器 `editor.html` 随后用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`layout.js`、`paper.js`、`app.js`。`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#修改与检查)。
 
 ## 一次编辑如何到达打印页
 
@@ -40,7 +42,7 @@
 | `Layout.syllable(value, tone)` | 规范化单个音节。去调保留 `ü`；不负责判断音节是否存在。 |
 | `Layout.checkedSyllable(value)` | 两个手工校音入口共用。校验单音节拼写和调号位置，返回带调音节或 `null`。 |
 | `Layout.plainPinyin(tokens, tone)` | 按原始 token 顺序输出校音框和复制文本。 |
-| `Layout.parsePinyin(value, tokens, tone, fixes)` | 对照原字音对解析，成功返回 `{changes: Map}`；失败返回 `{error: string}`，不提交部分结果。 |
+| `Layout.parsePinyin(value, tokens, tone, fixes)` | 对照原字音对解析，成功返回 `{changes: Map}`；失败返回错误模板 `{error: string, params?: object}`，不提交部分结果。 |
 | `Layout.paginate(o, source, fixes)` | `o` 是 `{...options, ...pageSettings}`，`fixes` 为 `Map<number,string>`。返回 `tokens`、`pages` 和几何信息。 |
 | `Paper.render(model, page, interactive=false)` | 返回独立 SVG。预览开启交互；导出和打印使用默认值。 |
 | `Paper.png(svg)` | Promise 返回 PNG Blob，浏览器编码失败时可能为 `null`。只支持本项目的 SVG 图元子集。 |

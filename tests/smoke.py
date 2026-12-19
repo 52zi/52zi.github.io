@@ -7,6 +7,53 @@ import fitz
 from playwright.sync_api import sync_playwright
 
 
+def check_preferences(page):
+    # 本地文件也要在三页之间传递偏好，刷新后不能退回链接中的旧语言。
+    page.set_default_timeout(5000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(Path('index.html').resolve().as_uri())
+    assert page.get_attribute('html', 'data-theme') == 'dark'
+    page.select_option('#language', 'en')
+    page.click('.lead a[href*="type=article"]')
+    assert page.inner_text('.homeLink') == 'Home'
+    page.fill('#source', '银行')
+    page.fill('#title', '标题')
+    page.fill('#plainText', 'yin2 xing2')
+    page.select_option('#language', 'ja')
+    assert page.inner_text('.homeLink') == 'ホーム'
+    assert page.input_value('#source') == '银行' and page.input_value('#title') == '标题'
+    assert page.locator('[data-read]').all_text_contents() == ['yín','xíng']
+    page.fill('#plainText','yin2 xyz')
+    page.select_option('#language','en')
+    assert page.input_value('#plainText') == 'yin2 xyz' and page.is_disabled('#copyPy')
+    assert 'Syllable 2' in page.inner_text('#copyStatus')
+    assert page.locator('[data-read]').last.text_content() == 'xíng'
+    # 夜间模式不能污染 PDF 和下载的图像。
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True), filetype='pdf') as doc:
+        assert doc[0].get_pixmap().pixel(2, 2) == (255,255,255)
+        assert 'Name' in doc[0].get_text()
+    for fmt in ['png','svg']:
+        page.click('#download')
+        with page.expect_download() as event:
+            page.click('#'+fmt)
+        data = event.value.path().read_bytes()
+        if fmt == 'png':
+            assert fitz.Pixmap(data).pixel(2,2)[:3] == (255,255,255)
+        else:
+            assert ElementTree.fromstring(data)[0].get('fill') == 'white'
+    page.select_option('#language','zh-TW')
+    page.click('#themeToggle')
+    page.reload()
+    assert page.inner_text('.homeLink') == '首頁' and page.is_visible('#articleTools')
+    assert page.get_attribute('html','data-theme') == 'light'
+    page.click('.homeLink')
+    assert page.inner_text('.compact').startswith('進入編輯器')
+    page.click('footer a[href*="privacy.html"]')
+    assert page.inner_text('h1') == '隱私說明'
+    assert not errors, errors
+
+
 def check_readings(page):
     page.fill('#source', '行')
     editor = page.locator('#plainText')
@@ -198,6 +245,7 @@ if __name__ == '__main__':
         browser = pw.chromium.launch()
         try:
             check(browser.new_page(offline=True))
+            check_preferences(browser.new_page(offline=True,color_scheme='dark'))
         finally:
             browser.close()
-    print('PASS: offline, readings, Unicode, zoom, long article, print range, A4, SVG/PNG, four modes, mobile')
+    print('PASS: offline, readings, Unicode, zoom, long article, print range, A4, SVG/PNG, four modes, mobile, languages and themes')

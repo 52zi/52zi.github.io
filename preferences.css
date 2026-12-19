@@ -1,0 +1,84 @@
+/* 三个页面共享的导航控件。主题只改变屏幕界面，纸张仍使用原来的油墨色。 */
+:root{color-scheme:light;--panel:#fff;--control:#fff;--button:#126851;--focus:#126851}
+.preferences,.identity,.homeLink,.languagePicker,#themeToggle{display:flex;align-items:center;flex-shrink:0}
+.identity{gap:16px}
+.preferences{gap:8px}
+.homeLink,#themeToggle,.languagePicker{height:37px;border:1px solid var(--line);border-radius:9px;background:var(--control);color:var(--ink);font:500 14px/1.4 system-ui,sans-serif}
+.homeLink{gap:6px;padding:0 11px;text-decoration:none;white-space:nowrap}
+.homeLink svg,.preferences svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#themeToggle{justify-content:center;width:37px;cursor:pointer;padding:0}
+#themeToggle .sun,[data-theme=dark] #themeToggle .moon{display:none}
+[data-theme=dark] #themeToggle .sun{display:inline;color:#facb77}
+.languagePicker{position:relative}
+.languagePicker svg{position:absolute;left:9px;pointer-events:none}
+.languagePicker:after{content:'';position:absolute;right:12px;top:13px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none}
+#language{appearance:none;font:inherit;color:inherit;background:none;cursor:pointer;width:116px;height:100%;padding:0 23px 0 33px;border:0;border-radius:inherit}
+#language option{background:var(--panel);color:var(--ink)}
+.homeLink:hover,.languagePicker:hover,#themeToggle:hover{border-color:var(--green);color:var(--green);background:var(--soft,#edf6ef)}
+.homeLink:focus-visible,#themeToggle:focus-visible,#language:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+header .top .preferences{margin-left:auto}
+header .top nav{margin-inline:auto}
+header .top nav+.preferences{margin-left:0}
+header .top .brand{white-space:nowrap}
+html:lang(en) .brand{letter-spacing:0;font-family:Georgia,serif}
+html:lang(en) .hero h1{letter-spacing:-.035em;line-height:1.12;font-size:clamp(44px,4.9vw,68px)}
+html:lang(en) .kicker{letter-spacing:.04em}
+html:lang(en) .guide h2{font-size:clamp(24px,2.3vw,32px)}
+@media(max-width:1040px){header .top nav{display:none}}
+@media(max-width:740px){
+  .identity{gap:9px}
+  .preferences{gap:6px}
+  header .top{width:92%;gap:9px}
+  .languagePicker,#themeToggle,.homeLink{height:35px}
+  .homeLink{padding:0 8px}
+  .languagePicker svg{left:8px}
+  .languagePicker:after{top:12px}
+  html:lang(en) .hero h1{font-size:clamp(35px,10vw,49px)}
+}
+@media(max-width:560px){
+  .languagePicker{width:37px;justify-content:center}
+  .languagePicker:after{display:none}
+  .languagePicker svg{position:static}
+  #language{position:absolute;inset:0;width:100%;padding:0;opacity:0}
+  .languagePicker:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+  header .top .brand{font-size:19px;letter-spacing:0;gap:5px}
+  header .top .compact{padding-inline:9px}
+}
+@media(max-width:400px){
+  header .top .compact span{display:none}
+  header .top .brand img{width:27px;height:27px}
+  header .top{gap:6px}
+  header .top .brand{font-size:17px}
+  header .top .compact,.top .homeLink{padding-inline:6px;font-size:12px}
+}
+@media screen{
+  :root[data-theme=dark]{color-scheme:dark;--ink:#e3efe9;--green:#84dfba;--soft:#203e36;--muted:#a7bcb4;--line:#354a44;--red:#ff9584;--copy:#bed0c9;--paper:#111f1c;--panel:#172723;--control:#1d302b;--button:#18765d;--focus:#84dfba}
+  [data-theme=dark] body,[data-theme=dark] header{background:var(--panel)}
+  [data-theme=dark] nav,[data-theme=dark] nav button{color:var(--copy)}
+  [data-theme=dark] nav button[aria-pressed=true]{color:var(--green)}
+  [data-theme=dark] :is(.primary,.btn:not(.secondary)){background:var(--button);border-color:var(--button)}
+  [data-theme=dark] :is(.primary,.btn:not(.secondary)):hover{background:#14664f}
+  [data-theme=dark] .hero{background:radial-gradient(ellipse at 75% 60%,#263f36,transparent 58%),var(--paper);border-color:var(--line)}
+  [data-theme=dark] .secondary{background:var(--control);border-color:#587469}
+  [data-theme=dark] .secondary:hover,[data-theme=dark] .guide{background:var(--soft)}
+  [data-theme=dark] .guide li:before,[data-theme=dark] .note{color:var(--muted)}
+  [data-theme=dark] .type{background:var(--control)}
+  [data-theme=dark] .type:after{color:var(--copy)}
+  [data-theme=dark] h1 span:after{background:#917041}
+  [data-theme=dark] .desk{filter:brightness(.87)}
+  [data-theme=dark] :is(.seg,#headerOptions,output,.bar,.status){background:var(--paper);color:var(--copy)}
+  [data-theme=dark] :is(.editor,textarea,select:not(#language),input[type=text],#plainText,#reading,#formats,dialog){background:var(--control);border-color:var(--line)}
+  [data-theme=dark] .editor:focus-within,[data-theme=dark] #plainText:focus{border-color:var(--green)}
+  [data-theme=dark] #plainText[aria-invalid=true]{border-color:var(--red)}
+  [data-theme=dark] .seg button{color:var(--copy)}
+  [data-theme=dark] .seg button[aria-pressed=true]{background:var(--soft);color:var(--green)}
+  [data-theme=dark] .switch:not(:checked){background:#4b625a}
+  [data-theme=dark] .switch:checked:after{background:#103729}
+  [data-theme=dark] button:disabled{color:#83968f}
+  [data-theme=dark] article{background:#0f1917}
+  [data-theme=dark] #workspace{background-image:radial-gradient(#2c4039 .8px,transparent .85px)}
+  [data-theme=dark] .previewPage{color-scheme:light;box-shadow:0 6px 24px #0005}
+  [data-theme=dark] .previewPage[aria-current=page]{outline:2px solid var(--green)}
+  [data-theme=dark] [data-read]:hover{fill:#bf4534}
+  [data-theme=dark] dialog::backdrop{background:#050a09a6}
+}

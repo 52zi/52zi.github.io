@@ -7,7 +7,11 @@
   <meta name="description" content="用课文、生字或单词制作 A4 练字纸。墨格字帖提供汉字自动注音、田字格描红、拼音默写和英文数字练习，支持打印、保存 PDF 和导出图片。">
   <link rel="canonical" href="https://52zi.github.io/">
   <link rel="icon" href="mark.svg">
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="preferences.css">
+  <script defer src="site-messages.js"></script>
+  <script defer src="interface.js"></script>
   <!-- 网站验证和广告上线步骤见 docs/adsense.md。默认不加载第三方脚本。 -->
   <script defer src="home-sponsor.js"></script>
 </head>
@@ -15,6 +19,7 @@
   <header><div class="wrap top">
     <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
     <nav aria-label="首页导航"><a href="#types">字帖类型</a><a href="#guide">使用指南</a><a href="#faq">常见问题</a></nav>
+    <div class="preferences"></div>
     <a class="btn compact" href="editor.html">进入编辑器 <span aria-hidden="true">↗</span></a>
   </div></header>
   <main>
@@ -23,7 +28,7 @@
         <div class="lead">
           <p class="kicker">免费开源的在线字帖生成器</p>
           <h1>把一篇课文，<br>变成<span>练字帖</span>。</h1>
-          <p class="desc">粘贴课文，自动标注拼音。挑好格子、字体和描红次数，<br class="wide">就能打印一份适合今天练习的字帖。</p>
+          <p class="desc" data-msg="intro">粘贴课文，自动标注拼音。挑好格子、字体和描红次数，就能打印一份适合今天练习的字帖。</p>
           <div class="links">
             <a class="btn" href="editor.html?type=article">开始制作字帖 <span aria-hidden="true">→</span></a>
             <a class="btn secondary" href="examples.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>查看 PDF 样张</a>
@@ -31,7 +36,7 @@
           <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 11l3 3 5-5"/></svg>无需注册，练习内容仅在本机处理</p>
         </div>
         <div class="desk">
-          <svg class="sample" viewBox="0 0 600 480" role="img" aria-label="《春晓》田字格样张：拼音在上，楷体范字和浅红描写字在下">
+          <svg class="sample" lang="zh-CN" viewBox="0 0 600 480" role="img" aria-label="《春晓》田字格样张：拼音在上，楷体范字和浅红描写字在下">
             <defs>
               <pattern id="squares" width="66" height="66" patternUnits="userSpaceOnUse">
                 <path d="M0 33H66M33 0V66" stroke="#d66351" stroke-opacity=".48" stroke-dasharray="3 3"/>

@@ -6,7 +6,11 @@
   <title>字帖编辑器 · 墨格字帖 Moge Zitie</title>
   <link rel="icon" href="mark.svg">
   <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、A4 打印与 PDF 保存。文字在浏览器本地处理。">
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="preferences.css">
+  <script defer src="editor-messages.js"></script>
+  <script defer src="interface.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
@@ -16,13 +20,17 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html" title="返回首页"><img src="mark.svg" alt="">墨格字帖</a>
+    <div class="identity">
+      <a class="brand" href="index.html" title="返回首页"><img src="mark.svg" alt="">墨格字帖</a>
+      <a class="homeLink" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>首页</a>
+    </div>
     <nav aria-label="字帖类型">
       <button data-mode="han" aria-pressed="true">汉字字帖</button>
       <button data-mode="en">英文字帖</button>
       <button data-mode="num">数字字帖</button>
       <button data-mode="py">拼音字帖</button>
     </nav>
+    <div class="preferences"></div>
     <div class="actions">
       <div class="export">
         <button id="download" class="outline" aria-expanded="false" aria-controls="formats"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出图片</button>

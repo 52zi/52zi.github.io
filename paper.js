@@ -62,7 +62,7 @@ const Paper = (() => {
       label.dataset.read = cell.id;
       label.setAttribute('role','button');
       label.setAttribute('tabindex','0');
-      label.setAttribute('aria-label',`校正读音 ${value}`);
+      label.setAttribute('aria-label',`${t('校正读音')} ${value}`);
     }
   }
   // 阅读排版中的 x 已按变宽字音对算好。纯拼音模式仍需画出没有拼音的标点等内容。
@@ -112,8 +112,9 @@ const Paper = (() => {
     }
     labels.forEach((label,i) => {
       const x = left + w - 31 - 35*(labels.length-1-i);
-      text(svg,label,x,top-6,3.4,fonts.hei,muted,'start');
-      path(svg,`M${x+9} ${top-5.5}h22`,'#a2afa9');
+      const gap = document.documentElement.lang === 'en' ? 12 : 9;
+      text(svg,t(label),x,top-6,3.4,fonts.hei,muted,'start');
+      path(svg,`M${x+gap} ${top-5.5}h${31-gap}`,'#a2afa9');
     });
     // 按物理行数而非已有内容行数绘制，使末页余下的行也有可供练写的格线。
     for (let r=0;r<perPage;r++) {

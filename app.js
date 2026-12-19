@@ -68,37 +68,40 @@
       showPy:true,tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
       gap:square ? 3 : 6,blank:variant === 'paragraph',font:'kai',scale:100,traceColor:'#e99791',
       format:'reading',articleSize:22,pyColor:'#b84032',
-      highlight:true,space:false,offset:0,title:modes[mode][variant][3]};
+      highlight:true,space:false,offset:0,title:t(modes[mode][variant][3])};
   }
   /** 首次进入时才创建草稿，切回旧类型会恢复原文、排版选项及校音表。 */
   function switchTo(nextMode, nextVariant) {
     mode = nextMode;
     variant = nextVariant || selected[mode] || Object.keys(modes[mode])[0];
     selected[mode] = variant;
-    const [,sample,hint] = modes[mode][variant];
+    const [,sample] = modes[mode][variant];
     if (!drafts.has(variant)) drafts.set(variant,{source:sample,options:defaults(),fixes:new Map()});
     draft = drafts.get(variant);
     o = draft.options;
     $('source').maxLength = variant === 'article' ? 10000 : 2000;
     $('source').value = draft.source;
-    $('hint').textContent = hint;
-    buttons($('variants'),Object.entries(modes[mode]).map(([k,v])=>[k,v[0]]),'variant',v => switchTo(mode,v));
+    renderVariants();
     activate('mode',mode);
-    activate('variant',variant);
     page = 0;
     alignScroll(0);
     sync();
+  }
+  function renderVariants() {
+    $('hint').textContent = t(modes[mode][variant][2]);
+    buttons($('variants'),Object.entries(modes[mode]).map(([k,v])=>[k,t(v[0])]),'variant',v => switchTo(mode,v));
+    activate('variant',variant);
   }
   /**
    * 将当前草稿回填到表单，按排版类型显示适用控件，再触发排版。
    * 切换模式或更改影响控件显隐的选项时调用；只改文字时可直接调用 update()。
    */
-  function sync() {
+  function sync(keepPinyin = false) {
     for (const el of fields) {
       if (el.type === 'checkbox') el.checked = o[el.id];
       else el.value = o[el.id];
       if (el.type === 'range') {
-        const suffix = {trace:' 次',scale:'%',offset:'%',articleSize:' pt'}[el.id] ?? ' mm';
+        const suffix = {trace:t(' 次'),scale:'%',offset:'%',articleSize:' pt'}[el.id] ?? ' mm';
         el.nextElementSibling.value = el.value + suffix;
       }
     }
@@ -120,31 +123,31 @@
     $('toneRow').hidden = !article && mode !== 'py' && !(han && (o.study === 'dictate' || o.study === 'normal' && o.showPy));
     $('pairRow').hidden = variant !== 'letters';
     $('traceRow').hidden = ['article','paragraph','sequence'].includes(variant);
-    $('traceRow').firstChild.textContent = o.study === 'dictate' ? '重复次数' : '描红次数';
+    $('traceRow').firstChild.textContent = t(o.study === 'dictate' ? '重复次数' : '描红次数');
     $('spaceRow').hidden = !square || $('traceRow').hidden;
-    $('spaceRow').firstChild.textContent = ['single','digits'].includes(variant) ? '隔一格练写' : '组间空一格';
-    $('highlightRow').firstChild.textContent = $('traceRow').hidden ? '范字加深' : '首组范字加深';
+    $('spaceRow').firstChild.textContent = t(['single','digits'].includes(variant) ? '隔一格练写' : '组间空一格');
+    $('highlightRow').firstChild.textContent = t($('traceRow').hidden ? '范字加深' : '首组范字加深');
     $('tones').hidden = variant !== 'syllables';
-    $('sizeLabel').textContent = square ? '格子大小' : '行高';
+    $('sizeLabel').textContent = t(square ? '格子大小' : '行高');
     activate('grid',o.grid);
     activate('color',o.color);
-    update();
+    update(keepPinyin);
   }
   /** 读取共享开关，与当前选项合并成排版快照。此处不改写原文或清空校音。 */
-  function update() {
+  function update(keepPinyin = false) {
     $('count').textContent = `${draft.source.length} / ${$('source').maxLength}`;
     for (const el of pageChecks) pageSettings[el.id] = el.checked;
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
     // 输入时回写规范化拼音会打断输入法、移动光标，因此聚焦时只刷新预览。
-    if (!$('pinyinEditor').hidden && document.activeElement !== $('plainText')) {
+    if (!keepPinyin && !$('pinyinEditor').hidden && document.activeElement !== $('plainText')) {
       refreshPinyin();
     }
-    const layout = model.article ? (o.format === 'reading' ? '整篇注音' : '纯拼音') + ' · '
-      : model.square ? model.cols + ' 列 × ' : '四线三格 · ';
-    $('info').textContent = `${layout}${model.perPage} 行 / 页`;
-    $('tip').textContent = model.article || (model.pyHeight && o.study !== 'writePy') ? '点击纸上的拼音可校音' : '仅在本机处理';
+    const layout = model.article ? t(o.format === 'reading' ? '整篇注音' : '纯拼音') + ' · '
+      : model.square ? t('{n} 列 × ',{n:model.cols}) : t('四线三格') + ' · ';
+    $('info').textContent = layout + t('{n} 行 / 页',{n:model.perPage});
+    $('tip').textContent = t(model.article || (model.pyHeight && o.study !== 'writePy') ? '点击纸上的拼音可校音' : '仅在本机处理');
     preview();
   }
   function refreshPinyin() {
@@ -156,18 +159,22 @@
   }
   // 全文校音是一次整体提交。输入法组词中或音节数量尚未对齐时保留上次结果，
   // 不能把半次编辑传播到后面的汉字、描红副本和打印页。
+  function showPinyinError({error,params}) {
+    $('copyStatus').textContent = t(error,params) + t('预览暂用上次有效拼音。');
+  }
   $('plainText').oninput = e => {
     if (e.isComposing) return;
-    const {changes,error} = Layout.parsePinyin(e.target.value,model.tokens,o.tone,draft.fixes);
+    const result = Layout.parsePinyin(e.target.value,model.tokens,o.tone,draft.fixes);
+    const {changes} = result;
     e.target.setAttribute('aria-invalid',!changes);
     $('copyPy').disabled = !changes || !draft.source.trim();
     if (!changes) {
-      $('copyStatus').textContent = error + '预览暂用上次有效拼音。';
+      showPinyinError(result);
       return;
     }
     draft.fixes = changes;
     update();
-    $('copyStatus').textContent = '已同步到字帖';
+    $('copyStatus').textContent = t('已同步到字帖');
   };
   $('plainText').onblur = () => {
     if ($('plainText').getAttribute('aria-invalid') !== 'true') refreshPinyin();
@@ -293,21 +300,24 @@
   $('copyPy').onclick = async () => {
     try {
       await navigator.clipboard.writeText($('plainText').value);
-      $('copyStatus').textContent = '已复制全文拼音';
+      $('copyStatus').textContent = t('已复制全文拼音');
     } catch {
       $('plainText').hidden = false;
       $('plainText').select();
-      $('copyStatus').textContent = '已选中，请手动复制';
+      $('copyStatus').textContent = t('已选中，请手动复制');
     }
   };
   buttons($('colors'),Object.values(colors).map(c => [c,'']),'color',c => {
     o.color = c;activate('color',c);repaint();
   });
-  [...$('colors').children].forEach((b,i) => {
-    b.title = Object.keys(colors)[i];
-    b.style.background = b.dataset.color;
-    b.setAttribute('aria-label',b.title);
-  });
+  function renderColors() {
+    [...$('colors').children].forEach((b,i) => {
+      b.title = t(Object.keys(colors)[i]);
+      b.style.background = b.dataset.color;
+      b.setAttribute('aria-label',b.title);
+    });
+  }
+  renderColors();
   buttons($('tones'),Array.from('āōēīūǖáóéíúǘǎǒěǐǔǚàòèìùǜ',v => [v,v]),'vowel',v => {
     const input = $('source');
     if (input.value.length < input.maxLength) input.setRangeText(v,input.selectionStart,input.selectionEnd,'end');
@@ -317,14 +327,14 @@
   $('sample').onclick = () => { $('source').value = modes[mode][variant][1];edit(); };
   $('clear').onclick = () => { $('source').value = '';edit();$('source').focus(); };
   $('reset').onclick = () => { draft.options = o = defaults();sync(); };
-  for (const el of pageChecks) el.onchange = update;
+  for (const el of pageChecks) el.onchange = () => update();
 
   // 四个滑块的 DOM 顺序为上、下、左、右。对话框中的变化只是暂存；
   // 只有提交才写入 pageSettings，因此取消或按 Esc 不影响现有分页。
   function marginSummary() {
     const values = marginSliders.map(el => pageSettings[el.id]);
     $('marginSummary').textContent = (new Set(values).size === 1 ? values[0] : values.join(' / ')) + ' mm';
-    $('openMargins').title = `上、下、左、右：${values.join('、')} mm`;
+    $('openMargins').title = t('上、下、左、右：') + values.join(' / ') + ' mm';
   }
   function fillMargins(preset) {
     for (const el of marginSliders) el.value = preset ?? pageSettings[el.id];
@@ -348,6 +358,7 @@
     update();
   };
   for (const el of fields) el.oninput = () => {
+    if (el.id === 'title') o.customTitle = true;
     o[el.id] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? el.valueAsNumber : el.value;
     if (['pyColor','traceColor','highlight','font'].includes(el.id)) repaint();
     else sync();
@@ -359,7 +370,7 @@
     if (e.target.dataset.read === undefined) return;
     editingId = Number(e.target.dataset.read);
     const token = model.tokens[editingId];
-    $('correctTitle').textContent = `校正「${token.text}」的读音`;
+    $('correctTitle').textContent = t('校正「{char}」的读音',{char:token.text});
     buttons($('readings'),token.choices.map(s=>[s,s]),'choice',s => { $('reading').value = s; });
     $('reading').value = token.py;
     $('correct').showModal();
@@ -372,7 +383,7 @@
     const py = Layout.checkedSyllable($('reading').value);
     if (!py) {
       e.preventDefault();
-      $('reading').setCustomValidity('请填写一个音节，声调只标一次，例如 háng 或 hang2');
+      $('reading').setCustomValidity(t('请填写一个音节，声调只标一次，例如 háng 或 hang2'));
       $('reading').reportValidity();
       $('reading').setCustomValidity('');
       return;
@@ -422,7 +433,7 @@
     await document.fonts.ready;
     const svg = Paper.render(snapshot,target);
     const a = document.createElement('a');
-    a.download = `${snapshot.o.title || '练习纸'}-${target+1}.${format}`;
+    a.download = `${snapshot.o.title || t('练习纸')}-${target+1}.${format}`;
     const blob = format === 'png' ? await Paper.png(svg) : new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});
     a.href = URL.createObjectURL(blob);
     a.click();
@@ -442,9 +453,9 @@
     const valid = Number.isInteger(first) && Number.isInteger(last) && first >= 1 && first <= last && last <= total;
     const count = last-first+1;
     $('printHint').classList.toggle('warning',!valid || count > batchSize);
-    $('printHint').textContent = !valid ? `请按顺序输入 1 至 ${total} 之间的整数页码。`
-      : `将打印第 ${first}–${last} 页，共 ${count} 页。` + (count > batchSize
-        ? `页数较多，建议每次打印 ${batchSize} 页以内。` : '页脚保留原页码。');
+    $('printHint').textContent = !valid ? t('请按顺序输入 1 至 {total} 之间的整数页码。',{total})
+      : t('将打印第 {first}–{last} 页，共 {count} 页。',{first,last,count}) + (count > batchSize
+        ? t('页数较多，建议每次打印 {n} 页以内。',{n:batchSize}) : t('页脚保留原页码。'));
     $('printForm').querySelector('[type=submit]').disabled = !valid;
     return valid ? {snapshot:model,start:first-1,end:last} : null;
   }
@@ -456,7 +467,7 @@
     await document.fonts.ready;
     const total = model.pages.length;
     if (total === 1) return startPrint({snapshot:model,start:0,end:1});
-    $('printTotal').textContent = `共 ${total} 页`;
+    $('printTotal').textContent = t('共 {total} 页',{total});
     $('printScope').value = total > batchSize ? 'range' : 'all';
     $('printFrom').max = $('printTo').max = total;
     $('printFrom').value = 1;
@@ -484,11 +495,25 @@
     printJob = null;
     $('printout').replaceChildren();
   });
+  // 只更新默认页眉和界面。保留每份原文、手工标题、校音、页码和未提交的拼音输入。
+  document.addEventListener('moge-language',() => {
+    for (const {options} of drafts.values()) {
+      if (!options.customTitle) options.title = t(modes[options.mode][options.variant][3]);
+    }
+    renderVariants();
+    renderColors();
+    marginSummary();
+    const invalid = $('plainText').getAttribute('aria-invalid') === 'true';
+    sync(invalid);
+    if (invalid && !$('pinyinEditor').hidden) {
+      showPinyinError(Layout.parsePinyin($('plainText').value,model.tokens,o.tone,draft.fixes));
+    }
+  });
   // 先渲染默认页；等 Andika 的基础和扩展字符子集都可用后，按实际字宽再次排版。
   // 首页只传预设类型。只从已知选项中匹配，不将练习原文附在网址上。
   const requested = new URLSearchParams(location.search).get('type');
   const initialMode = Object.keys(modes).find(key => Object.hasOwn(modes[key],requested));
   if (initialMode) switchTo(initialMode,requested);
   else switchTo('han');
-  Promise.all([document.fonts.load('16px Andika','a'),document.fonts.load('16px Andika','ǜ')]).then(update);
+  Promise.all([document.fonts.load('16px Andika','a'),document.fonts.load('16px Andika','ǜ')]).then(() => update());
 })();

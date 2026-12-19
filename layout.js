@@ -118,7 +118,7 @@ const Layout = (() => {
    * @param {Array} tokens 当前有效的注音结果。
    * @param {boolean} tone 输入框当前是否显示声调。
    * @param {Map<number,string>} fixes 旧校音记录，解析失败时也不能部分写入。
-   * @returns {{changes: Map<number,string>}|{error: string}} 全文匹配后才提交校音表。
+   * @returns {{changes: Map<number,string>}|{error: string, params?: object}} 错误模板交由界面翻译。
    */
   function parsePinyin(value, tokens, tone, fixes) {
     // 原文中的 é 可能对应一个或两个 token；先分解两端，逐个匹配，音节再转回 NFC。
@@ -133,19 +133,19 @@ const Layout = (() => {
       while (/\s/u.test(input[pos])) pos++;
       if (!t.py) {
         const literal = t.text.normalize('NFD');
-        if (!input.startsWith(literal,pos)) return {error:`请保留原文中的「${t.text}」并检查前面的音节数。`};
+        if (!input.startsWith(literal,pos)) return {error:'请保留原文中的「{char}」并检查前面的音节数。',params:{char:t.text}};
         pos += literal.length;
         continue;
       }
       match.lastIndex = pos;
       number++;
       const raw = match.exec(input)?.[0].normalize();
-      if (!raw) return {error:`第 ${number} 个读音「${t.text}」缺少拼音。`};
+      if (!raw) return {error:'第 {n} 个读音「{char}」缺少拼音。',params:{n:number,char:t.text}};
       pos = match.lastIndex;
       // 关闭声调时若显示值没变，保留已有带调读音，避免改一字丢掉整篇声调。
       if (raw === syllable(t.py,tone)) continue;
       const py = checkedSyllable(raw);
-      if (!py) return {error:`第 ${number} 个读音「${t.text}」应为一个音节，声调只标一次。`};
+      if (!py) return {error:'第 {n} 个读音「{char}」应为一个音节，声调只标一次。',params:{n:number,char:t.text}};
       changes.set(t.id,py);
     }
     return input.slice(pos).trim() ? {error:'末尾有多余的音节或符号。'} : {changes};
