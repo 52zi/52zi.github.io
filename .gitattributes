@@ -1,0 +1,3 @@
+# Preserve the upstream license verbatim and avoid diffing the encoded data.
+vendor/ARPHICPL.TXT -text -diff
+vendor/strokes.js -text -diff

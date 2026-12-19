@@ -33,6 +33,13 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 - **Avertissement rouge :** vérifiez le nombre de syllabes et la ponctuation. L’aperçu conserve la dernière version valide. **Rétablir** à côté de Pinyin efface toutes les corrections du brouillon en cours.
 - **Tout copier :** copie le pinyin de toutes les pages avec le réglage actuel des tons, sans les retours automatiques à la ligne. Si le navigateur bloque le presse-papiers, copiez la sélection manuellement.
 
+## Exercices de chinois
+
+- [Traits](https://52zi.github.io/editor.html?type=strokes) : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier `vendor` pour travailler hors ligne.
+- [Noms](https://52zi.github.io/editor.html?type=names) : saisissez un nom par ligne. Choisissez de 1 à 10 lignes par nom et réglez séparément les copies à repasser. Si vous activez le pinyin, vérifiez la lecture des noms de famille.
+- [Listes](https://52zi.github.io/editor.html?type=grades) : chaque niveau de 1 à 6 propose deux listes modifiables (A et B), créées indépendamment des manuels scolaires.
+- [Poèmes](https://52zi.github.io/editor.html?type=poems) : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon jusqu’au rechargement de la page.
+
 ## Autres exercices
 
 - **Grille vierge :** dans **Chinois → Mots**, cliquez sur **Effacer**, choisissez **Croix** et désactivez **Afficher le pinyin**.

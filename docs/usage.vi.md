@@ -33,6 +33,13 @@ Chuyển giữa ba bố cục vẫn giữ các cách đọc đã sửa. Để t�
 - **Cảnh báo màu đỏ:** kiểm tra số âm tiết và dấu câu. Bản xem trước vẫn dùng pinyin hợp lệ gần nhất. Nhấn **Tạo lại** bên cạnh Pinyin để xóa mọi chỉnh sửa cách đọc trong bản nháp hiện tại.
 - **Sao chép hết:** sao chép pinyin của tất cả các trang theo tùy chọn dấu thanh hiện tại, không kèm các chỗ tự ngắt dòng theo chiều rộng giấy. Nếu trình duyệt chặn thao tác này, hãy sao chép phần đã chọn theo cách thủ công.
 
+## Luyện tiếng Trung
+
+- [Thứ tự nét](https://52zi.github.io/editor.html?type=strokes): Nhập 木. Xem chữ mẫu rồi tô nét mới trong từng ô của bốn ô tiếp theo. Lần đầu sử dụng, trình duyệt tải dữ liệu nét của 9.574 chữ. Chữ chưa có dữ liệu chỉ hiện chữ mẫu. Giữ thư mục `vendor` để dùng ngoại tuyến.
+- [Họ tên](https://52zi.github.io/editor.html?type=names): Nhập mỗi tên một dòng. Chọn 1–10 dòng cho mỗi tên và đặt riêng số lần tô. Khi bật pinyin, hãy kiểm tra cách đọc họ.
+- [Từ vựng](https://52zi.github.io/editor.html?type=grades): Mỗi lớp từ 1 đến 6 có hai danh sách A và B có thể chỉnh sửa. Các danh sách được biên soạn riêng, không theo sách giáo khoa cụ thể.
+- [Thơ cổ](https://52zi.github.io/editor.html?type=poems): Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng cho đến khi tải lại trang.
+
 ## Các bài tập khác
 
 - **Ô chữ 田 trống:** chọn **Chữ Hán → Từ**, nhấn **Xóa**, chọn **Ô chữ 田** rồi tắt **Hiện pinyin**.

@@ -89,6 +89,16 @@ const Paper = (() => {
       reading(g,cell,py,x,h*2/3,fontSize,cell.trace || !o.highlight ? o.traceColor : muted,interactive);
     }
     if (o.mode === 'han' && o.study === 'dictate' && cell.py) return;
+    if (cell.paths) {
+      // Hanzi Writer 字面为 1024 × 1024，纵轴从 -124 到 900，向上为正。
+      const scale = o.size * .82 * o.scale / 100 / 1024;
+      const y = h + o.size*(.5 + o.offset/100);
+      const transform = `matrix(${scale} 0 0 ${-scale} ${x-512*scale} ${y+388*scale})`;
+      for (let j=0; j<(cell.step ?? cell.paths.length); j++) {
+        node(g,'path',{d:cell.paths[j],transform,fill:j+1 === cell.step ? o.traceColor : ink});
+      }
+      return;
+    }
     const isLatin = /^[\da-z]$/iu.test(cell.text);
     const size = o.size * (isLatin ? .88 : .72) * o.scale / 100;
     text(g,cell.text,x,h + o.size*(.5 + o.offset/100) + size*(isLatin ? .36 : .34),size,
@@ -140,7 +150,7 @@ const Paper = (() => {
   }
   /**
    * 使用当前文档已加载的字体重画 SVG，避免 file:// 下图片上下文丢失网页字体。
-   * 这是 render() 的配套绘制器，仅处理白底、path、text 及其直接父组的平移。
+   * 处理白底、线条、笔画轮廓及文字，行组平移后应用单个笔画的矩阵。
    * 新增图元、嵌套变换或样式时要同步检查这里，不能视为通用 SVG 转换器。
    * @param {SVGSVGElement} svg render() 返回的非交互单页。
    * @returns {Promise<Blob|null>} 浏览器编码成功时返回 PNG，失败可能为 null。
@@ -162,7 +172,12 @@ const Paper = (() => {
         const {e,f} = el.parentNode.transform.baseVal.getItem(0).matrix;
         ctx.translate(e,f);
       }
-      if (el.localName === 'path') {
+      if (el.localName === 'path' && attr('fill') !== 'none') {
+        const {a,b,c,d,e,f} = el.transform.baseVal.getItem(0).matrix;
+        ctx.transform(a,b,c,d,e,f);
+        ctx.fillStyle = attr('fill');
+        ctx.fill(new Path2D(attr('d')));
+      } else if (el.localName === 'path') {
         ctx.strokeStyle = attr('stroke');
         ctx.lineWidth = Number(attr('stroke-width'));
         ctx.globalAlpha = Number(attr('stroke-opacity') || 1);

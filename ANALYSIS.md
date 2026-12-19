@@ -54,7 +54,7 @@ const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'
 
 **第三步：按毫米分页。** `viewBox="0 0 210 297"` 对应竖向 A4。默认边距 15 mm、格宽 18 mm，故每行 `floor((210−30)/18)=10` 格。拼音区高 `0.42 × 18=7.56` mm，间距 3 mm，扣除页眉 14 mm 和页码预留 6 mm 后，每页能排 8 行。四边可独立设置，隐藏页眉或页码会释放对应空间。插空行时按两行一组分页。连续滚动时按需渲染可视区域附近的页面，左右翻页时只渲染当前页，打印前渲染所有页，打印后释放。
 
-**后续优先级：** 先用实体纸校准字体与毫米尺寸，再考虑逐笔 SVG。仅打印笔顺时读取 `strokes` 即可；需要动画或交互判定才引入 [Hanzi Writer](https://hanziwriter.org/)。具体工作见 [TODO](TODO.md)。
+**逐笔 SVG：** [笔顺练习](https://52zi.github.io/editor.html?type=strokes) 使用 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) 的有序笔画轮廓。只在进入笔顺时加载完整数据，不按输入逐字请求。绘制第 n 步时突出第 n 笔，前 n−1 笔用深色。数据单独按 [Arphic Public License](vendor/ARPHICPL.TXT) 分发。实体打印校准见 [TODO](TODO.md)。
 
 ## 5. 国内外字帖生成器对比
 
@@ -76,4 +76,4 @@ const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'
 
 - 搜索「免费字帖生成器」「小学语文工具」：首页说明免费范围、无水印和离线用法。
 - 搜索「汉字转拼音」「整篇课文注音」「看拼音写词语」：从编辑器和使用指南进入具体练习，保留多音字示例和打印参数。
-- 需要逐笔笔顺、按课本选字或 Excel 批量导入时，上表中有更适合的工具。墨格目前不提供这些功能。文章输入上限为 10000 个 UTF-16 代码单元，长文建议分批打印，PNG 和 SVG 每次导出当前页。
+- 墨格提供笔顺描红、姓名字帖、自编年级词表和古诗练习。按特定课本选字或 Excel 批量导入可参考上表其他工具。文章输入上限为 10000 个 UTF-16 代码单元，长文建议分批打印，PNG 和 SVG 每次导出当前页。

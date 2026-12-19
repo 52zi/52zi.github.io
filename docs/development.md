@@ -10,7 +10,7 @@
 
 各页先由 `preferences.js` 设置首屏语言和主题，再按顺序加载对应的词典（`site-messages.js` 或 `editor-messages.js`）及 `interface.js`。界面静态文案以简体中文为键，也可在纯文本元素上指定 `data-msg`。动态文案用 `t('文案 {n}',{n})`，原文、手工标题和拼音均不作为翻译键。深色界面样式在 `preferences.css` 的 `@media screen` 内。
 
-编辑器 `editor.html` 随后用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`layout.js`、`paper.js`、`app.js`。`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#修改与检查)。
+编辑器 `editor.html` 随后用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`practice.js`、`layout.js`、`paper.js`、`app.js`。`Practice`、`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#素材来源与许可证)。
 
 ## 一次编辑如何到达打印页
 
@@ -28,7 +28,7 @@
 
 | 状态 | 所在位置 | 更新规则 |
 |---|---|---|
-| `source`、`options`、`fixes` | `app.js` 的 `drafts`，以 `variant` 为键 | 各子类型独立；原文变化清空 `fixes`；「恢复默认」替换当前 `options`。 |
+| `source`、`options`、`fixes` | `app.js` 的 `drafts`，以 `variant:preset` 为键 | 各子类型、各词表与诗作独立；原文变化清空 `fixes`；「恢复默认」替换当前 `options`。 |
 | `pageSettings` | `app.js` | 四边距和页眉、页码等开关共享。标题文字属于 `options.title`。 |
 | `model` | `Layout.paginate()` 返回值 | 根据当前原文、设置快照和已确认的读音生成。临时的无效校音不会替换它。 |
 | `page`、`zoom`、`viewMode` | 页面状态及预览下拉框 | 页索引从 0 开始，显示时加 1。`zoom=0` 表示自动适宽。 |
@@ -55,6 +55,7 @@
 |---|---|---|
 | `article` 阅读版 | `text, py, id, x, span, latin` | `x` 为变宽字音对的中心，`span` 是占用宽度。 |
 | `square` 方格版 | `text, py?, id?, trace?` | 列号 `i` 的中心为 `(i + 0.5) × size`，无需另存 `x`。 |
+| `strokes` 方格版 | `paths, step?` | 范字含原文与注音；步骤格引用相同轮廓，`step` 从 1 开始。将 1024 单位字面中心 `(512,388)` 映射到格心并翻转纵轴。 |
 | 其余四线格 | `text, size, offset, trace?` | `offset` 为相对行左端的位置；`size` 为该文本的毫米字号。 |
 
 ## 核对 A4 分页
@@ -86,7 +87,7 @@
 
 - **增加设置**：在 `editor.html` 的 `#options` 内添加控件，`id` 与 `defaults()` 的键一致。滑块后紧跟 `output`，在 `sync()` 里补单位、显隐规则，最后在布局或绘图层消费该值。
 - **增加子类型**：在 `modes` 中加全局唯一的键和四项文案；检查 `sync()`、`paginate()` 和对应行生成函数。避免把子类型键复用到另一个一级类型，否则会共享草稿。
-- **改格线或字体**：验证预览、SVG、PNG、PDF 四种结果。PNG 只回放路径、文字和直接父组的平移；新增 SVG 图元时同步扩展 `Paper.png()`。替换 Andika 还要校准 `ruledRows()` 的 x 高比例。
+- **改格线或字体**：验证预览、SVG、PNG、PDF 四种结果。PNG 回放路径、文字、行组平移和笔画填充矩阵；新增 SVG 图元时同步扩展 `Paper.png()`。替换 Andika 还要校准 `ruledRows()` 的 x 高比例。
 - **改滚动**：`.previewPage` 空框维持所选纸张比例；`pageStep()` 读取实际高度和容器的 `row-gap`。不要按已挂载的 SVG 数量推算总页数。
 
 从仓库根目录执行以下检查。Python 只用于测试，安装依赖和浏览器时需要联网。

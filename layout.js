@@ -198,22 +198,41 @@ const Layout = (() => {
     return {rows,size,pySize,height:only ? size*1.35 : size*1.95};
   }
 
+  const passage = variant => variant === 'article' || variant === 'poems';
+
+  // 每一行（包括跨页续行）重印完整范字。步骤格只引用轮廓，不再生成注音。
+  function strokeRows(rows, line, cols) {
+    for (const token of line) {
+      if (/[\s\p{P}]/u.test(token.text)) continue;
+      const paths = Practice.paths?.[token.text];
+      if (!paths?.length || cols < 2) { rows.push([token]); continue; }
+      for (let start = 0; start < paths.length; start += cols-1) {
+        const row = [{...token,paths}];
+        for (let j=start; j<paths.length && row.length<cols; j++) row.push({paths,step:j+1});
+        rows.push(row);
+      }
+    }
+  }
+
   /** 方格排版：先按手动换行分段，再按子类型确定“一次练习”的单位。 */
   function squareRows(o, tokens, cols) {
     const rows = [];
+    const continuous = passage(o.variant) || o.variant === 'sequence';
     for (const line of groupsOf(tokens, t => t.text === '\n')) {
       if (!line.length) { rows.push([]); continue; }
+      if (o.variant === 'strokes') { strokeRows(rows,line,cols); continue; }
       let groups;
-      if (o.variant === 'article' || o.variant === 'sequence') groups = [line];
-      else if (o.variant === 'words' || o.variant === 'groups') {
+      if (continuous || o.variant === 'names') groups = [line];
+      else if (['words','grades','groups'].includes(o.variant)) {
         groups = groupsOf(line, t => /[\s,，、;；]/u.test(t.text)).filter(a => a.length);
       } else groups = line.filter(t => !/[\s,，、]/u.test(t.text)).map(t => [t]);
       for (const group of groups) {
+        const firstRow = rows.length;
         for (let i = 0; i < group.length; i += cols) {
           const cells = group.slice(i, i + cols);
           // 文章和连续数字按输入顺序走格；长词只折行，不对残段做重复描红。
           // step 算入可选的间隔格，只有能放下整个副本才追加，避免词组被截断。
-          if (!['article','sequence'].includes(o.variant) && group.length <= cols) {
+          if (!continuous && group.length <= cols) {
             const step = group.length + Number(o.space);
             for (let k = 0; k < o.trace && cells.length + step <= cols; k++) {
               if (o.space) cells.push({text:''});
@@ -221,6 +240,11 @@ const Layout = (() => {
             }
           }
           rows.push(cells);
+        }
+        if (o.variant === 'names') {
+          // 长姓名按整组折行后再重复，所有副本共享原文的校音位置。
+          const block = rows.slice(firstRow);
+          for (let n=1; n<o.nameRows; n++) rows.push(...block);
         }
       }
     }
@@ -288,7 +312,7 @@ const Layout = (() => {
     const tokens = o.mode === 'han' || o.variant === 'fromHan' ? annotate(source, fixes)
       : Array.from(source, text => ({text}));
     const available = o.paper.width - o.marginLeft - o.marginRight;
-    const article = o.variant === 'article' && o.format !== 'grid' ? articleRows(tokens,o,available) : null;
+    const article = passage(o.variant) && o.format !== 'grid' ? articleRows(tokens,o,available) : null;
     const square = !article && (o.mode === 'han' || o.mode === 'num');
     const pyHeight = square && o.mode === 'han' && (o.showPy || o.study !== 'normal') ? o.size * .42 : 0;
     const cols = Math.floor(available / o.size);

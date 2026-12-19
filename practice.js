@@ -1,0 +1,59 @@
+// 每种选材都有独立的临时草稿。词表按难度自编，非教材原文；古诗保留原题与作者。
+const Practice = (() => {
+  // 保留诗句换行时词库可能切错「一行」；只补完整短语，仍允许逐字手工校音。
+  pinyinPro.customPinyin({
+    '一行白鹭':'yì háng bái lù', '倒影':'dào yǐng', '磅礴':'páng bó',
+    '早上':'zǎo shang', '朋友':'péng you', '窗户':'chuāng hu'
+  });
+  const grades = [
+    ['山水 日月 白云 天空 大雨 小鸟 飞鱼 花朵', '爸爸 妈妈 早上 书本 学校 同学 朋友 回家'],
+    ['春风 柳树 桃花 夏天 池塘 秋雨 落叶 冬雪', '认真 读书 写字 教室 窗户 操场 歌声 欢笑'],
+    ['溪流 倒影 清晨 露珠 草地 旅行 观察 发现', '铅笔 橡皮 作业 练习 整齐 交换 诚实 勇敢'],
+    ['潮水 宽阔 奔腾 笼罩 逐渐 恢复 平静 景象', '探索 科学 奥秘 想象 实验 记录 证明 结论'],
+    ['清澈 波纹 繁茂 灿烂 黄昏 归巢 静谧 黎明', '敬佩 谦虚 谨慎 坚持 鼓励 信赖 责任 承诺'],
+    ['辽阔 雄伟 峻峭 蜿蜒 磅礴 澎湃 苍茫 壮丽', '凝视 沉思 领悟 辨别 推敲 鉴赏 陶醉 眷恋']
+  ].flat();
+  const poems = [
+    ['春晓 · 孟浩然','春眠不觉晓，\n处处闻啼鸟。\n夜来风雨声，\n花落知多少。'],
+    ['静夜思 · 李白','床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。'],
+    ['登鹳雀楼 · 王之涣','白日依山尽，\n黄河入海流。\n欲穷千里目，\n更上一层楼。'],
+    ['悯农（其二）· 李绅','锄禾日当午，\n汗滴禾下土。\n谁知盘中餐，\n粒粒皆辛苦。'],
+    ['江雪 · 柳宗元','千山鸟飞绝，\n万径人踪灭。\n孤舟蓑笠翁，\n独钓寒江雪。'],
+    ['鹿柴 · 王维','空山不见人，\n但闻人语响。\n返景入深林，\n复照青苔上。'],
+    ['相思 · 王维','红豆生南国，\n春来发几枝。\n愿君多采撷，\n此物最相思。'],
+    ['绝句 · 杜甫','两个黄鹂鸣翠柳，\n一行白鹭上青天。\n窗含西岭千秋雪，\n门泊东吴万里船。'],
+    ['望庐山瀑布 · 李白','日照香炉生紫烟，\n遥看瀑布挂前川。\n飞流直下三千尺，\n疑是银河落九天。'],
+    ['咏柳 · 贺知章','碧玉妆成一树高，\n万条垂下绿丝绦。\n不知细叶谁裁出，\n二月春风似剪刀。'],
+    ['小池 · 杨万里','泉眼无声惜细流，\n树阴照水爱晴柔。\n小荷才露尖尖角，\n早有蜻蜓立上头。'],
+    ['题西林壁 · 苏轼','横看成岭侧成峰，\n远近高低各不同。\n不识庐山真面目，\n只缘身在此山中。']
+  ];
+  function choices(variant) {
+    if (variant === 'poems') return poems;
+    if (variant !== 'grades') return [];
+    return grades.map((words,i) => [t('小学{n}年级',{n:Math.floor(i/2)+1}) + ` · ${i%2 ? 'B' : 'A'} · ${words.split(' ')[0]}`,words]);
+  }
+
+  // 整包按需加载以支持 file://，请求路径不包含任何用户输入。
+  let paths = null, pending = null;
+  async function load() {
+    const script = document.createElement('script');
+    try {
+      await new Promise((resolve,reject) => {
+        script.onload = resolve;
+        script.onerror = reject;
+        script.src = 'vendor/strokes.js?v=2.0.1';
+        document.head.append(script);
+      });
+      const binary = atob(window.mogeStrokeBundle);
+      const bytes = new Uint8Array(binary.length);
+      for (let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      paths = await new Response(stream).json();
+    } finally {
+      script.remove();
+      delete window.mogeStrokeBundle;
+      pending = null;
+    }
+  }
+  return {choices, get paths() {return paths;}, load:() => pending ||= load()};
+})();

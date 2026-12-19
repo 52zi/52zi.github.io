@@ -44,6 +44,11 @@ h2{font-size:clamp(26px,2.7vw,36px);letter-spacing:1px}
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
 .type{--accent:#b94430;--tint:#fbefeb;border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;transition:box-shadow .2s,border-color .2s}
 .type:hover{border-color:var(--accent);box-shadow:0 8px 28px #1732230c}
+.practiceLinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.practiceLinks h3{font-size:17px;margin:0 10px 0 0}
+.practiceLinks a{padding:7px 15px;border-radius:8px;font-size:15px;color:var(--green);background:var(--soft,#edf4ef);font-weight:600}
+.practiceLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){.practiceLinks h3{width:100%}.practiceLinks a{flex:1 0 42%;text-align:center;padding:8px;overflow-wrap:anywhere}}
 .type:after{content:'↗';position:absolute;right:24px;top:24px;font:22px/1 Arial;color:var(--accent)}
 .type:nth-child(2){--accent:#156853;--tint:#e9f4ee}
 .type:nth-child(3){--accent:#40679b;--tint:#edf3fd}

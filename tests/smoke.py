@@ -67,6 +67,113 @@ def check_preferences(page):
     assert not errors, errors
 
 
+def check_practice(page):
+    page.set_default_timeout(8000)
+    errors, bundles = [], []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
+    page.on('request', lambda r: bundles.append(r.url) if '/vendor/strokes.js' in r.url else None)
+    page.goto(Path('index.html').resolve().as_uri())
+    assert page.locator('.practiceLinks a').count() == 4
+    page.click('.practiceLinks a[href*="type=grades"]')
+    sheet = page.locator('#sheet')
+    source = page.locator('#source')
+    assert page.locator('#preset option').count() == 12 and '1年级' in page.input_value('#title')
+    source.fill('银行 春天')
+    page.fill('#plainText','yin2 xing2 chun1 tian1')
+    page.select_option('#preset','4')
+    assert 'dào yǐng' in page.input_value('#plainText')
+    page.select_option('#preset','10')
+    assert 'páng bó' in page.input_value('#plainText')
+    page.select_option('#preset','11')
+    assert '6年级' in page.input_value('#title') and source.input_value().startswith('凝视')
+    page.select_option('#preset','0')
+    assert source.input_value() == '银行 春天'
+    assert sheet.locator('g').first.locator('[data-read]').all_text_contents() == ['yín','xíng']*3
+
+    page.click('[data-variant=poems]')
+    assert page.locator('#preset option').count() == 12 and '孟浩然' in page.input_value('#title')
+    assert page.is_checked('#centerLines') and sheet.locator('[data-read]').count() == 20
+    page.select_option('#preset','7')
+    assert 'yì háng' in page.input_value('#plainText')
+    page.fill('#title','默写卷')
+    page.click('[data-format=pinyin]')
+    assert '鹭' not in sheet.text_content() and 'lù' in sheet.text_content()
+    page.click('[data-format=grid]')
+    page.select_option('#study','dictate')
+    assert '鹭' not in sheet.text_content() and sheet.locator('[data-read]').count() == 28
+    page.select_option('#preset','0')
+    assert '春眠' in source.input_value() and '春' in sheet.text_content()
+    page.select_option('#preset','7')
+    assert page.input_value('#title') == '默写卷' and page.input_value('#study') == 'dictate'
+
+    page.click('[data-variant=names]')
+    assert not sheet.locator('[data-read]').count()
+    assert sheet.locator('g').all_text_contents()[:8] == ['林小雨'*3]*4 + ['陈一帆'*3]*4
+    page.fill('#nameRows','2')
+    source.fill('王行')
+    page.check('#showPy')
+    page.fill('#plainText','wang2 hang2')
+    assert sheet.locator('[data-read="1"]').all_text_contents() == ['háng']*6
+    assert page.input_value('#plainText') == 'wang2 hang2' and not bundles
+
+    # 模拟离线包缺失和重试。重试时切走，后台加载完成不能覆盖新草稿。
+    page.evaluate('''() => {
+      const head = document.head;
+      head.append = script => { delete head.append; script.onerror(); };
+      document.querySelector('[data-variant=strokes]').click();
+    }''')
+    page.wait_for_selector('#retryStrokes')
+    assert '山' in sheet.text_content() and page.is_enabled('#print')
+    assert page.evaluate('''() => {
+      document.querySelector('#retryStrokes').click();
+      const blocked = document.querySelector('#download').disabled && document.querySelector('#print').disabled;
+      document.querySelector('[data-variant=names]').click();
+      return blocked;
+    }''')
+    page.wait_for_function('Practice.paths !== null')
+    assert source.input_value() == '王行' and page.is_enabled('#print')
+    page.click('[data-variant=strokes]')
+    source.fill('木𠀀')
+    assert '𠀀' in page.inner_text('#strokeStatus') and '𠀀' in sheet.text_content()
+    source.fill('木')
+    assert not page.inner_text('#strokeStatus')
+    # 4 笔范字 + 1、2、3、4 笔的四个步骤，只有新笔画为描红色。
+    assert sheet.locator('path[transform]').count() == 14
+    assert sheet.locator('path[fill="#e99791"]').count() == 4
+    for fmt in ('svg','png'):
+        page.click('#download')
+        with page.expect_download() as event:
+            page.click('#'+fmt)
+        data = event.value.path().read_bytes()
+        if fmt == 'svg':
+            paths = ElementTree.fromstring(data).findall('.//{*}path[@transform]')
+            assert len(paths) == 14 and paths[0].get('d') == paths[4].get('d')
+        else:
+            # A4 默认边距、页眉和注音区下，第二格内部应有浅红色第一笔。
+            image = fitz.Pixmap(data)
+            assert any(image.pixel(x,y)[:3] == (233,151,145)
+                       for y in range(440,630,2) for x in range(400,590,2))
+    source.fill('木'*7 + '想')
+    assert page.inner_text('#pageNum') == '1 / 2'
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
+        assert len(doc) == 2 and all('xiǎng' in p.get_text() for p in doc)
+        # 只数描红的笔画，排除白底及打印引擎可能转成填充图形的格线。
+        def highlighted(p):
+            return sum(tuple(round(v*255) for v in d['fill']) == (233,151,145)
+                       for d in p.get_drawings() if d['fill'])
+        assert [highlighted(p) for p in doc] == [7*4+9,4]
+
+    page.set_viewport_size({'width':320,'height':800})
+    for lang in ['zh-CN','zh-TW','en','ja','ko','es','fr','vi']:
+        page.select_option('#language',lang)
+        for variant in ['names','grades','poems','strokes']:
+            page.click(f'[data-variant={variant}]')
+            assert page.evaluate('document.body.scrollWidth <= innerWidth')
+            assert page.input_value('#title') and '{n}' not in page.input_value('#title')
+    assert len(bundles) == 1 and not errors, (bundles, errors)
+
+
 def check_paper_sizes(page):
     # 从编辑器直达链接开始，用实际 PDF 页框和下载文件核对尺寸与分页。
     page.set_default_timeout(5000)
@@ -320,6 +427,7 @@ if __name__ == '__main__':
             check(browser.new_page(offline=True))
             check_preferences(browser.new_page(offline=True,color_scheme='dark'))
             check_paper_sizes(browser.new_page(offline=True,color_scheme='light'))
+            check_practice(browser.new_page(offline=True))
         finally:
             browser.close()
-    print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, four modes, mobile, languages and themes')
+    print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, strokes, names, grades, poems, mobile, languages and themes')

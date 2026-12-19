@@ -11,7 +11,11 @@
     han: {
       words:['词组','春天 花朵 小草 阳光 河流 远山 白云 飞鸟','空格或逗号分词，每个词占一行。','词语练习'],
       single:['单字','永天地人山水日月','每字一行，先按上下文判断多音字。','汉字练习'],
-      article:['文章','雨停了，我和爷爷沿着小河行走。\n经过银行门口时，一只蓝色的纸船从桥下漂了出来。','粘贴文章自动生成拼音，保留标点和分段。','文章注音']
+      article:['文章','雨停了，我和爷爷沿着小河行走。\n经过银行门口时，一只蓝色的纸船从桥下漂了出来。','粘贴文章自动生成拼音，保留标点和分段。','文章注音'],
+      strokes:['笔顺','山水木火田日月人','先看范字，再按顺序描写每格新添的一笔。','笔顺练习'],
+      names:['姓名','林小雨\n陈一帆','每行一个姓名，可分别设置描红次数和练习行数。','姓名练习'],
+      grades:['词表','','一至六年级自编词表，可直接修改。','词语练习'],
+      poems:['古诗','','选择古诗，切换注音、纯拼音或格子练写。','古诗练习']
     },
     en: {
       letters:['字母','ABCDEFGHIJKLMNOPQRSTUVWXYZ','每个英文字母占一行，可配对大小写。','字母练习'],
@@ -45,6 +49,11 @@
   const drafts = new Map();
   // 记录每个一级类型上一次打开的子类型，返回时无需重选。
   const selected = {};
+  const presets = {grades:0,poems:0};
+  const presetFor = key => Practice.choices(key)[presets[key]];
+  const sampleFor = key => presetFor(key)?.[1] ?? modes[mode][key][1];
+  const titleFor = options => Practice.choices(options.variant)[options.preset]?.[0] ?? t(modes[options.mode][options.variant][3]);
+  let strokeError = false;
   const workspace = $('workspace'), sheet = $('sheet');
   const continuous = () => $('viewMode').value === 'scroll';
   // o 是 draft.options 的引用；model 是最近一次有效排版结果。
@@ -100,29 +109,58 @@
   function defaults() {
     const square = mode === 'han' || mode === 'num';
     return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',
-      showPy:true,tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
+      showPy:variant !== 'names',tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
       gap:square ? 3 : 6,blank:variant === 'paragraph',font:'kai',scale:100,traceColor:'#e99791',
-      format:'reading',articleSize:22,articleSpacing:0,centerLines:false,pyColor:'#b84032',
-      highlight:true,space:false,offset:0,title:t(modes[mode][variant][3])};
+      format:'reading',articleSize:22,articleSpacing:0,centerLines:variant === 'poems',pyColor:'#b84032',
+      preset:presets[variant],nameRows:4,highlight:true,space:false,offset:0,
+      title:titleFor({mode,variant,preset:presets[variant]})};
   }
   /** 首次进入时才创建草稿，切回旧类型会恢复原文、排版选项及校音表。 */
   function switchTo(nextMode, nextVariant) {
+    // 有的浏览器选取素材时不会转移焦点，不能把上一份拼音留在新稿里。
+    $('plainText').blur();
     mode = nextMode;
     variant = nextVariant || selected[mode] || Object.keys(modes[mode])[0];
     selected[mode] = variant;
-    const [,sample] = modes[mode][variant];
-    if (!drafts.has(variant)) drafts.set(variant,{source:sample,options:defaults(),fixes:new Map()});
-    draft = drafts.get(variant);
+    const key = variant + ':' + (presets[variant] ?? '');
+    if (!drafts.has(key)) drafts.set(key,{source:sampleFor(variant),options:defaults(),fixes:new Map()});
+    draft = drafts.get(key);
     o = draft.options;
-    $('source').maxLength = variant === 'article' ? 10000 : 2000;
+    $('source').maxLength = variant === 'article' ? 10000 : variant === 'strokes' ? 100 : 2000;
     $('source').value = draft.source;
     renderVariants();
     activate('mode',mode);
     page = 0;
     alignScroll(0);
     sync();
+    if (variant === 'strokes' && !Practice.paths && !strokeError) loadStrokes();
+  }
+  $('preset').onchange = e => {
+    presets[variant] = e.target.selectedIndex;
+    switchTo(mode,variant);
+  };
+  async function loadStrokes() {
+    strokeError = false;
+    strokeStatus();
+    try { await Practice.load(); } catch { strokeError = true; }
+    if (variant === 'strokes') update($('plainText').getAttribute('aria-invalid') === 'true');
+  }
+  $('retryStrokes').onclick = loadStrokes;
+  function strokeStatus() {
+    const active = variant === 'strokes';
+    $('strokeNote').hidden = !active;
+    $('download').disabled = $('print').disabled = active && !Practice.paths && !strokeError;
+    if (!active) return;
+    $('retryStrokes').hidden = !strokeError;
+    const missing = [...new Set(model.tokens.filter(c => /\p{Script=Han}/u.test(c.text) && !Practice.paths?.[c.text]).map(c => c.text))];
+    $('strokeStatus').textContent = strokeError ? t('笔顺加载失败，暂用普通范字。') : !Practice.paths ? t('正在加载笔顺数据…')
+      : missing.length ? t('以下字暂无笔顺，已显示普通范字：{chars}',{chars:missing.join('、')}) : '';
   }
   function renderVariants() {
+    const choices = Practice.choices(variant);
+    $('preset').hidden = !choices.length;
+    $('preset').replaceChildren(...choices.map(([label],i) => new Option(label,i,false,i === presets[variant])));
+    $('variants').classList.toggle('hanVariants',mode === 'han');
     $('hint').textContent = t(modes[mode][variant][2]);
     buttons($('variants'),Object.entries(modes[mode]).map(([k,v])=>[k,t(v[0])]),'variant',v => switchTo(mode,v));
     activate('variant',variant);
@@ -136,12 +174,13 @@
       if (el.type === 'checkbox') el.checked = o[el.id];
       else el.value = o[el.id];
       if (el.type === 'range') {
-        const suffix = {trace:t(' 次'),scale:'%',offset:'%',articleSize:' pt'}[el.id] ?? ' mm';
+        const suffix = {trace:t(' 次'),nameRows:'',scale:'%',offset:'%',articleSize:' pt'}[el.id] ?? ' mm';
         el.nextElementSibling.value = el.value + suffix;
       }
     }
     const han = mode === 'han';
-    const article = variant === 'article';
+    const article = variant === 'article' || variant === 'poems';
+    const strokes = variant === 'strokes';
     // 文章的「格子练写」走普通汉字格逻辑；只有整篇注音与纯拼音走阅读排版。
     const reading = article && o.format !== 'grid';
     const square = !reading && (han || mode === 'num');
@@ -151,14 +190,15 @@
     $('articleSizeRow').hidden = $('pyColorRow').hidden = !reading;
     for (const id of ['articleSpacing','centerLines']) $(id).closest('.row').hidden = !reading;
     for (const id of ['size','colors','scale','offset','traceColor']) $(id).closest('.row').hidden = reading;
-    $('highlightRow').hidden = reading;
+    $('highlightRow').hidden = reading || strokes;
     $('gridRow').hidden = !square;
-    $('studyRow').hidden = !han || reading;
-    $('fontRow').hidden = !han || (reading && o.format === 'pinyin');
+    $('studyRow').hidden = !han || reading || strokes;
+    $('fontRow').hidden = !han || strokes || (reading && o.format === 'pinyin');
     $('pyRow').hidden = !han || reading || o.study !== 'normal';
     $('toneRow').hidden = !article && mode !== 'py' && !(han && (o.study === 'dictate' || o.study === 'normal' && o.showPy));
     $('pairRow').hidden = variant !== 'letters';
-    $('traceRow').hidden = ['article','paragraph','sequence'].includes(variant);
+    $('traceRow').hidden = article || strokes || ['paragraph','sequence'].includes(variant);
+    $('nameRowsRow').hidden = variant !== 'names';
     $('traceRow').firstChild.textContent = t(o.study === 'dictate' ? '重复次数' : '描红次数');
     $('spaceRow').hidden = !square || $('traceRow').hidden;
     $('spaceRow').firstChild.textContent = t(['single','digits'].includes(variant) ? '隔一格练写' : '组间空一格');
@@ -176,6 +216,7 @@
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
+    strokeStatus();
     $('paperWarning').hidden = !o.blank || model.perPage > 1;
     // 输入时回写规范化拼音会打断输入法、移动光标，因此聚焦时只刷新预览。
     if (!keepPinyin && !$('pinyinEditor').hidden && document.activeElement !== $('plainText')) {
@@ -361,7 +402,7 @@
     input.focus();edit();
   });
   $('source').oninput = edit;
-  $('sample').onclick = () => { $('source').value = modes[mode][variant][1];edit(); };
+  $('sample').onclick = () => { $('source').value = sampleFor(variant);edit(); };
   $('clear').onclick = () => { $('source').value = '';edit();$('source').focus(); };
   $('reset').onclick = () => { draft.options = o = defaults();sync(); };
   for (const el of pageChecks) el.onchange = () => update();
@@ -466,6 +507,7 @@
   // 延迟释放对象 URL，让浏览器有时间开始下载。
   for (const format of ['svg','png']) $(format).onclick = async () => {
     menu(false);
+    if ($('download').disabled) return;
     const snapshot = model, target = page;
     await document.fonts.ready;
     const svg = Paper.render(snapshot,target);
@@ -502,6 +544,7 @@
   }
   $('print').onclick = async () => {
     await document.fonts.ready;
+    if ($('print').disabled) return;
     const total = model.pages.length;
     if (total === 1) return startPrint({snapshot:model,start:0,end:1});
     $('printTotal').textContent = t('共 {total} 页',{total});
@@ -524,6 +567,10 @@
   };
   // 内部使用从零开始的半开区间。直接 Ctrl+P 仍按完整文档打印。
   window.addEventListener('beforeprint',() => {
+    if ($('print').disabled) {
+      $('printout').textContent = $('strokeStatus').textContent;
+      return;
+    }
     const {snapshot,start,end} = printJob || {snapshot:model,start:0,end:model.pages.length};
     const output = document.createDocumentFragment();
     for (let i = start; i < end; i++) output.append(Paper.render(snapshot,i));
@@ -536,7 +583,7 @@
   // 只更新默认页眉和界面。保留每份原文、手工标题、校音、页码和未提交的拼音输入。
   document.addEventListener('moge-language',() => {
     for (const {options} of drafts.values()) {
-      if (!options.customTitle) options.title = t(modes[options.mode][options.variant][3]);
+      if (!options.customTitle) options.title = titleFor(options);
     }
     renderVariants();
     renderColors();

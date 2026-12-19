@@ -33,6 +33,13 @@ Switching between these layouts keeps your corrections. For one character or wor
 - **Red warning:** Check the syllable count and punctuation. The preview keeps the last valid reading. **Reset** next to Pinyin clears all corrections for this draft.
 - **Copy all:** Copies pinyin from every page using the current tone setting, without automatic line wraps. If the browser blocks clipboard access, copy the selected text manually.
 
+## Chinese practice
+
+- [Strokes](https://52zi.github.io/editor.html?type=strokes): Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the `vendor` folder for offline use.
+- [Names](https://52zi.github.io/editor.html?type=names): Enter one name per line. Choose 1–10 rows per name and set tracing copies separately. Pinyin is off by default. Check surnames if you enable it.
+- [Word lists](https://52zi.github.io/editor.html?type=grades): Each grade from 1 to 6 has two editable lists, A and B. These are original practice sets, independent of any textbook.
+- [Poems](https://52zi.github.io/editor.html?type=poems): Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft until you reload.
+
 ## Other exercises
 
 - **Blank grid:** Choose **Chinese → Words**, click **Clear**, select **Cross** and turn off **Show pinyin**.

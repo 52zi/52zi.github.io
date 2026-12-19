@@ -6,21 +6,22 @@
   <title>在线制作田字格字帖、汉字转拼音与看拼音写词语｜墨格字帖</title>
   <link rel="canonical" href="https://52zi.github.io/editor.html">
   <link rel="icon" href="mark.svg">
-  <meta name="description" content="输入小学语文生字、词语或整篇课文，自动生成带声调的拼音。逐字校正多音字，制作田字格、米字格描红、纯拼音读物和默写卷。免登录，免费打印无水印 PDF。">
-  <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印">
+  <meta name="description" content="输入生字、姓名或整篇课文，自动注音，逐字校正多音字。制作田字格笔顺描红、姓名字帖、小学一至六年级词语练习和古诗默写卷。免登录，免费打印无水印 PDF。">
+  <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印,笔顺描红,姓名字帖,小学词语练习,古诗默写">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=feedback1">
+  <link rel="stylesheet" href="style.css?v=practice1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=reading2"></script>
-  <script defer src="interface.js?v=feedback1"></script>
+  <script defer src="editor-messages.js?v=practice1"></script>
+  <script defer src="interface.js?v=practice1"></script>
   <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="layout.js?v=reading2"></script>
-  <script defer src="paper.js?v=8lang1"></script>
-  <script defer src="app.js?v=reading2"></script>
+  <script defer src="practice.js?v=practice1"></script>
+  <script defer src="layout.js?v=practice1"></script>
+  <script defer src="paper.js?v=practice1"></script>
+  <script defer src="app.js?v=practice1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -49,11 +50,18 @@
         <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M14 5H4v15h15V10M9 15l1-4 9-9 3 3-9 9z"/></svg>练习内容</h2><button class="text" id="sample">填入示例</button></div>
         <!-- 子类型由 app.js 的 modes 生成。切换子类型时同时恢复原文、设置与校音记录。 -->
         <div id="variants" class="seg" aria-label="内容排版"></div>
+        <select id="preset" aria-label="选择练习素材" hidden></select>
         <div class="editor">
           <textarea id="source" maxlength="2000" aria-label="练习内容" spellcheck="false" placeholder="输入练习内容，留空生成空白练习纸"></textarea>
           <div class="between"><span id="count"></span><button id="clear">清空</button></div>
         </div>
         <p id="hint"></p>
+        <div id="strokeNote" hidden>
+          <p id="strokeStatus" role="status"></p>
+          <button type="button" class="text" id="retryStrokes" hidden>重新加载</button>
+          <a href="vendor/ARPHICPL.TXT" target="_blank" rel="noopener">Hanzi Writer Data · © 1999 Arphic · APL</a>
+          <p>笔顺数据可按许可再分发，不提供担保。</p>
+        </div>
         <div id="articleTools" hidden>
           <div class="seg" aria-label="文章排版">
             <button data-format="reading">整篇注音</button>
@@ -94,7 +102,7 @@
           <label><input id="showTitle" type="checkbox" checked>标题</label>
           <label><input id="showName" type="checkbox" checked>姓名</label>
           <label><input id="showDate" type="checkbox" checked>日期</label>
-          <input type="text" id="title" maxlength="12" aria-label="页眉标题" placeholder="输入页眉标题">
+          <input type="text" id="title" maxlength="32" aria-label="页眉标题" placeholder="输入页眉标题">
         </div>
       </section>
       <!-- 这里的 input/select 以 id 对应 defaults() 的键。滑块后紧跟 output，
@@ -114,6 +122,7 @@
         <label class="row" id="toneRow">显示声调<input type="checkbox" id="tone" class="switch"></label>
         <label class="row" id="pairRow">大小写成对<input type="checkbox" id="pair" class="switch"></label>
         <label class="row" id="traceRow">描红次数<input type="range" id="trace" min="0" max="10"><output for="trace"></output></label>
+        <label class="row" id="nameRowsRow" hidden>每个姓名的行数<input type="range" id="nameRows" min="1" max="10"><output for="nameRows"></output></label>
         <label class="row"><span id="sizeLabel">格子大小</span><input type="range" id="size" min="10" max="24"><output for="size"></output></label>
         <label class="row">行间距<input type="range" id="gap" min="0" max="10"><output for="gap"></output></label>
         <label class="row">插入空行<input type="checkbox" id="blank" class="switch"></label>

@@ -24,6 +24,17 @@
 4. 切换「看拼音写汉字」隐藏有读音的汉字；「看汉字写拼音」则保留上面的空四线格。清空输入可生成整页空格纸。
 5. 用「打印 / PDF」打印或选择「另存为 PDF」。请匹配纸张与方向，选择实际尺寸 100%、无额外边距、关闭浏览器页眉页脚，纸张留白已由应用生成。预览缩放不影响打印尺寸。点击缩放百分比恢复适宽。
 
+## 语文专项练习
+
+| 工具 | 用法 |
+|---|---|
+| [笔顺描红](https://52zi.github.io/editor.html?type=strokes) | 先印完整范字，后面每格突出新添的一笔，换行时重新显示范字。支持 9,574 字，数据中缺少的字显示普通范字。 |
+| [姓名字帖](https://52zi.github.io/editor.html?type=names) | 每行一个姓名，分别设置描红次数和每个姓名的行数（1–10）。开启拼音后请核对姓氏读音。 |
+| [分年级词表](https://52zi.github.io/editor.html?type=grades) | 小学一至六年级各两组，共 96 个自编练习词，可编辑，不对应特定教材。 |
+| [古诗注音和默写](https://52zi.github.io/editor.html?type=poems) | 12 首古诗可切换整篇注音、纯拼音和格子练写。每首诗、每组词表各自暂存修改和校音。 |
+
+首次打开笔顺时加载约 12.7 MB 的本地数据包，使用浏览器的 `DecompressionStream` 解压。请保留完整的 `vendor` 目录。加载失败时可重试或使用普通范字。字形和笔顺可能与当地教材不同，请按教学需要核对。
+
 ## 页面设置
 
 编辑器左上角的「首页」可返回介绍页。首次访问默认使用白天模式，点击顶部的主题按钮切换明暗。语言菜单支持简体中文、繁體中文、English、日本語、한국어、Español、Français 和 Tiếng Việt。浏览器会在本机记住选择。
@@ -48,7 +59,7 @@
 | 数字 | 单个数字逐行练；`12 34 56` 按组练；连续书写按原文填格。 |
 | 拼音 | `ni3 hao3 lv4` → `nǐ hǎo lǜ`，也可直接输入拼音、用带调韵母键，或选「汉字转拼音」。仅要音节时用这里，要拼音下带格子则选汉字字帖。 |
 
-「导出图片」保存当前页 PNG（按 300 像素/英寸换算，A4 纵向为 2480 × 3508）或 SVG。SVG 保留文本但不内嵌字体，跨设备分发优先用 PDF 或 PNG。中文可选系统楷体、宋体、黑体、仿宋或微软雅黑，缺字体时会回退。英文和拼音用 Andika；该字体不等于各地专用教材字形。自动注音可能误判姓名、地名和生僻字，打印前请校对。除文章外，各输入框上限为 2000 个 UTF-16 代码单元。
+「导出图片」保存当前页 PNG（按 300 像素/英寸换算，A4 纵向为 2480 × 3508）或 SVG。SVG 保留文本但不内嵌字体，跨设备分发优先用 PDF 或 PNG。中文可选系统楷体、宋体、黑体、仿宋或微软雅黑，缺字体时会回退。英文和拼音用 Andika；该字体不等于各地专用教材字形。自动注音可能误判姓名、地名和生僻字，打印前请校对。原文输入上限按 UTF-16 代码单元计：文章 10000，笔顺 100，其他类型 2000。
 
 ## 发布到 GitHub Pages
 
@@ -76,13 +87,16 @@
 
 墨格字帖的界面、排版和导出代码使用 [MIT 许可证](LICENSE)。首页样张节选自唐代孟浩然《春晓》。中英文编辑器中的纸船短文为本项目编写，示范如何在同一语境中练习“行走”和“银行”。
 
-[设计调研](ANALYSIS.md) 记录了参考的公开站点、开源项目和实现差异。随项目分发的拼音库和字体分别按下列原许可使用。
+[设计调研](ANALYSIS.md) 记录了参考的公开站点、开源项目和实现差异。随项目分发的拼音库和字体分别按下列原许可使用。古诗选自唐宋作品，题目和作者见 [practice.js](practice.js)。
+
+[笔顺数据](vendor/strokes.js) 来自 [hanzi-writer-data 2.0.1](https://github.com/chanind/hanzi-writer-data)，源自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 与文鼎字体（© 1999 Arphic Technology Co., Ltd.）。2026-12-19 仅提取有序笔画轮廓并合并压缩，坐标不变。该数据按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。再分发须保留原许可和修改声明。运行 `python docs/build_strokes.py` 可下载、校验并重新生成数据，也可在命令后指定本地 npm `.tgz` 包。
 
 ## 修改与检查
 
 - `index.html`、`home.css`：站点首页、样张和使用指南。
 - `editor.html`、`style.css`：编辑区、预览区和打印样式。
 - `app.js`：示例、设置、按模式保存草稿、校音和导出事件。
+- `practice.js`：分年级词表、古诗、短语读音和笔顺数据加载。
 - `layout.js`：注音、分词、描红、英文测宽、毫米分页。
 - `paper.js`：生成每页 SVG，或把相同图元绘制到 Canvas 输出 PNG。
 - `vendor/`：来自 npm 的 [pinyin-pro 3.29.5](https://github.com/zh-lx/pinyin-pro)（[MIT](vendor/pinyin-pro.LICENSE)）和 [@fontsource/andika 5.3.1](https://fontsource.org/fonts/andika) 的 Latin、Latin Extended 400 字重（[OFL 1.1](vendor/andika.LICENSE)）。分发时保留许可证。

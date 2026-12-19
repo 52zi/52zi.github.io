@@ -33,6 +33,13 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 - **Aviso rojo:** comprueba el número de sílabas y la puntuación. La vista previa conserva la última versión válida. **Restaurar** junto a Pinyin borra todas las correcciones del borrador actual.
 - **Copiar todo:** copia el pinyin de todas las páginas con la configuración actual de tonos y sin los saltos de línea automáticos. Si el navegador bloquea el portapapeles, copia manualmente la selección.
 
+## Práctica de chino
+
+- [Trazos](https://52zi.github.io/editor.html?type=strokes): Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta `vendor` para trabajar sin conexión.
+- [Nombres](https://52zi.github.io/editor.html?type=names): Escribe un nombre por línea. Elige de 1 a 10 filas por nombre y ajusta aparte las copias para repasar. Si activas el pinyin, revisa los apellidos.
+- [Listas](https://52zi.github.io/editor.html?type=grades): Cada curso de 1.º a 6.º tiene dos listas editables (A y B), creadas para practicar sin seguir un libro concreto.
+- [Poemas](https://52zi.github.io/editor.html?type=poems): Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador hasta que recargues la página.
+
 ## Otros ejercicios
 
 - **Cuadrícula vacía:** elige **Chino → Palabras**, pulsa **Borrar**, selecciona **Cruz** y desactiva **Mostrar pinyin**.

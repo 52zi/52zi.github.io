@@ -1,5 +1,17 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
+  '笔顺':['筆順','Strokes','筆順'], '词表':['詞表','Word lists','単語集'], '古诗':['古詩','Poems','漢詩'],
+  '笔顺练习':['筆順練習','Stroke order','筆順練習'], '姓名练习':['姓名練習','Name practice','名前の練習'], '古诗练习':['古詩練習','Poetry practice','漢詩の練習'],
+  '小学{n}年级':['國小{n}年級','Grade {n}','小学{n}年生'], '选择练习素材':['選擇練習素材','Choose a practice set','練習素材を選択'],
+  '每个姓名的行数':['每個姓名的行數','Rows per name','名前ごとの行数'], '重新加载':['重新載入','Retry','再読み込み'],
+  '先看范字，再按顺序描写每格新添的一笔。':['先看範字，再依序描寫每格新增的一筆。','Look at the model, then trace the new stroke in each box.','見本を見て、各マスで新しく加わる一画を順になぞります。'],
+  '每行一个姓名，可分别设置描红次数和练习行数。':['每行一個姓名，可分別設定描紅次數和練習行數。','Enter one name per line. Set tracing copies and rows separately.','名前は一行に一人分ずつ。なぞり書きの回数と行数を別々に設定できます。'],
+  '一至六年级自编词表，可直接修改。':['一至六年級自編詞表，可直接修改。','Edit our word lists for grades 1–6 or add your own words.','小学1～6年生向けの独自の単語集です。自由に編集できます。'],
+  '选择古诗，切换注音、纯拼音或格子练写。':['選擇古詩，切換標音、純拼音或格子練寫。','Choose a poem, then try reading with pinyin, pinyin alone or grid practice.','漢詩を選び、ピンイン付き・ピンインのみ・マス目練習を切り替えます。'],
+  '正在加载笔顺数据…':['正在載入筆順資料…','Loading stroke data…','筆順データを読み込み中…'],
+  '笔顺加载失败，暂用普通范字。':['筆順載入失敗，暫用一般範字。','Stroke data unavailable. Showing regular characters.','筆順を読み込めないため、通常の見本を表示しています。'],
+  '以下字暂无笔顺，已显示普通范字：{chars}':['下列字暫無筆順，已顯示一般範字：{chars}','No stroke data for {chars}. Showing regular characters.','筆順がないため通常の見本を表示：{chars}'],
+  '笔顺数据可按许可再分发，不提供担保。':['筆順資料可依授權條款再散布，不提供擔保。','Stroke data may be redistributed under this license, without warranty.','筆順データはライセンスに従い再配布できます。無保証です。'],
   '额外字间距':['額外字距','Extra spacing','字間を広げる'], '每行居中':['每行置中','Center each line','各行を中央揃え'],
   pageTitle:['字帖編輯器 · 墨格字帖 Moge Zitie','Worksheet editor · Moge Zitie','練習シート編集 · 墨格字帖'],
   '导出图片':['匯出圖片','Export','画像出力'],
@@ -106,6 +118,18 @@ const pageMessages = {
 
 // 扩展词条：[한국어, Español, Français, Tiếng Việt]。同一行对应上面的同名键。
 const extraMessages = {
+  '笔顺':['필순','Trazos','Traits','Thứ tự nét'], '词表':['낱말','Listas','Listes','Từ vựng'], '古诗':['한시','Poemas','Poèmes','Thơ cổ'],
+  '笔顺练习':['필순 연습','Orden de trazos','Ordre des traits','Luyện thứ tự nét'], '姓名练习':['이름 쓰기','Nombres','Noms','Luyện viết tên'], '古诗练习':['한시 연습','Poesía','Poésie','Luyện thơ cổ'],
+  '小学{n}年级':['초등 {n}학년','{n}.º de primaria','Niveau {n}','Lớp {n}'], '选择练习素材':['연습 자료 선택','Elegir material','Choisir un exercice','Chọn bài luyện'],
+  '每个姓名的行数':['이름당 줄 수','Filas por nombre','Lignes par nom','Số dòng mỗi tên'], '重新加载':['다시 시도','Reintentar','Réessayer','Tải lại'],
+  '先看范字，再按顺序描写每格新添的一笔。':['본보기를 보고 칸마다 새로 추가된 획을 따라 쓰세요.','Mira el modelo y repasa el trazo nuevo de cada casilla.','Observez le modèle puis repassez le nouveau trait de chaque case.','Xem chữ mẫu rồi tô nét mới trong từng ô theo thứ tự.'],
+  '每行一个姓名，可分别设置描红次数和练习行数。':['한 줄에 이름 하나씩 입력하세요. 따라 쓰기 횟수와 줄 수는 따로 정합니다.','Escribe un nombre por línea. Ajusta las copias para repasar y las filas por separado.','Saisissez un nom par ligne. Réglez séparément le nombre de copies à repasser et de lignes.','Nhập mỗi tên một dòng. Đặt riêng số lần tô và số dòng luyện viết.'],
+  '一至六年级自编词表，可直接修改。':['직접 만든 초등 1~6학년용 낱말 목록을 편집할 수 있습니다.','Puedes editar nuestras listas para los seis cursos de primaria.','Modifiez nos listes de mots pour les niveaux 1 à 6.','Bạn có thể sửa danh sách từ tự biên soạn cho lớp 1–6.'],
+  '选择古诗，切换注音、纯拼音或格子练写。':['한시를 골라 병음 표시, 병음만 보기, 칸 쓰기 중 선택하세요.','Elige un poema y practica con pinyin, solo pinyin o en cuadrícula.','Choisissez un poème, puis la lecture avec pinyin, le pinyin seul ou la grille.','Chọn bài thơ rồi chuyển giữa chữ kèm pinyin, chỉ pinyin hoặc luyện viết theo ô.'],
+  '正在加载笔顺数据…':['필순 불러오는 중…','Cargando trazos…','Chargement des traits…','Đang tải dữ liệu nét…'],
+  '笔顺加载失败，暂用普通范字。':['필순을 불러오지 못해 일반 글자로 표시합니다.','No se cargaron los trazos. Se muestran los caracteres completos.','Chargement impossible. Les caractères s’affichent sans étapes.','Không tải được dữ liệu nét. Đang hiện chữ mẫu thông thường.'],
+  '以下字暂无笔顺，已显示普通范字：{chars}':['필순이 없어 일반 글자로 표시합니다: {chars}','Caracteres sin datos de trazos, mostrados completos: {chars}','Caractères affichés sans décomposition des traits : {chars}','Các chữ chưa có dữ liệu nét, chỉ hiện chữ mẫu: {chars}'],
+  '笔顺数据可按许可再分发，不提供担保。':['필순 데이터는 허가 조건에 따라 재배포할 수 있으며 보증은 없습니다.','Los datos se pueden redistribuir bajo esta licencia, sin garantía.','Données redistribuables selon cette licence, sans garantie.','Có thể phân phối lại dữ liệu nét theo giấy phép này, không có bảo đảm.'],
   '额外字间距':['추가 자간','Espaciado','Espacement','Giãn chữ'], '每行居中':['줄마다 가운데 정렬','Centrar cada línea','Centrer chaque ligne','Căn giữa từng dòng'],
   pageTitle:['연습지 편집기 · Moge Zitie','Editor de fichas · Moge Zitie','Éditeur de fiches · Moge Zitie','Tạo phiếu luyện viết · Moge Zitie'],
   '导出图片':['이미지 저장','Exportar','Exporter','Xuất ảnh'],
