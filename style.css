@@ -1,3 +1,4 @@
+/* 基础拉丁字母与扩展声调字符分包。测宽、SVG 和 PNG 都依赖这个字体族名。 */
 @font-face{font-family:Andika;src:url(vendor/andika-latin-400-normal.woff2)}
 @font-face{font-family:Andika;src:url(vendor/andika-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+0300-036F,U+1E00-1EFF}
 :root{--ink:#203631;--green:#126c56;--soft:#e9f5f0;--muted:#788580;--line:#dfe6e2;--red:#bf4534}
@@ -10,6 +11,7 @@ button:hover:not(:disabled,.primary){background:var(--soft);color:var(--green)}
 button:disabled{color:#bbc7c2;cursor:default}
 button svg,h2 svg,.paperinfo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
 button:focus-visible,input:focus-visible,select:focus-visible,[data-read]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* 防止下方 flex/grid 的 display 规则意外显示当前模式不适用的控件。 */
 [hidden],#printout{display:none!important}
 header,.brand,nav,.actions,main,.heading,h2,.between,.row,.seg,.bar,.paperinfo,.pages,.zoom,.status,#colors,#readings{display:flex;align-items:center}
 header,.heading,.between,.row,.status{justify-content:space-between}
@@ -27,6 +29,7 @@ nav button[aria-pressed=true]:after{content:'';height:3px;background:var(--green
 .primary,.outline{padding:0 16px;height:39px;font-weight:550;border:1px solid var(--line)}
 .primary{color:white;background:var(--green);border-color:var(--green)}
 .primary:hover{background:#0c5946}
+/* 桌面端扣除顶部导航的高度，设置区与纸张区分别滚动。 */
 main{height:calc(100dvh - 72px);align-items:stretch}
 aside{width:clamp(336px,28vw,400px);overflow:auto;flex-shrink:0;padding:0 26px;border-right:1px solid var(--line);scrollbar-width:thin}
 section{padding:23px 0}
@@ -91,8 +94,11 @@ article{flex:1;min-width:0;display:flex;flex-direction:column;background:#edf0ee
 #zoom{font-size:13px;width:48px}
 #pageNum{min-width:50px;text-align:center}
 #workspace{flex:1;padding:26px;overflow:auto;background-image:radial-gradient(#d6ddda .8px,transparent .85px);background-size:15px 15px}
+/* pageStep() 以纸高加 row-gap 计算翻页位置。占位框即使没有 SVG 也要保持
+   A4 比例，避免按需挂载时滚动条跳动。页间距只放在父容器上。 */
 #sheet{margin:0 auto;display:flex;flex-direction:column;gap:22px;overflow-anchor:none}
 .previewPage{aspect-ratio:210/297;width:100%;background:white;box-shadow:0 3px 15px #193b3118,0 0 1px #1a362c40}
+.previewPage[aria-current=page]{outline:1px solid #126c5680}
 #sheet svg{display:block;width:100%;height:auto}
 [data-read]{cursor:pointer}
 [data-read]:hover{fill:var(--red);text-decoration:underline}
@@ -102,6 +108,11 @@ dialog::backdrop{background:#172d2760}
 #readings{margin:15px 0;flex-wrap:wrap;gap:8px}
 #reading{width:100%;font:18px Andika,sans-serif}
 dialog .actions{margin-top:20px}
+#printTotal{font-size:13px;color:var(--muted)}
+#rangeFields{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:10px 0}
+#rangeFields input{width:74px;padding:6px;border:1px solid var(--line);border-radius:6px}
+#printHint{font-size:13px;line-height:1.7}
+#printHint.warning{color:var(--red)}
 @media(max-width:960px){header{padding:0 14px;gap:12px}.actions{gap:6px}.primary,.outline{padding:0 9px}nav{gap:13px}nav button{font-size:14px}.paperinfo span{display:none}.bar{padding:0 12px}}
 @media(max-width:790px){
   header{flex-wrap:wrap;height:auto;gap:5px;padding-top:12px}.brand{font-size:18px;gap:6px;letter-spacing:0}.brand svg{width:28px;height:28px}
@@ -110,10 +121,12 @@ dialog .actions{margin-top:20px}
   article{border-top:1px solid var(--line)}.bar{height:45px}.row{min-height:40px}#workspace{flex:none;padding:14px;max-height:85dvh}.status{padding:0 10px;font-size:11px}.zoom,.pages{gap:2px}
 }
 @media(max-width:365px){.actions svg{display:none}.status{flex-wrap:wrap}.primary,.outline{padding:0 6px}}
+/* 实际页边距已在 Layout.paginate 中扣除，打印 CSS 不再添加第二层留白。 */
 @page{size:A4 portrait;margin:0}
 @media print{
   body>:not(#printout){display:none!important}
   #printout{display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  /* 给浏览器的单位换算和舍入留 0.1 mm 余量，最后一页不强制换页。 */
   #printout svg{width:210mm;height:296.9mm;display:block;break-inside:avoid;break-after:page}
   #printout svg:last-child{break-after:auto}
 }

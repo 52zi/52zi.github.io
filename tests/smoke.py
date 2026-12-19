@@ -1,4 +1,4 @@
-"""Offline end-to-end checks. Run from the repository root: python tests/smoke.py"""
+"""离线端到端检查。从仓库根目录运行：python tests/smoke.py。"""
 from pathlib import Path
 from struct import unpack
 from xml.etree import ElementTree
@@ -7,7 +7,104 @@ import fitz
 from playwright.sync_api import sync_playwright
 
 
+def check_readings(page):
+    page.fill('#source', '行')
+    editor = page.locator('#plainText')
+    label = page.locator('[data-read]').first
+    for raw, expected in [('hang2', 'háng'), ('lv4', 'lǜ'), ('ma5', 'ma'), ('xíng', 'xíng')]:
+        editor.fill(raw)
+        assert label.text_content() == expected
+    for invalid in ['háng2', 'nǐhǎo', 'nihao', 'háng háng', 'xyz']:
+        editor.fill(invalid)
+        assert editor.get_attribute('aria-invalid') == 'true'
+        assert label.text_content() == 'xíng' and page.is_disabled('#copyPy')
+    page.click('#restorePy')
+    label.click()
+    page.fill('#reading', 'háng2')
+    page.click('[value=save]')
+    assert page.is_visible('#correct')
+    page.fill('#reading', 'hang2')
+    page.click('[value=save]')
+    assert editor.input_value() == 'háng'
+    page.uncheck('#tone')
+    assert editor.input_value() == 'hang'
+    page.check('#tone')
+    assert editor.input_value() == 'háng'
+    for original in ['行é好', '行e\u0301好', 'A行3😀好\nA行3😀好']:
+        page.fill('#source', original)
+        before = editor.input_value()
+        editor.fill(before.replace('xíng', 'háng'))
+        assert editor.get_attribute('aria-invalid') == 'false'
+        assert label.text_content() == 'háng'
+
+
+def check_navigation(page):
+    page.set_viewport_size({'width':1440,'height':1100})
+    page.fill('#source', ' '.join(['银行'] * 40))
+    for _ in range(7):
+        page.click('#less')
+    assert page.inner_text('#zoom') == '30%'
+    for button, target in [('next',2),('next',3),('next',4),('next',5),('prev',4)]:
+        page.click('#'+button)
+        # 等待浏览器派发程序滚动的 scroll 事件，不能只读点击处理器刚写入的页码。
+        page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+        assert page.inner_text('#pageNum') == f'{target} / 5'
+        if target == 2:
+            page.click('#download')
+            with page.expect_download() as event:
+                page.click('#svg')
+            assert event.value.suggested_filename.endswith('-2.svg')
+            assert '2 / 5' in ''.join(ElementTree.parse(event.value.path()).getroot().itertext())
+    page.select_option('#viewMode', 'paged')
+    assert '4 / 5' in page.locator('#sheet').text_content()
+    page.select_option('#viewMode', 'scroll')
+    page.locator('#workspace').evaluate('el=>el.scrollTop=0')
+    page.wait_for_function('document.querySelector("#pageNum").textContent === "1 / 5"')
+    page.click('#zoom')
+
+
+def check_long_article(page):
+    page.fill('#source', '春天来了。'*2000)
+    # 按调用次数检查缓存，不依赖机器速度。验证调色不会再次注音，最后一次颜色生效。
+    calls = page.evaluate('''async () => {
+        const py = pinyinPro.pinyin, color = document.getElementById('pyColor');
+        let calls = 0;
+        pinyinPro.pinyin = (...args) => { calls++; return py(...args); };
+        try {
+            for(let i=0;i<5;i++) {
+                color.value = '#b8403'+i;
+                color.dispatchEvent(new Event('input'));
+            }
+            await new Promise(requestAnimationFrame);
+        } finally { pinyinPro.pinyin = py; }
+        return calls;
+    }''')
+    assert calls == 0
+    page.wait_for_function('document.querySelector("[data-read]").getAttribute("fill") === "#b84034"')
+    # 字号改变才应触发布局重算。用大字号让万字示例跨过默认分批阈值。
+    page.fill('#articleSize', '32')
+    total = int(page.inner_text('#pageNum').split('/')[1])
+    # 由 Chromium 的 PDF 接口驱动真实的 beforeprint / afterprint 生命周期。
+    page.evaluate('window.print = () => {}')
+    page.click('#print')
+    page.wait_for_selector('#printDialog[open]')
+    assert page.input_value('#printScope') == 'range' and page.input_value('#printTo') == '50'
+    page.fill('#printFrom', '3')
+    page.fill('#printTo', '2')
+    assert page.is_disabled('#printForm [type=submit]')
+    page.fill('#printTo', '5')
+    page.click('#printForm [type=submit]')
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
+        assert len(doc) == 3
+        for i,paper in enumerate(doc,3):
+            assert f'{i} / {total}' in paper.get_text()
+    assert page.locator('#printout svg').count() == 0
+    page.evaluate('delete window.print')
+    page.fill('#articleSize', '22')
+
+
 def check(page):
+    # 离线模式会阻止网络请求；同时记录尝试发出的 HTTP 请求，避免依赖回退掩盖问题。
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
@@ -20,6 +117,7 @@ def check(page):
     readings = sheet.locator('[data-read]')
     assert readings.first.text_content() == 'chūn'
 
+    # 解析实际下载的内容，检查 SVG 纸张坐标及文字、PNG 文件头中的宽高。
     for fmt in ('svg', 'png'):
         page.click('#download')
         with page.expect_download() as event:
@@ -31,7 +129,11 @@ def check(page):
         else:
             assert unpack('>II', data[16:24]) == (2480, 3508)
 
+    check_readings(page)
+    check_navigation(page)
     page.click('[data-variant=article]')
+    check_long_article(page)
+    # 表情占两个 UTF-16 代码单元；连续的“行”读音不同，重复段落也要逐次保留。
     source.fill('A😀，123456银行行走\n重庆\n重庆')
     assert readings.all_text_contents() == ['yín','háng','xíng','zǒu','chóng','qìng','chóng','qìng']
     readings.nth(1).click()
@@ -50,6 +152,7 @@ def check(page):
     page.select_option('#study', 'writePy')
     assert not readings.count() and '银' in sheet.text_content()
     page.select_option('#study', 'normal')
+    # 默认每页 10 列 × 8 行。第 81 字是唯一的“秋”，用它定位丢字、重印和跨页错误。
     source.fill('春' * 80 + '秋')
     assert page.inner_text('#pageNum') == '1 / 2'
     page.click('#next')
@@ -91,4 +194,4 @@ if __name__ == '__main__':
             check(browser.new_page(offline=True))
         finally:
             browser.close()
-    print('PASS: offline, reading corrections, A4 pagination, SVG/PNG, four modes, mobile width')
+    print('PASS: offline, readings, Unicode, zoom, long article, print range, A4, SVG/PNG, four modes, mobile')

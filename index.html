@@ -6,6 +6,8 @@
   <title>墨格字帖 · 汉字、拼音、英文和数字字帖生成器</title>
   <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、A4 打印与 PDF 保存。文字在浏览器本地处理。">
   <link rel="stylesheet" href="style.css">
+  <!-- 普通 defer 脚本按声明顺序执行，也支持双击 index.html 离线运行。
+       注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
   <script defer src="layout.js"></script>
   <script defer src="paper.js"></script>
@@ -32,6 +34,7 @@
     <aside>
       <section>
         <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M14 5H4v15h15V10M9 15l1-4 9-9 3 3-9 9z"/></svg>练习内容</h2><button class="text" id="sample">填入示例</button></div>
+        <!-- 子类型由 app.js 的 modes 生成。切换子类型时同时恢复原文、设置与校音记录。 -->
         <div id="variants" class="seg" aria-label="内容排版"></div>
         <div class="editor">
           <textarea id="source" maxlength="2000" aria-label="练习内容" spellcheck="false" placeholder="输入练习内容，留空生成空白练习纸"></textarea>
@@ -45,6 +48,7 @@
             <button data-format="grid">格子练写</button>
           </div>
         </div>
+        <!-- 拼音编辑器与原文分开：无效编辑可留在这里，预览继续使用上次有效读音。 -->
         <div id="pinyinEditor" hidden>
           <div class="between">
             <label for="plainText">生成拼音</label>
@@ -57,6 +61,7 @@
         </div>
         <div id="tones" hidden aria-label="快捷输入韵母"></div>
       </section>
+      <!-- 页眉开关和四边距在各类型间共用；标题文字是例外，按子类型保存。 -->
       <section id="pageSettings" aria-label="页面设置">
         <div class="heading">
           <h2><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 18h8"/></svg>页面设置</h2>
@@ -73,6 +78,8 @@
           <input type="text" id="title" maxlength="12" aria-label="页眉标题" placeholder="输入页眉标题">
         </div>
       </section>
+      <!-- 这里的 input/select 以 id 对应 defaults() 的键。滑块后紧跟 output，
+           sync() 通过 nextElementSibling 写入数值和单位。 -->
       <section id="options">
         <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>字帖设置</h2><button class="text" id="reset">恢复默认</button></div>
         <label class="row" id="fontRow">汉字字体<select id="font"><option value="kai">楷体</option><option value="song">宋体</option><option value="hei">黑体</option><option value="fang">仿宋</option><option value="yahei">微软雅黑</option></select></label>
@@ -107,6 +114,7 @@
         <div class="pages"><button id="prev" aria-label="上一页">‹</button><span id="pageNum" aria-live="polite"></span><button id="next" aria-label="下一页">›</button></div>
         <div class="zoom"><button id="less" aria-label="缩小">−</button><button id="zoom" title="点击适应宽度">100%</button><button id="more" aria-label="放大">+</button></div>
       </div>
+      <!-- workspace 提供滚动视口，sheet 控制缩放；纸张的物理尺寸由 SVG 决定。 -->
       <div id="workspace"><div id="sheet"></div></div>
       <div class="status"><span id="info"></span><span id="tip">点击纸上的拼音可校音</span></div>
     </article>
@@ -136,6 +144,23 @@
       <div class="actions"><button class="outline" value="cancel" formnovalidate>取消</button><button class="primary" value="save">确定</button></div>
     </form>
   </dialog>
+  <dialog id="printDialog" aria-labelledby="printTitle">
+    <form id="printForm">
+      <div class="heading"><h2 id="printTitle">打印 / 保存 PDF</h2><span id="printTotal"></span></div>
+      <label class="row">打印范围<select id="printScope">
+        <option value="all">全部页面</option>
+        <option value="current">当前页</option>
+        <option value="range">指定页码</option>
+      </select></label>
+      <div id="rangeFields" hidden>
+        <label>从第 <input type="number" id="printFrom" min="1" required> 页</label>
+        <label>到第 <input type="number" id="printTo" min="1" required> 页</label>
+      </div>
+      <p id="printHint" role="status"></p>
+      <div class="actions"><button class="outline" id="cancelPrint" type="button">取消</button><button class="primary" type="submit">继续打印</button></div>
+    </form>
+  </dialog>
+  <!-- 屏幕上远处的页可能只有占位框。beforeprint 在此重建所选页面，afterprint 释放。 -->
   <div id="printout"></div>
 </body>
 </html>

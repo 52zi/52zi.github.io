@@ -1,4 +1,9 @@
+/**
+ * 排版模型的绘图层。纸张固定 210 × 297 mm，每个 SVG 用户单位对应 1 mm。
+ * 页眉页脚用整页坐标；正文每行平移一次后用行内坐标，避免重复叠加边距。
+ */
 const Paper = (() => {
+  // 中文使用系统字体回退链；拉丁字母、数字及拼音沿用 Layout 测宽时的字体。
   const fonts = {
     kai: 'KaiTi, STKaiti, "Kaiti SC", DFKai-SB, serif',
     song: 'SimSun, "Songti SC", serif',
@@ -14,6 +19,7 @@ const Paper = (() => {
     parent?.append(el);
     return el;
   }
+  // y 是文字基线，不是顶边。原文和标题用 textContent 写入，不能当 SVG 标记解析。
   function text(parent, str, x, y, size, font, fill, anchor='middle') {
     const el = node(parent, 'text', {x,y,'font-family':font,'font-size':size,'text-anchor':anchor,fill});
     el.textContent = str;
@@ -27,10 +33,12 @@ const Paper = (() => {
       p.setAttribute('stroke-opacity','.68');
     }
   }
+  // 四线三格：上下实线、中间两条等距虚线。汉字上方的注音区与方格共用边线。
   function lines(g, w, h, color, sharedBottom=false) {
     path(g,`M0 0H${w}` + (sharedBottom ? '' : `M0 ${h}H${w}`),color);
     path(g,`M0 ${h/3}H${w}M0 ${2*h/3}H${w}`,color,true);
   }
+  /** 一行只拼两组路径：实线外框和分隔线、虚线辅助线。h 为顶部拼音区高度。 */
   function squares(g, model) {
     const {o,cols,w,pyHeight:h} = model;
     const s = o.size;
@@ -41,11 +49,13 @@ const Paper = (() => {
       const x = s * i;
       if (i) edge += `M${x} ${h}v${s}`;
       if (o.grid !== 'box') guides += `M${x+s/2} ${h}v${s}`;
+      // 米字格在十字上加两条对角线：左上 → 右下，抬笔至右上 → 左下。
       if (o.grid === 'mi') guides += `M${x} ${h}l${s} ${s}m0 -${s}l-${s} ${s}`;
     }
     path(g, guides, o.color, true);
     path(g, edge, o.color);
   }
+  // 仅屏幕预览将拼音暴露为可聚焦的校音按钮。导出和打印只保留文字。
   function reading(g, cell, value, x, y, size, color, interactive) {
     const label = text(g,value,x,y,size,Layout.latin,color);
     if (interactive) {
@@ -55,6 +65,7 @@ const Paper = (() => {
       label.setAttribute('aria-label',`校正读音 ${value}`);
     }
   }
+  // 阅读排版中的 x 已按变宽字音对算好。纯拼音模式仍需画出没有拼音的标点等内容。
   function articleText(g, model, row, interactive) {
     const {o,article:{size,pySize}} = model;
     const only = o.format === 'pinyin';
@@ -69,9 +80,11 @@ const Paper = (() => {
   }
   function squareText(g, model, cell, i, interactive) {
     const {o,pyHeight:h} = model;
+    // 上下两层共用同一列中心。writePy 留出空注音区；dictate 只隐藏有注音的汉字。
     const x = (i+.5) * o.size;
     if (h && cell.py && o.study !== 'writePy') {
       const py = Layout.syllable(cell.py, o.tone);
+      // 较长的音节（如 zhuāng）最多占列宽的 94%，避免碰到相邻格的读音。
       const fontSize = Math.min(h*.645, o.size*.94 / Layout.width(py,1));
       reading(g,cell,py,x,h*2/3,fontSize,cell.trace || !o.highlight ? o.traceColor : muted,interactive);
     }
@@ -82,10 +95,17 @@ const Paper = (() => {
       isLatin ? Layout.latin : fonts[o.font], cell.trace || !o.highlight ? o.traceColor : ink);
   }
 
+  /**
+   * @param {object} model Layout.paginate 的返回值。
+   * @param {number} page 页索引，从 0 开始，调用方保证在 pages 范围内。
+   * @param {boolean} interactive 是否附加预览专用的校音入口。
+   * @returns {SVGSVGElement} 完整单页，尚未挂载到 DOM。
+   */
   function render(model, page, interactive=false) {
     const {o,left,top,bottom,title,labels,pitch,perPage,pages,w,square} = model;
     const svg = node(null,'svg',{width:'210mm',height:'297mm',viewBox:'0 0 210 297',lang:'zh-CN'});
     node(svg,'rect',{width:210,height:297,fill:'white'});
+    // 每个右侧标签占 35 mm。标题只占剩余区域，防止长标题盖住姓名或日期栏。
     if (title) {
       const titleSize = Math.min(6.1,(w-labels.length*35)/title.length);
       text(svg,title,left,top-6,titleSize,fonts.kai,ink,'start').setAttribute('font-weight','bold');
@@ -95,6 +115,7 @@ const Paper = (() => {
       text(svg,label,x,top-6,3.4,fonts.hei,muted,'start');
       path(svg,`M${x+9} ${top-5.5}h22`,'#a2afa9');
     });
+    // 按物理行数而非已有内容行数绘制，使末页余下的行也有可供练写的格线。
     for (let r=0;r<perPage;r++) {
       const g = node(svg,'g',{transform:`translate(${left} ${top+r*pitch})`});
       const row = pages[page][r] || [];
@@ -113,10 +134,16 @@ const Paper = (() => {
     if (o.showPageNo) text(svg,`${page+1} / ${pages.length}`,left+w/2,bottom-1,3,'Arial, sans-serif',muted);
     return svg;
   }
-  // Replay the printable SVG primitives with the page's loaded fonts. Loading a
-  // standalone SVG as an image would lose the local web fonts under file://.
+  /**
+   * 使用当前文档已加载的字体重画 SVG，避免 file:// 下图片上下文丢失网页字体。
+   * 这是 render() 的配套绘制器，仅处理白底、path、text 及其直接父组的平移。
+   * 新增图元、嵌套变换或样式时要同步检查这里，不能视为通用 SVG 转换器。
+   * @param {SVGSVGElement} svg render() 返回的非交互单页。
+   * @returns {Promise<Blob|null>} 浏览器编码成功时返回 PNG，失败可能为 null。
+   */
   function png(svg) {
     const canvas = document.createElement('canvas');
+    // A4 在约 300 像素/英寸下的像素数。这里只确定像素尺寸，不写入打印 DPI。
     canvas.width = 2480;
     canvas.height = 3508;
     const ctx = canvas.getContext('2d');
@@ -140,6 +167,7 @@ const Paper = (() => {
         ctx.fillStyle = attr('fill');
         ctx.textAlign = attr('text-anchor') === 'middle' ? 'center' : 'left';
         ctx.translate(Number(attr('x')),Number(attr('y')));
+        // 字号放大 100 倍、坐标反向缩小，避免毫米小数直接作为极小的 CSS 字号。
         ctx.scale(.01,.01);
         ctx.font = `${attr('font-weight') || 'normal'} ${100*Number(attr('font-size'))}px ${attr('font-family')}`;
         ctx.fillText(el.textContent,0,0);

@@ -1,5 +1,12 @@
+/**
+ * 页面入口。用立即执行函数封装编辑状态，避免向全局暴露原文和校音记录。
+ * 主要流程：切换类型或编辑 → sync/update → Layout.paginate → preview → Paper.render。
+ * DOM 事件在这里接入，分词和毫米计算在 layout.js，绘制在 paper.js。
+ */
 (() => {
   const $ = id => document.getElementById(id);
+  // mode 是一级类型，variant 是子类型。子类型的键也是 drafts 的索引，必须全局唯一。
+  // 每个数组固定为 [按钮文案, 首次加载的示例, 输入提示, 默认页眉标题]。
   const modes = {
     han: {
       words:['词组','春天 花朵 小草 阳光 河流 远山 白云 飞鸟','空格或逗号分词，每个词占一行。','词语练习'],
@@ -21,18 +28,25 @@
       fromHan:['汉字转拼音','春天来了，花儿开了。','输入汉字，自动转为带调音节，每音节一行。','拼音练习']
     }
   };
+  // 作用域由选择器区分：fields 跟随当前草稿；pageSettings 跨类型共享。
+  // 页眉标题的文字属于草稿，是否显示它则属于页面设置。
   const fields = [...document.querySelectorAll('#options input,#options select,#title')];
   const pageChecks = [...document.querySelectorAll('#pageSettings input[type=checkbox]')];
   const marginSliders = [...document.querySelectorAll('#marginForm input[type=range]')];
   const defaultMargin = 15;
   const pageSettings = Object.fromEntries(marginSliders.map(el => [el.id,defaultMargin]));
   const colors = {'松绿':'#70a496','朱红':'#d6817b','湖蓝':'#749bc2','墨灰':'#939b9c','乌黑':'#424749'};
+  /** @type {Map<string,{source:string,options:object,fixes:Map<number,string>}>} 仅在当前页面存活。 */
   const drafts = new Map();
+  // 记录每个一级类型上一次打开的子类型，返回时无需重选。
   const selected = {};
   const workspace = $('workspace'), sheet = $('sheet');
   const continuous = () => $('viewMode').value === 'scroll';
+  // o 是 draft.options 的引用；model 是最近一次有效排版结果。
+  // page 从 0 开始；zoom=0 表示自适应；editingId 对应原文 token，不随分页改变。
   let mode,variant,o,draft,model,page=0,zoom=0,editingId;
 
+  /** 从 [值, 标签] 生成按钮，采用 data-* 记录值，让 activate() 同步选中状态。 */
   function buttons(container, entries, key, action) {
     container.replaceChildren();
     for (const [value,label] of entries) {
@@ -47,6 +61,7 @@
   function activate(key,value) {
     document.querySelectorAll(`[data-${key}]`).forEach(b => b.setAttribute('aria-pressed',b.dataset[key] === value));
   }
+  // 每次构造新对象，避免“恢复默认”修改其他草稿。长度默认 mm，文章字号为 pt。
   function defaults() {
     const square = mode === 'han' || mode === 'num';
     return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',
@@ -55,6 +70,7 @@
       format:'reading',articleSize:22,pyColor:'#b84032',
       highlight:true,space:false,offset:0,title:modes[mode][variant][3]};
   }
+  /** 首次进入时才创建草稿，切回旧类型会恢复原文、排版选项及校音表。 */
   function switchTo(nextMode, nextVariant) {
     mode = nextMode;
     variant = nextVariant || selected[mode] || Object.keys(modes[mode])[0];
@@ -70,9 +86,13 @@
     activate('mode',mode);
     activate('variant',variant);
     page = 0;
-    $('workspace').scrollTop = 0;
+    alignScroll(0);
     sync();
   }
+  /**
+   * 将当前草稿回填到表单，按排版类型显示适用控件，再触发排版。
+   * 切换模式或更改影响控件显隐的选项时调用；只改文字时可直接调用 update()。
+   */
   function sync() {
     for (const el of fields) {
       if (el.type === 'checkbox') el.checked = o[el.id];
@@ -84,6 +104,7 @@
     }
     const han = mode === 'han';
     const article = variant === 'article';
+    // 文章的「格子练写」走普通汉字格逻辑；只有整篇注音与纯拼音走阅读排版。
     const reading = article && o.format !== 'grid';
     const square = !reading && (han || mode === 'num');
     $('articleTools').hidden = !article;
@@ -109,12 +130,14 @@
     activate('color',o.color);
     update();
   }
+  /** 读取共享开关，与当前选项合并成排版快照。此处不改写原文或清空校音。 */
   function update() {
     $('count').textContent = `${draft.source.length} / ${$('source').maxLength}`;
     for (const el of pageChecks) pageSettings[el.id] = el.checked;
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
+    // 输入时回写规范化拼音会打断输入法、移动光标，因此聚焦时只刷新预览。
     if (!$('pinyinEditor').hidden && document.activeElement !== $('plainText')) {
       refreshPinyin();
     }
@@ -131,13 +154,15 @@
     $('copyStatus').textContent = '';
     $('copyPy').disabled = !draft.source.trim();
   }
+  // 全文校音是一次整体提交。输入法组词中或音节数量尚未对齐时保留上次结果，
+  // 不能把半次编辑传播到后面的汉字、描红副本和打印页。
   $('plainText').oninput = e => {
     if (e.isComposing) return;
-    const changes = Layout.parsePinyin(e.target.value,model.tokens,o.tone,draft.fixes);
+    const {changes,error} = Layout.parsePinyin(e.target.value,model.tokens,o.tone,draft.fixes);
     e.target.setAttribute('aria-invalid',!changes);
     $('copyPy').disabled = !changes || !draft.source.trim();
     if (!changes) {
-      $('copyStatus').textContent = '请核对音节数并保留原文标点。预览暂用上次有效拼音。';
+      $('copyStatus').textContent = error + '预览暂用上次有效拼音。';
       return;
     }
     draft.fixes = changes;
@@ -152,13 +177,29 @@
     update();
   };
 
+  // 同步内部页索引和用户看到的页码，不直接滚动或重绘，避免滚动事件递归。
   function setPage(i) {
     page = i;
     $('pageNum').textContent = `${i+1} / ${model.pages.length}`;
     $('prev').disabled = i === 0;
     $('next').disabled = i === model.pages.length-1;
+    sheet.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (continuous() && model.pages.length > 1) sheet.children[i]?.setAttribute('aria-current','page');
   }
-  // Keep the height of every A4 page, but only draw pages near the viewport.
+  // 颜色、格线类型不影响字音和几何位置。立即更新导出快照，同帧只重画一次已挂载页。
+  let paintFrame = 0;
+  function repaint() {
+    model = {...model,o:{...o,...pageSettings}};
+    if (paintFrame) return;
+    paintFrame = requestAnimationFrame(() => {
+      paintFrame = 0;
+      for (const svg of sheet.querySelectorAll('.previewPage > svg')) {
+        svg.replaceWith(Paper.render(model,Number(svg.parentNode.dataset.page),true));
+      }
+    });
+  }
+  // 连续预览始终保留每页的等高占位框，离开视口附近时只卸载其中的 SVG。
+  // 旧回调可能在重排后才触发；忽略已离开 DOM 的节点，防止使用新模型画旧页。
   const nearPages = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
       if (!target.isConnected) continue;
@@ -166,23 +207,36 @@
       else if (!target.firstChild) target.append(Paper.render(model,Number(target.dataset.page),true));
     }
   },{root:workspace,rootMargin:'120% 0px'});
+  /** 重排后页数可能减少。先校正当前页，再挂载单页或连续预览的占位框。 */
   function preview() {
+    cancelAnimationFrame(paintFrame);
+    paintFrame = 0;
     nearPages.disconnect();
-    setPage(Math.min(page,model.pages.length-1));
+    page = Math.min(page,model.pages.length-1);
     const indices = continuous() ? model.pages.keys() : [page];
     const fragment = document.createDocumentFragment();
     for (const i of indices) {
       const slot = document.createElement('div');
       slot.className = 'previewPage';
       slot.dataset.page = i;
+      // 当前页及相邻页立即画出，其余页由观察器按需填入。单页模式无需观察。
       if (Math.abs(i-page) <= 1) slot.append(Paper.render(model,i,true));
       if (continuous() && model.pages.length > 2) nearPages.observe(slot);
       fragment.append(slot);
     }
     sheet.replaceChildren(fragment);
+    setPage(page);
   }
+  // 以下滚动与缩放均使用屏幕 CSS 像素，不得把这里的尺寸传回毫米分页算法。
   function pageStep() {
     return sheet.firstElementChild.getBoundingClientRect().height + parseFloat(getComputedStyle(sheet).rowGap);
+  }
+  // 小比例时屏幕能同时装下多页。程序滚动后记录浏览器实际接受的位置（含末页截断），
+  // 仅当用户再次移动滚动条才按视口中心判页，防止一次“下一页”跳过两页。
+  let alignedTop = 0;
+  function alignScroll(top) {
+    workspace.scrollTop = top;
+    alignedTop = workspace.scrollTop;
   }
   function goToPage(i) {
     if (i < 0 || i >= model.pages.length) return;
@@ -190,21 +244,26 @@
     if (continuous()) {
       const slot = sheet.children[i];
       if (!slot.firstChild) slot.append(Paper.render(model,i,true));
-      workspace.scrollTop = i * pageStep();
+      alignScroll(i * pageStep());
     } else {
       preview();
-      workspace.scrollTop = 0;
+      alignScroll(0);
     }
   }
+  // 连续滚动时以视口中心估算当前页。这个索引也决定“导出图片”使用哪一页。
   workspace.onscroll = () => {
-    if (!continuous() || model.pages.length === 1) return;
+    if (!continuous() || model.pages.length === 1 || workspace.scrollTop === alignedTop) return;
+    alignedTop = workspace.scrollTop;
     const mid = workspace.scrollTop + workspace.clientHeight/2 - parseFloat(getComputedStyle(workspace).paddingTop);
-    const i = Math.max(0,Math.min(model.pages.length-1,Math.floor(mid/pageStep())));
+    const last = model.pages.length-1;
+    const bottom = workspace.scrollHeight - workspace.clientHeight;
+    const i = workspace.scrollTop <= 0 ? 0 : workspace.scrollTop >= bottom-1 ? last
+      : Math.max(0,Math.min(last,Math.floor(mid/pageStep())));
     if (i !== page) setPage(i);
   };
   $('viewMode').onchange = () => {
     preview();
-    workspace.scrollTop = continuous() ? page * pageStep() : 0;
+    alignScroll(continuous() ? page * pageStep() : 0);
   };
   document.addEventListener('keydown',e => {
     if (continuous() || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,select,textarea,dialog')) return;
@@ -213,19 +272,22 @@
       goToPage(page + (e.key === 'ArrowRight' ? 1 : -1));
     }
   });
+  // 任何原文编辑都可能移动后续 id、改变多音字语境，因此废弃旧校音并回到第一页。
   function edit() {
     draft.source = $('source').value;
     draft.fixes.clear();
     page = 0;
-    workspace.scrollTop = 0;
+    alignScroll(0);
     update();
   }
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => switchTo(b.dataset.mode));
-  document.querySelectorAll('[data-grid]').forEach(b => b.onclick = () => {o.grid = b.dataset.grid; sync();});
+  document.querySelectorAll('[data-grid]').forEach(b => b.onclick = () => {
+    o.grid = b.dataset.grid;activate('grid',o.grid);repaint();
+  });
   document.querySelectorAll('[data-format]').forEach(b => b.onclick = () => {
     o.format = b.dataset.format;
     page = 0;
-    $('workspace').scrollTop = 0;
+    alignScroll(0);
     sync();
   });
   $('copyPy').onclick = async () => {
@@ -238,7 +300,9 @@
       $('copyStatus').textContent = '已选中，请手动复制';
     }
   };
-  buttons($('colors'),Object.values(colors).map(c => [c,'']),'color',c => {o.color = c; sync();});
+  buttons($('colors'),Object.values(colors).map(c => [c,'']),'color',c => {
+    o.color = c;activate('color',c);repaint();
+  });
   [...$('colors').children].forEach((b,i) => {
     b.title = Object.keys(colors)[i];
     b.style.background = b.dataset.color;
@@ -255,6 +319,8 @@
   $('reset').onclick = () => { draft.options = o = defaults();sync(); };
   for (const el of pageChecks) el.onchange = update;
 
+  // 四个滑块的 DOM 顺序为上、下、左、右。对话框中的变化只是暂存；
+  // 只有提交才写入 pageSettings，因此取消或按 Esc 不影响现有分页。
   function marginSummary() {
     const values = marginSliders.map(el => pageSettings[el.id]);
     $('marginSummary').textContent = (new Set(values).size === 1 ? values[0] : values.join(' / ')) + ' mm';
@@ -283,9 +349,12 @@
   };
   for (const el of fields) el.oninput = () => {
     o[el.id] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? el.valueAsNumber : el.value;
-    sync();
+    if (['pyColor','traceColor','highlight','font'].includes(el.id)) repaint();
+    else sync();
   };
 
+  // 事件代理挂在稳定的 sheet 上；翻页、缩放或重排替换 SVG 时无需重新绑定。
+  // 从任意描红副本进入，data-read 都指回同一个原文字音对。
   function correct(e) {
     if (e.target.dataset.read === undefined) return;
     editingId = Number(e.target.dataset.read);
@@ -300,10 +369,10 @@
   $('sheet').onkeydown = e => { if (e.key === 'Enter') correct(e); };
   $('correct').querySelector('form').onsubmit = e => {
     if (e.submitter?.value === 'cancel') return;
-    const py = Layout.syllable($('reading').value);
-    if (!py || !/^[a-züê]+$/u.test(Layout.syllable(py,false))) {
+    const py = Layout.checkedSyllable($('reading').value);
+    if (!py) {
       e.preventDefault();
-      $('reading').setCustomValidity('请填写一个拼音音节，例如 háng 或 hang2');
+      $('reading').setCustomValidity('请填写一个音节，声调只标一次，例如 háng 或 hang2');
       $('reading').reportValidity();
       $('reading').setCustomValidity('');
       return;
@@ -316,6 +385,10 @@
   };
 
   for (const [id,step] of [['prev',-1],['next',1]]) $(id).onclick = () => goToPage(page+step);
+  /**
+   * 100% 对应浏览器 96 CSS px/in 下的 A4 宽度，适宽时最多放到 100%。
+   * 用“已滚动的页数（含小数）”保存锚点，改变纸宽后再换回像素。
+   */
   function resize() {
     const box = $('workspace');
     const full = 210*96/25.4;
@@ -323,7 +396,7 @@
     const value = zoom || Math.min(1,fit);
     const anchor = continuous() ? box.scrollTop/pageStep() : 0;
     sheet.style.width = `${value * full}px`;
-    if (anchor) box.scrollTop = anchor*pageStep();
+    if (anchor) alignScroll(anchor*pageStep());
     $('zoom').textContent = Math.round(value*100)+'%';
     $('less').disabled = value <= .3;
     $('more').disabled = value >= 1.6;
@@ -341,22 +414,77 @@
   $('download').onclick = () => menu($('formats').hidden);
   document.addEventListener('click',e => { if (!e.target.closest('.export')) menu(false); });
   document.addEventListener('keydown',e => { if (e.key === 'Escape') menu(false); });
+  // 导出不复制预览 DOM：从模型重画当前页，去掉校音按钮等交互属性。
+  // 延迟释放对象 URL，让浏览器有时间开始下载。
   for (const format of ['svg','png']) $(format).onclick = async () => {
     menu(false);
+    const snapshot = model, target = page;
     await document.fonts.ready;
-    const svg = Paper.render(model,page);
+    const svg = Paper.render(snapshot,target);
     const a = document.createElement('a');
-    a.download = `${o.title || '练习纸'}-${page+1}.${format}`;
+    a.download = `${snapshot.o.title || '练习纸'}-${target+1}.${format}`;
     const blob = format === 'png' ? await Paper.png(svg) : new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});
     a.href = URL.createObjectURL(blob);
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href),30000);
   };
-  $('print').onclick = async () => { await document.fonts.ready; window.print(); };
+  // 多页文档先在应用里选页；系统打印窗口的页码筛选发生得太晚，不能降低建图开销。
+  const batchSize = 50;
+  let printJob = null;
+  function printRange() {
+    const total = model.pages.length;
+    const scope = $('printScope').value;
+    const range = scope === 'range';
+    $('rangeFields').hidden = !range;
+    $('printFrom').disabled = $('printTo').disabled = !range;
+    const first = range ? $('printFrom').valueAsNumber : scope === 'current' ? page+1 : 1;
+    const last = range ? $('printTo').valueAsNumber : scope === 'current' ? page+1 : total;
+    const valid = Number.isInteger(first) && Number.isInteger(last) && first >= 1 && first <= last && last <= total;
+    const count = last-first+1;
+    $('printHint').classList.toggle('warning',!valid || count > batchSize);
+    $('printHint').textContent = !valid ? `请按顺序输入 1 至 ${total} 之间的整数页码。`
+      : `将打印第 ${first}–${last} 页，共 ${count} 页。` + (count > batchSize
+        ? `页数较多，建议每次打印 ${batchSize} 页以内。` : '页脚保留原页码。');
+    $('printForm').querySelector('[type=submit]').disabled = !valid;
+    return valid ? {snapshot:model,start:first-1,end:last} : null;
+  }
+  function startPrint(job) {
+    printJob = job;
+    window.print();
+  }
+  $('print').onclick = async () => {
+    await document.fonts.ready;
+    const total = model.pages.length;
+    if (total === 1) return startPrint({snapshot:model,start:0,end:1});
+    $('printTotal').textContent = `共 ${total} 页`;
+    $('printScope').value = total > batchSize ? 'range' : 'all';
+    $('printFrom').max = $('printTo').max = total;
+    $('printFrom').value = 1;
+    $('printTo').value = Math.min(batchSize,total);
+    printRange();
+    $('printDialog').showModal();
+  };
+  $('printForm').oninput = printRange;
+  $('cancelPrint').onclick = () => $('printDialog').close();
+  $('printForm').onsubmit = e => {
+    e.preventDefault();
+    const job = printRange();
+    if (!job) return;
+    $('printDialog').close();
+    startPrint(job);
+  };
+  // 内部使用从零开始的半开区间。直接 Ctrl+P 仍按完整文档打印。
   window.addEventListener('beforeprint',() => {
-    $('printout').replaceChildren(...model.pages.map((_,i) => Paper.render(model,i)));
+    const {snapshot,start,end} = printJob || {snapshot:model,start:0,end:model.pages.length};
+    const output = document.createDocumentFragment();
+    for (let i = start; i < end; i++) output.append(Paper.render(snapshot,i));
+    $('printout').replaceChildren(output);
   });
-  window.addEventListener('afterprint',() => $('printout').replaceChildren());
+  window.addEventListener('afterprint',() => {
+    printJob = null;
+    $('printout').replaceChildren();
+  });
+  // 先渲染默认页；等 Andika 的基础和扩展字符子集都可用后，按实际字宽再次排版。
   switchTo('han');
   Promise.all([document.fonts.load('16px Andika','a'),document.fonts.load('16px Andika','ǜ')]).then(update);
 })();
