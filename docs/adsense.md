@@ -2,7 +2,7 @@
 
 [返回文档中心](README.md) · [首页](../index.html) · [配置文件](../home-sponsor.js) · [隐私说明](../privacy.html)
 
-**当前状态：关闭。** 未配置真实广告账号、域名、广告单元或同意管理平台（CMP）。默认页面不向 Google 请求广告，也不展示空白广告框。上线分成网站审核、同意管理和广告投放三个步骤。
+**当前状态：关闭。** 已指定站点主机名 `52zi.github.io`，尚未配置广告账号、广告单元或同意管理平台（CMP）。默认页面不向 Google 请求广告，也不展示空白广告框。上线分成网站审核、同意管理和广告投放三个步骤。
 
 ## 1. 页面与位置
 
@@ -16,9 +16,9 @@
 
 ## 2. 网站审核与 GitHub Pages
 
-1. 选择能控制域名根路径的 HTTPS 站点。若首页在 `https://用户名.github.io/moge-zitie/`，`/moge-zitie/` 是路径，不是独立域名。建议给项目绑定自己的域名，或确保可管理该用户名的根站。能否添加站点以 AdSense 后台为准。
+1. `52zi/52zi.github.io` 是组织主页仓库，首页位于 `https://52zi.github.io/`。能否添加站点以 AdSense 后台为准。
 2. 在 [AdSense → 网站](https://support.google.com/adsense/answer/12169212) 添加站点。推荐用后台生成的 [Meta 标签验证](https://support.google.com/adsense/answer/7584263)，放到实际站点首页的 `<head>`，避免在审核阶段提前发起广告请求。确认站点内容和隐私说明可公开访问并申请审核。
-3. 按后台提供的内容发布 [ads.txt](https://support.google.com/adsense/answer/12171612)。检查 `https://你的域名/ads.txt` 能直接读到正确的发布商行。仅在项目子目录创建 `moge-zitie/ads.txt` 不能替代域名根路径。若根站由另一个仓库托管，请在根站仓库维护该文件。
+3. 按后台提供的内容在仓库根目录发布 [ads.txt](https://support.google.com/adsense/answer/12171612)。部署后检查 `https://52zi.github.io/ads.txt` 能直接读到正确的发布商行。
 4. 站点状态为 [Ready](https://support.google.com/adsense/answer/12170222) 后，创建名为 `moge_home_guide` 的[自适应展示广告单元](https://support.google.com/adsense/answer/9274025)，记录发布商 ID 和广告位 ID。公开代码只使用这两个公开标识，不需要登录密钥。
 
 ## 3. 同意管理与受众

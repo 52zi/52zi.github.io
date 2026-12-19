@@ -1,5 +1,7 @@
 # 墨格字帖 · Moge Zitie
 
+[网站首页](https://52zi.github.io/) · [在线制作字帖](https://52zi.github.io/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [联系邮箱](mailto:brave.yhm@gmail.com)
+
 墨格字帖是一款可以离线使用的 A4 字帖生成器。输入一篇课文，先核对多音字，再用同一份校音结果生成跟读稿、田字格练习纸和默写卷。英文、数字和拼音也有独立模板。
 
 双击 [index.html](index.html) 查看介绍与样张，或直接打开 [editor.html](editor.html) 制作字帖。整个目录可以复制到另一台电脑，无需安装 Node、PHP 或启动服务器。练习文本在本机处理，切换模式暂存草稿，刷新后重置。
@@ -42,9 +44,13 @@
 
 在 GitHub 仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`，保存后等待部署完成。项目使用相对路径，根目录的 `.nojekyll` 让 Pages 直接发布静态文件，无需构建。
 
-如果仓库名为 `moge-zitie`，默认站点地址为 `https://<用户名>.github.io/moge-zitie/`。以后推送到 `main` 即可更新站点。
+本站使用组织仓库 `52zi/52zi.github.io`，对应根站点 [52zi.github.io](https://52zi.github.io/)。推送到 `main` 即可触发更新。自行部署时请同步修改首页的规范网址、仓库链接、联系邮箱和隐私说明。
 
 首页预留一个手动广告位，默认关闭。启用前请阅读 [Google AdSense 接入方案](docs/adsense.md)，尤其注意项目子目录和域名根目录的区别。本站的[隐私说明](privacy.html)可从首页底部访问。
+
+## 问题与建议
+
+可在 [GitHub Issues](https://github.com/52zi/52zi.github.io/issues) 提交问题，或发送邮件至 [brave.yhm@gmail.com](mailto:brave.yhm@gmail.com)。反馈打印问题时，请注明浏览器、纸张尺寸和缩放比例。
 
 ## 素材来源与许可证
 
