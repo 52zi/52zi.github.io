@@ -253,10 +253,25 @@ def check(page):
     assert readings.nth(1).text_content() == 'xíng'
     page.uncheck('#tone')
     assert readings.nth(1).text_content() == 'xing'
-    page.click('[data-format=pinyin]')
+    # 两种阅读排版都应有可用的更多设置，改变位置但不丢掉人工校音。
+    page.click('#options summary')
+    for fmt in ('reading','pinyin'):
+        page.click(f'[data-format={fmt}]')
+        assert page.is_visible('#articleSpacing') and page.is_hidden('#traceColor')
+        x = lambda i: float(readings.nth(i).get_attribute('x'))
+        distance = x(1) - x(0)
+        page.fill('#articleSpacing','2.5')
+        assert abs(x(1) - x(0) - distance - 2.5) < .01
+        left = x(0)
+        page.check('#centerLines')
+        assert x(0) > left and readings.nth(1).text_content() == 'xing'
+        page.uncheck('#centerLines')
+        page.fill('#articleSpacing','0')
     assert '银' not in sheet.text_content() and '😀' in sheet.text_content()
     assert page.input_value('#plainText') == 'A😀，123456yin xing xing zou\nchong qing\nchong qing'
     page.click('[data-format=grid]')
+    assert page.is_hidden('#articleSpacing') and page.is_hidden('#centerLines') and page.is_visible('#scale')
+    page.click('#options summary')
     assert readings.nth(1).text_content() == 'xing'
     page.select_option('#study', 'dictate')
     assert '银' not in sheet.text_content() and 'yin' in sheet.text_content()

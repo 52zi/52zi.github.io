@@ -172,20 +172,28 @@ const Layout = (() => {
         return {...t,py,span,latin};
       });
       let row = [], x = 0;
+      // 字间距只加在相邻单元之间；按每行的实际宽度在可打印区域内居中。
+      const spacing = o.articleSpacing ?? 0;
+      function finishRow() {
+        if (o.centerLines) {
+          const shift = Math.max(0,(available - x) / 2);
+          for (const cell of row) cell.x += shift;
+        }
+        rows.push(row);
+        row = [];
+        x = 0;
+      }
       for (let i=0;i<cells.length;i++) {
         const cell = cells[i];
         // 尝试把连续的闭合标点留在前一个字之后，减少逗号、句号落在行首的情况。
         let needed = cell.span;
-        for (let j=i+1;j<cells.length && closing.test(cells[j].text) && needed < available;j++) needed += cells[j].span;
-        if (row.length && x+needed > available) {
-          rows.push(row);
-          row = [];
-          x = 0;
-        }
+        for (let j=i+1;j<cells.length && closing.test(cells[j].text) && needed < available;j++) needed += spacing + cells[j].span;
+        if (row.length && x+spacing+needed > available) finishRow();
+        if (row.length) x += spacing;
         row.push({...cell,x:x+cell.span/2});
         x += cell.span;
       }
-      rows.push(row);
+      finishRow();
     }
     return {rows,size,pySize,height:only ? size*1.35 : size*1.95};
   }

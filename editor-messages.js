@@ -1,5 +1,6 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
+  '额外字间距':['額外字距','Extra spacing','字間を広げる'], '每行居中':['每行置中','Center each line','各行を中央揃え'],
   pageTitle:['字帖編輯器 · 墨格字帖 Moge Zitie','Worksheet editor · Moge Zitie','練習シート編集 · 墨格字帖'],
   '导出图片':['匯出圖片','Export','画像出力'],
   '当前页 · PNG':['目前頁 · PNG','This page · PNG','このページ · PNG'],
@@ -105,6 +106,7 @@ const pageMessages = {
 
 // 扩展词条：[한국어, Español, Français, Tiếng Việt]。同一行对应上面的同名键。
 const extraMessages = {
+  '额外字间距':['추가 자간','Espaciado','Espacement','Giãn chữ'], '每行居中':['줄마다 가운데 정렬','Centrar cada línea','Centrer chaque ligne','Căn giữa từng dòng'],
   pageTitle:['연습지 편집기 · Moge Zitie','Editor de fichas · Moge Zitie','Éditeur de fiches · Moge Zitie','Tạo phiếu luyện viết · Moge Zitie'],
   '导出图片':['이미지 저장','Exportar','Exporter','Xuất ảnh'],
   '当前页 · PNG':['현재 쪽 · PNG','Página actual · PNG','Page active · PNG','Trang này · PNG'],

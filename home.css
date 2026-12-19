@@ -63,7 +63,8 @@ h3{font-size:19px;line-height:1.5;margin-bottom:7px}
 .guide li+li{margin-top:28px}
 .guide li:before{content:counter(steps,decimal-leading-zero);position:absolute;left:0;top:2px;font:bold 20px Georgia,serif;color:#49745f}
 .faq{display:grid;grid-template-columns:1fr 2fr;column-gap:40px}
-.faq h2{grid-row:1/span 4}
+.faq h2{grid-row:1}
+.faq details{grid-column:2}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 details:first-of-type{border-top:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;font-weight:600;display:flex;justify-content:space-between;gap:20px}

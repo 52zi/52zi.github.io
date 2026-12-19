@@ -102,7 +102,7 @@
     return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',
       showPy:true,tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
       gap:square ? 3 : 6,blank:variant === 'paragraph',font:'kai',scale:100,traceColor:'#e99791',
-      format:'reading',articleSize:22,pyColor:'#b84032',
+      format:'reading',articleSize:22,articleSpacing:0,centerLines:false,pyColor:'#b84032',
       highlight:true,space:false,offset:0,title:t(modes[mode][variant][3])};
   }
   /** 首次进入时才创建草稿，切回旧类型会恢复原文、排版选项及校音表。 */
@@ -149,6 +149,7 @@
     $('pinyinEditor').hidden = !han && variant !== 'fromHan';
     activate('format',o.format);
     $('articleSizeRow').hidden = $('pyColorRow').hidden = !reading;
+    for (const id of ['articleSpacing','centerLines']) $(id).closest('.row').hidden = !reading;
     for (const id of ['size','colors','scale','offset','traceColor']) $(id).closest('.row').hidden = reading;
     $('highlightRow').hidden = reading;
     $('gridRow').hidden = !square;

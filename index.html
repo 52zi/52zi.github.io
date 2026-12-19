@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>墨格字帖 Moge Zitie · 免费在线字帖生成器｜汉字、拼音、英文、数字</title>
-  <meta name="description" content="用课文、生字或单词制作练字纸。墨格字帖提供汉字自动注音、田字格描红、拼音默写和英文数字练习，支持 A4、A5 等多种纸张打印、保存 PDF 和导出图片。">
+  <title>免费字帖生成器｜汉字转拼音、小学田字格描红与默写 - 墨格字帖</title>
+  <meta name="description" content="墨格字帖是给家长和老师用的免费小学练习工具。粘贴生字或整篇课文，自动生成带声调的拼音，逐字校正多音字，再打印田字格描红或看拼音写词语练习。免注册，无水印，可离线使用。">
+  <meta name="keywords" content="免费字帖生成器,汉字拼音生成工具,小学语文工具,汉字转拼音,田字格打印,看拼音写词语,生字描红,课文注音">
   <link rel="canonical" href="https://52zi.github.io/">
   <script type="application/ld+json">
     {
@@ -18,9 +19,9 @@
   </script>
   <link rel="icon" href="mark.svg">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="home.css?v=8lang1">
+  <link rel="stylesheet" href="home.css?v=search2">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
-  <script defer src="site-messages.js?v=feedback1"></script>
+  <script defer src="site-messages.js?v=search2"></script>
   <script defer src="interface.js?v=feedback1"></script>
   <script defer src="analytics.js"></script>
   <!-- 广告默认关闭，接入步骤见 docs/adsense.md。 -->
@@ -37,9 +38,9 @@
     <section class="hero">
       <div class="wrap intro">
         <div class="lead">
-          <p class="kicker">免费开源的在线字帖生成器</p>
+          <p class="kicker" data-msg="toolTag">免费字帖生成器 · 小学语文工具</p>
           <h1>把一篇课文，<br>变成<span>练字帖</span>。</h1>
-          <p class="desc" data-msg="intro">粘贴课文，自动标注拼音。挑好格子、字体和描红次数，就能打印一份适合今天练习的字帖。</p>
+          <p class="desc" data-msg="intro">粘贴课文，自动给汉字标注拼音。校正一次多音字，就能用同一篇课文制作跟读稿、田字格练习纸和默写卷。</p>
           <div class="links">
             <a class="btn" href="editor.html?type=article">开始制作字帖 <span aria-hidden="true">→</span></a>
             <a class="btn secondary" href="examples.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>查看 PDF 样张</a>
@@ -120,6 +121,8 @@
     </aside>
     <section class="wrap block faq" id="faq">
       <h2>常见问题</h2>
+      <details><summary data-msg="freeQ">免费生成字帖有次数限制吗？打印有水印吗？</summary><p data-msg="freeA">不用开会员，没有每日生成次数限制。打印、保存 PDF 和导出图片都不加水印。下载完整项目后，打开 editor.html 就能离线制作字帖。</p></details>
+      <details><summary data-msg="dictationQ">怎样把小学语文生词表变成「看拼音写词语」练习？</summary><p data-msg="dictationA">在「汉字字帖 → 词组」中输入「银行 行走 音乐」，用空格分词。核对两个「行」分别读 háng 和 xíng，再选「看拼音写汉字」，就能打印带拼音提示的空格默写纸。</p></details>
       <details><summary>怎么制作一张空白田字格？</summary><p>进入汉字字帖，清空练习内容，选择田字格。若不需要上方的拼音栏，关闭「显示拼音」。也可以单独关闭页眉和页码。</p></details>
       <details><summary>能保存 PDF 或只打印其中几页吗？</summary><p>可以。多页字帖点击「打印 / PDF」，选择当前页、指定页码或全部页面，再在浏览器打印窗口中选打印机或「另存为 PDF」。导出 PNG 和 SVG 时只保存当前页。</p></details>
       <details><summary>为什么打印出来的格子偏小？</summary><p data-msg="printScale">请让打印机的纸张和方向与编辑器一致，选择无额外边距、缩放 100%，并关闭浏览器页眉页脚。默认 18 毫米的格子，十格应该正好是 18 厘米。</p></details>

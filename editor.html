@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>字帖编辑器 · 墨格字帖 Moge Zitie</title>
+  <title>在线制作田字格字帖、汉字转拼音与看拼音写词语｜墨格字帖</title>
   <link rel="canonical" href="https://52zi.github.io/editor.html">
   <link rel="icon" href="mark.svg">
-  <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、多种纸张横竖打印与 PDF 保存。文字在浏览器本地处理。">
+  <meta name="description" content="输入小学语文生字、词语或整篇课文，自动生成带声调的拼音。逐字校正多音字，制作田字格、米字格描红、纯拼音读物和默写卷。免登录，免费打印无水印 PDF。">
+  <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印">
   <script src="preferences.js?v=8lang1"></script>
   <link rel="stylesheet" href="style.css?v=feedback1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=8lang1"></script>
+  <script defer src="editor-messages.js?v=reading2"></script>
   <script defer src="interface.js?v=feedback1"></script>
   <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="layout.js?v=73bcbe5"></script>
+  <script defer src="layout.js?v=reading2"></script>
   <script defer src="paper.js?v=8lang1"></script>
-  <script defer src="app.js?v=73bcbe5"></script>
+  <script defer src="app.js?v=reading2"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -118,6 +119,8 @@
         <label class="row">插入空行<input type="checkbox" id="blank" class="switch"></label>
         <div class="row">格线颜色<div id="colors"></div></div>
         <details><summary>更多设置</summary>
+          <label class="row" hidden>额外字间距<input type="range" id="articleSpacing" min="0" max="5" step="0.5"><output for="articleSpacing"></output></label>
+          <label class="row" hidden>每行居中<input type="checkbox" id="centerLines" class="switch"></label>
           <label class="row" id="highlightRow">首组范字加深<input type="checkbox" id="highlight" class="switch"></label>
           <label class="row" id="spaceRow">词组间空一格<input type="checkbox" id="space" class="switch"></label>
           <label class="row">字号比例<input type="range" id="scale" min="65" max="115" step="5"><output for="scale"></output></label>
