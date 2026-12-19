@@ -58,7 +58,7 @@
 
 四个页面通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://52zi.github.io` 加载。访问量按各页规范路径归并，离线版不加载统计。
 
-[robots.txt](robots.txt) 已声明[站点地图](sitemap.xml)。新增页面时同步更新地图和页面的规范网址。站长可在以下平台验证 `https://52zi.github.io/` 并提交 `https://52zi.github.io/sitemap.xml`：
+[robots.txt](robots.txt) 已声明 [XML 站点地图](sitemap.xml)。另外提供[纯文本地图](sitemap.txt)，方便站长在抓取异常时单独提交和排查。新增页面时同步更新两份地图和页面的规范网址。站长可在以下平台验证 `https://52zi.github.io/` 并提交 `https://52zi.github.io/sitemap.xml`：
 
 - [Google Search Console](https://search.google.com/search-console/welcome)：选择「网址前缀」，通过 HTML 标记或验证文件验证所有权，进入「站点地图」提交。
 - [百度搜索资源平台](https://ziyuan.baidu.com/site/index)：添加并验证站点，在[普通收录](https://ziyuan.baidu.com/linksubmit/index)中按可用方式提交站点地图或页面地址。
