@@ -110,6 +110,12 @@ def check(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.set_default_timeout(4000)
     page.goto(Path('index.html').resolve().as_uri())
+    assert page.is_hidden('#sponsor')
+    assert page.locator('script[src*="googlesyndication"]').count() == 0
+    page.click('.lead a[href*="type=article"]')
+    assert page.is_visible('#articleTools') and not page.locator('#sponsor').count()
+    page.click('a.brand')
+    page.click('.type[href*="type=words"]')
     page.evaluate('document.fonts.ready')
     assert '练习内容' in page.locator('body').aria_snapshot()
     source = page.locator('#source')

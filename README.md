@@ -2,7 +2,7 @@
 
 把一篇课文变成带拼音的田字格练习纸。支持汉字、英文、数字和拼音字帖，可打印 A4、另存 PDF 或导出 PNG / SVG。
 
-双击 [index.html](index.html)，用 Chrome 或 Edge 打开即可。整个目录可以复制到另一台电脑，无需安装 Node、PHP 或启动服务器。练习文本在本机处理，切换模式暂存草稿，刷新后重置。
+双击 [index.html](index.html) 查看介绍与样张，或直接打开 [editor.html](editor.html) 制作字帖。整个目录可以复制到另一台电脑，无需安装 Node、PHP 或启动服务器。练习文本在本机处理，切换模式暂存草稿，刷新后重置。
 
 [五页打印样张](examples.pdf) · [文档中心](docs/README.md) · [开发指南](docs/development.md) · [优化评审](docs/review.md) · [参考项目分析](ANALYSIS.md) · [开发清单](TODO.md)
 
@@ -44,13 +44,16 @@
 
 如果仓库名为 `moge-zitie`，默认站点地址为 `https://<用户名>.github.io/moge-zitie/`。以后推送到 `main` 即可更新站点。
 
+首页预留一个手动广告位，默认关闭。启用前请阅读 [Google AdSense 接入方案](docs/adsense.md)，尤其注意项目子目录和域名根目录的区别。本站的[隐私说明](privacy.html)可从首页底部访问。
+
 ## 许可证
 
 项目原创代码使用 [MIT 许可证](LICENSE)。`vendor/` 中的拼音库和字体分别遵循其原始许可，详见下方链接。
 
 ## 修改与检查
 
-- `index.html`、`style.css`：编辑区、预览区和打印样式。
+- `index.html`、`home.css`：站点首页、样张和使用指南。
+- `editor.html`、`style.css`：编辑区、预览区和打印样式。
 - `app.js`：示例、设置、按模式保存草稿、校音和导出事件。
 - `layout.js`：注音、分词、描红、英文测宽、毫米分页。
 - `paper.js`：生成每页 SVG，或把相同图元绘制到 Canvas 输出 PNG。

@@ -6,7 +6,9 @@
 
 无需打包。直接打开 `index.html`，或在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 `http://127.0.0.1:8000/`。后者方便检查 HTTP 资源路径，不能代替离线验证。
 
-页面用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`layout.js`、`paper.js`、`app.js`。`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#修改与检查)。
+首页 `index.html` 有独立样式和可选的[广告接入点](adsense.md)。`editor.html?type=article` 打开文章模板；`type` 只接受 `modes` 中已有的子类型，缺省或未知值回到汉字词组。链接中不包含用户输入的内容。
+
+编辑器 `editor.html` 用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`layout.js`、`paper.js`、`app.js`。`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#修改与检查)。
 
 ## 一次编辑如何到达打印页
 
@@ -76,7 +78,7 @@
 
 ## 修改入口与验证
 
-- **增加设置**：在 `index.html` 的 `#options` 内添加控件，`id` 与 `defaults()` 的键一致。滑块后紧跟 `output`，在 `sync()` 里补单位、显隐规则，最后在布局或绘图层消费该值。
+- **增加设置**：在 `editor.html` 的 `#options` 内添加控件，`id` 与 `defaults()` 的键一致。滑块后紧跟 `output`，在 `sync()` 里补单位、显隐规则，最后在布局或绘图层消费该值。
 - **增加子类型**：在 `modes` 中加全局唯一的键和四项文案；检查 `sync()`、`paginate()` 和对应行生成函数。避免把子类型键复用到另一个一级类型，否则会共享草稿。
 - **改格线或字体**：验证预览、SVG、PNG、PDF 四种结果。PNG 只回放路径、文字和直接父组的平移；新增 SVG 图元时同步扩展 `Paper.png()`。替换 Andika 还要校准 `ruledRows()` 的 x 高比例。
 - **改滚动**：`.previewPage` 空框维持 A4 比例；`pageStep()` 读取实际高度和容器的 `row-gap`。不要按已挂载的 SVG 数量推算总页数。

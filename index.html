@@ -3,164 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>墨格字帖 · 汉字、拼音、英文和数字字帖生成器</title>
-  <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、A4 打印与 PDF 保存。文字在浏览器本地处理。">
-  <link rel="stylesheet" href="style.css">
-  <!-- 普通 defer 脚本按声明顺序执行，也支持双击 index.html 离线运行。
-       注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
-  <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="layout.js"></script>
-  <script defer src="paper.js"></script>
-  <script defer src="app.js"></script>
+  <title>墨格字帖 · 免费在线字帖生成器｜汉字、拼音、英文、数字</title>
+  <meta name="description" content="用课文、生字或单词制作 A4 练字纸。墨格字帖提供汉字自动注音、田字格描红、拼音默写和英文数字练习，支持打印、保存 PDF 和导出图片。">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="home.css">
+  <!-- 网站验证和广告上线步骤见 docs/adsense.md。默认不加载第三方脚本。 -->
+  <script defer src="home-sponsor.js"></script>
 </head>
 <body>
-  <header>
-    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="7" fill="#bf4534"/><path d="M7 7H29V29H7Z M18 7V29M7 18H29" stroke="white" stroke-width="1.5" fill="none"/><path d="M11 25 13 20 25 8 28 11 16 23Z" stroke="#bf4534" stroke-width="1.6" fill="white"/></svg>墨格字帖</div>
-    <nav aria-label="字帖类型">
-      <button data-mode="han" aria-pressed="true">汉字字帖</button>
-      <button data-mode="en">英文字帖</button>
-      <button data-mode="num">数字字帖</button>
-      <button data-mode="py">拼音字帖</button>
-    </nav>
-    <div class="actions">
-      <div class="export">
-        <button id="download" class="outline" aria-expanded="false" aria-controls="formats"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出图片</button>
-        <div id="formats" hidden><button id="png">当前页 · PNG</button><button id="svg">当前页 · SVG</button></div>
-      </div>
-      <button id="print" class="primary"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>打印 / PDF</button>
-    </div>
-  </header>
+  <header><div class="wrap top">
+    <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
+    <nav aria-label="首页导航"><a href="#types">字帖类型</a><a href="#guide">使用指南</a><a href="#faq">常见问题</a></nav>
+    <a class="btn compact" href="editor.html">进入编辑器 <span aria-hidden="true">↗</span></a>
+  </div></header>
   <main>
-    <aside>
-      <section>
-        <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M14 5H4v15h15V10M9 15l1-4 9-9 3 3-9 9z"/></svg>练习内容</h2><button class="text" id="sample">填入示例</button></div>
-        <!-- 子类型由 app.js 的 modes 生成。切换子类型时同时恢复原文、设置与校音记录。 -->
-        <div id="variants" class="seg" aria-label="内容排版"></div>
-        <div class="editor">
-          <textarea id="source" maxlength="2000" aria-label="练习内容" spellcheck="false" placeholder="输入练习内容，留空生成空白练习纸"></textarea>
-          <div class="between"><span id="count"></span><button id="clear">清空</button></div>
-        </div>
-        <p id="hint"></p>
-        <div id="articleTools" hidden>
-          <div class="seg" aria-label="文章排版">
-            <button data-format="reading">整篇注音</button>
-            <button data-format="pinyin">纯拼音</button>
-            <button data-format="grid">格子练写</button>
+    <section class="hero">
+      <div class="wrap intro">
+        <div class="lead">
+          <p class="kicker">免费开源的在线字帖生成器</p>
+          <h1>把一篇课文，<br>变成<span>练字帖</span>。</h1>
+          <p class="desc">粘贴课文，自动标注拼音。挑好格子、字体和描红次数，<br class="wide">就能打印一份适合今天练习的字帖。</p>
+          <div class="links">
+            <a class="btn" href="editor.html?type=article">开始制作字帖 <span aria-hidden="true">→</span></a>
+            <a class="btn secondary" href="examples.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>查看 PDF 样张</a>
           </div>
+          <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 11l3 3 5-5"/></svg>无需注册，练习内容仅在本机处理</p>
         </div>
-        <!-- 拼音编辑器与原文分开：无效编辑可留在这里，预览继续使用上次有效读音。 -->
-        <div id="pinyinEditor" hidden>
-          <div class="between">
-            <label for="plainText">生成拼音</label>
-            <button class="text" id="restorePy">重新注音</button>
-            <button class="text" id="copyPy">复制全文拼音</button>
-          </div>
-          <textarea id="plainText" aria-label="全文拼音" spellcheck="false" rows="2" placeholder="输入汉字后，拼音将在这里显示" aria-describedby="pyHint copyStatus"></textarea>
-          <p id="pyHint">可直接修改，如 háng 或 hang2，音节用空格隔开。</p>
-          <p id="copyStatus" role="status"></p>
+        <div class="desk">
+          <svg class="sample" viewBox="0 0 600 480" role="img" aria-label="《春晓》田字格样张：拼音在上，楷体范字和浅红描写字在下">
+            <defs>
+              <pattern id="squares" width="66" height="66" patternUnits="userSpaceOnUse">
+                <path d="M0 33H66M33 0V66" stroke="#d66351" stroke-opacity=".48" stroke-dasharray="3 3"/>
+                <path d="M0 0V66" stroke="#d66351" stroke-width="2"/>
+              </pattern>
+              <g id="row" fill="none" stroke="#d46e60">
+                <path d="M0 -32H396"/><path d="M0 -21H396M0 -10H396" stroke-dasharray="3 3" opacity=".45"/>
+                <path d="M0 0H396V66H0Z" fill="url(#squares)"/>
+              </g>
+              <linearGradient id="wood" x2="1" y2="0"><stop stop-color="#b67b47"/><stop offset=".4" stop-color="#f4d6a6"/><stop offset="1" stop-color="#d29866"/></linearGradient>
+              <linearGradient id="metal"><stop stop-color="#936d36"/><stop offset=".35" stop-color="#ffe4a1"/><stop offset="1" stop-color="#b28b40"/></linearGradient>
+            </defs>
+            <g class="shadow" transform="rotate(6 286 244)">
+              <rect x="74" y="46" width="468" height="398" rx="8" fill="#86a99b"/>
+              <rect x="69" y="41" width="468" height="398" rx="6" fill="#d2dfd3"/>
+            </g>
+            <g transform="rotate(-5 280 240)">
+              <rect class="shadow" x="53" y="44" width="462" height="425" rx="4" fill="#fffef9"/>
+              <g transform="translate(86 0)" text-anchor="middle" fill="#253a33">
+                <text x="0" y="96" font-size="28" text-anchor="start" letter-spacing="4" font-weight="bold">春晓</text>
+                <text x="78" y="94" text-anchor="start" font-size="16" fill="#687c72">唐 · 孟浩然</text>
+                <text x="286" y="94" font-size="15" fill="#687c72">姓名</text><path d="M310 95H396" stroke="#a4afa5"/>
+                <use href="#row" y="150"/><use href="#row" y="267"/><use href="#row" y="384"/>
+                <g class="sounds" font-size="17">
+                  <text y="140" x="33">chūn</text><text y="140" x="99">mián</text><text y="140" x="165">bù</text><text y="140" x="231">jué</text><text y="140" x="297">xiǎo</text>
+                  <text y="257" x="33">chù</text><text y="257" x="99">chù</text><text y="257" x="165">wén</text><text y="257" x="231">tí</text><text y="257" x="297">niǎo</text>
+                </g>
+                <text font-size="48" x="33 99 165 231 297 363" y="199">春眠不觉晓，</text>
+                <text font-size="48" x="33 99 165 231 297 363" y="316" fill="#e79388">处处闻啼鸟。</text>
+              </g>
+            </g>
+            <g class="pencil" transform="translate(563 126) rotate(17)">
+              <rect x="-12" y="-15" width="24" height="42" rx="5" fill="#214d43"/>
+              <path d="M-12 5H12V268L0 311-12 268Z" fill="url(#wood)"/>
+              <path d="M-12 5H12V269Q7 260 4 269H-4Q-9 260-12 269Z" fill="#103d36"/>
+              <path d="M-12 5H-4V269Q-9 260-12 269Z" fill="#528477"/>
+              <path d="M-4 5H4V269Q0 261-4 269Z" fill="#215c50"/>
+              <path d="M-12 0H12V6H-12ZM-12 10H12V12H-12Z" fill="url(#metal)"/>
+              <path d="M-4 297L0 311 4 297Z" fill="#323935"/>
+              <text x="0" y="32" fill="#e7cb87" font-size="9" letter-spacing="3" transform="rotate(90 0 32)">MOGE · 2B</text>
+            </g>
+          </svg>
         </div>
-        <div id="tones" hidden aria-label="快捷输入韵母"></div>
-      </section>
-      <!-- 页眉开关和四边距在各类型间共用；标题文字是例外，按子类型保存。 -->
-      <section id="pageSettings" aria-label="页面设置">
-        <div class="heading">
-          <h2><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 18h8"/></svg>页面设置</h2>
-          <button id="openMargins" aria-haspopup="dialog" aria-controls="marginDialog">页边距 <span id="marginSummary"></span><span aria-hidden="true">›</span></button>
-        </div>
-        <div class="pageToggles">
-          <label>显示页眉<input id="showHeader" type="checkbox" class="switch" checked></label>
-          <label>显示页码<input id="showPageNo" type="checkbox" class="switch" checked></label>
-        </div>
-        <div id="headerOptions">
-          <label><input id="showTitle" type="checkbox" checked>标题</label>
-          <label><input id="showName" type="checkbox" checked>姓名</label>
-          <label><input id="showDate" type="checkbox" checked>日期</label>
-          <input type="text" id="title" maxlength="12" aria-label="页眉标题" placeholder="输入页眉标题">
-        </div>
-      </section>
-      <!-- 这里的 input/select 以 id 对应 defaults() 的键。滑块后紧跟 output，
-           sync() 通过 nextElementSibling 写入数值和单位。 -->
-      <section id="options">
-        <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>字帖设置</h2><button class="text" id="reset">恢复默认</button></div>
-        <label class="row" id="fontRow">汉字字体<select id="font"><option value="kai">楷体</option><option value="song">宋体</option><option value="hei">黑体</option><option value="fang">仿宋</option><option value="yahei">微软雅黑</option></select></label>
-        <label class="row" id="articleSizeRow">正文字号<input type="range" id="articleSize" min="14" max="32"><output for="articleSize"></output></label>
-        <label class="row" id="pyColorRow">拼音颜色<input type="color" id="pyColor"></label>
-        <div id="gridRow" class="seg" aria-label="格子类型">
-          <button data-grid="tian"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path stroke-dasharray="2 2" d="M2 10h16M10 2v16"/></svg>田字格</button>
-          <button data-grid="mi"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path stroke-dasharray="2 2" d="M2 10h16M10 2v16M2 2l16 16M2 18 18 2"/></svg>米字格</button>
-          <button data-grid="box"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/></svg>方格</button>
-        </div>
-        <label class="row" id="studyRow">练习方式<select id="study"><option value="normal">范字 + 描红</option><option value="dictate">看拼音写汉字</option><option value="writePy">看汉字写拼音</option></select></label>
-        <label class="row" id="pyRow">显示拼音<input type="checkbox" id="showPy" class="switch"></label>
-        <label class="row" id="toneRow">显示声调<input type="checkbox" id="tone" class="switch"></label>
-        <label class="row" id="pairRow">大小写成对<input type="checkbox" id="pair" class="switch"></label>
-        <label class="row" id="traceRow">描红次数<input type="range" id="trace" min="0" max="10"><output for="trace"></output></label>
-        <label class="row"><span id="sizeLabel">格子大小</span><input type="range" id="size" min="10" max="24"><output for="size"></output></label>
-        <label class="row">行间距<input type="range" id="gap" min="0" max="10"><output for="gap"></output></label>
-        <label class="row">插入空行<input type="checkbox" id="blank" class="switch"></label>
-        <div class="row">格线颜色<div id="colors"></div></div>
-        <details><summary>更多设置</summary>
-          <label class="row" id="highlightRow">首组范字加深<input type="checkbox" id="highlight" class="switch"></label>
-          <label class="row" id="spaceRow">词组间空一格<input type="checkbox" id="space" class="switch"></label>
-          <label class="row">字号比例<input type="range" id="scale" min="65" max="115" step="5"><output for="scale"></output></label>
-          <label class="row">上下偏移<input type="range" id="offset" min="-10" max="10"><output for="offset"></output></label>
-          <label class="row">描红颜色<input id="traceColor" type="color"></label>
-        </details>
-      </section>
-    </aside>
-    <article>
-      <div class="bar">
-        <div class="paperinfo"><select id="viewMode" aria-label="预览方式"><option value="scroll">上下滚动</option><option value="paged">左右翻页</option></select><span>A4 · 210 × 297 mm</span></div>
-        <div class="pages"><button id="prev" aria-label="上一页">‹</button><span id="pageNum" aria-live="polite"></span><button id="next" aria-label="下一页">›</button></div>
-        <div class="zoom"><button id="less" aria-label="缩小">−</button><button id="zoom" title="点击适应宽度">100%</button><button id="more" aria-label="放大">+</button></div>
       </div>
-      <!-- workspace 提供滚动视口，sheet 控制缩放；纸张的物理尺寸由 SVG 决定。 -->
-      <div id="workspace"><div id="sheet"></div></div>
-      <div class="status"><span id="info"></span><span id="tip">点击纸上的拼音可校音</span></div>
-    </article>
+    </section>
+    <section id="types" class="wrap block">
+      <h2>选择字帖类型</h2>
+      <div class="types">
+        <a class="type" href="editor.html?type=words"><span class="glyph grid" aria-hidden="true">永</span><h3>汉字字帖</h3><p>单字、词组与文章注音，支持田字格、米字格和方格。</p></a>
+        <a class="type" href="editor.html?type=syllables"><span class="glyph ruled" aria-hidden="true">ā</span><h3>拼音字帖</h3><p>输入带调音节，或把汉字转成拼音，在四线三格上练写。</p></a>
+        <a class="type" href="editor.html?type=letters"><span class="glyph ruled" aria-hidden="true">Aa</span><h3>英文字帖</h3><p>配对练习大小写字母，按单词描写，或整段留行抄写。</p></a>
+        <a class="type" href="editor.html?type=digits"><span class="glyph" aria-hidden="true">12</span><h3>数字字帖</h3><p>从单个数字开始，逐步练习数字组合与连续书写。</p></a>
+      </div>
+    </section>
+    <section class="wrap guide" id="guide">
+      <div><p class="kicker">使用指南</p><h2>同一篇课文，<br>从跟读练到默写</h2><a href="editor.html?type=article">试试文章注音 →</a></div>
+      <ol>
+        <li><h3>先读一遍，检查多音字</h3><p>选「汉字字帖 → 文章」，粘贴课文。像“银行”和“行走”里的两个“行”，读音不同。点纸上的拼音，即可单独校正。</p></li>
+        <li><h3>换成田字格，留一行跟写</h3><p>选「格子练写」，打开「插入空行」。每行范字后都会留出一行练习格，方便对照字形。</p></li>
+        <li><h3>隐藏范字，打印默写纸</h3><p>把练习方式改成「看拼音写汉字」，再点「打印 / PDF」。用 A4 纵向、100% 缩放打印，格子大小更准确。</p></li>
+      </ol>
+    </section>
+    <!-- 仅首页有此广告容器；未启用时不占位。与操作入口分隔。 -->
+    <aside id="sponsor" class="wrap" aria-label="广告" hidden><span>广告</span></aside>
+    <section class="wrap block faq" id="faq">
+      <h2>常见问题</h2>
+      <details><summary>怎么制作一张空白田字格？</summary><p>进入汉字字帖，清空练习内容，选择田字格。若不需要上方的拼音栏，关闭「显示拼音」。也可以单独关闭页眉和页码。</p></details>
+      <details><summary>能保存 PDF 或只打印其中几页吗？</summary><p>可以。多页字帖点击「打印 / PDF」，选择当前页、指定页码或全部页面，再在浏览器打印窗口中选打印机或「另存为 PDF」。导出 PNG 和 SVG 时只保存当前页。</p></details>
+      <details><summary>为什么打印出来的格子偏小？</summary><p>字帖已留好页边距。请在浏览器里选择 A4、无额外边距、缩放 100%，并关闭浏览器页眉页脚。默认 18 毫米的格子，十格应该正好是 18 厘米。</p></details>
+      <details><summary>需要注册吗？输入的文章会保存吗？</summary><p>不需要注册。字帖编辑器在浏览器中处理文本，切换练习类型时会暂存草稿，刷新页面会重置。请在离开前导出需要的练习纸。</p></details>
+    </section>
   </main>
-  <dialog id="marginDialog" aria-labelledby="marginTitle">
-    <form method="dialog" id="marginForm">
-      <div class="heading"><h2 id="marginTitle">页边距</h2><button type="button" class="text" id="resetMargins">重置</button></div>
-      <div class="seg" id="marginPresets" aria-label="边距预设">
-        <button type="button" data-mm="9.5">Z2H ≈ 36px</button>
-        <button type="button" data-mm="15">标准 15mm</button>
-        <button type="button" data-mm="20">宽 20mm</button>
-      </div>
-      <label class="row">上边距<input type="range" id="marginTop" min="0" max="30" step="0.5"><output for="marginTop"></output></label>
-      <label class="row">下边距<input type="range" id="marginBottom" min="0" max="30" step="0.5"><output for="marginBottom"></output></label>
-      <label class="row">左边距<input type="range" id="marginLeft" min="0" max="30" step="0.5"><output for="marginLeft"></output></label>
-      <label class="row">右边距<input type="range" id="marginRight" min="0" max="30" step="0.5"><output for="marginRight"></output></label>
-      <p>边距适用于所有字帖，按 A4 纸张实际尺寸计算。</p>
-      <div class="actions"><button class="outline" type="button" id="cancelMargins">取消</button><button class="primary" type="submit">确认</button></div>
-    </form>
-  </dialog>
-  <dialog id="correct">
-    <form method="dialog">
-      <h2 id="correctTitle">校正读音</h2>
-      <div id="readings"></div>
-      <input id="reading" aria-label="读音" maxlength="12" placeholder="输入带调拼音或 hang2" required>
-      <p>只修改这一次出现的字，编辑原文后重新注音。</p>
-      <div class="actions"><button class="outline" value="cancel" formnovalidate>取消</button><button class="primary" value="save">确定</button></div>
-    </form>
-  </dialog>
-  <dialog id="printDialog" aria-labelledby="printTitle">
-    <form id="printForm">
-      <div class="heading"><h2 id="printTitle">打印 / 保存 PDF</h2><span id="printTotal"></span></div>
-      <label class="row">打印范围<select id="printScope">
-        <option value="all">全部页面</option>
-        <option value="current">当前页</option>
-        <option value="range">指定页码</option>
-      </select></label>
-      <div id="rangeFields" hidden>
-        <label>从第 <input type="number" id="printFrom" min="1" required> 页</label>
-        <label>到第 <input type="number" id="printTo" min="1" required> 页</label>
-      </div>
-      <p id="printHint" role="status"></p>
-      <div class="actions"><button class="outline" id="cancelPrint" type="button">取消</button><button class="primary" type="submit">继续打印</button></div>
-    </form>
-  </dialog>
-  <!-- 屏幕上远处的页可能只有占位框。beforeprint 在此重建所选页面，afterprint 释放。 -->
-  <div id="printout"></div>
+  <footer><div class="wrap"><span>墨格字帖 · Moge Zitie</span><a href="privacy.html">隐私说明</a><a href="LICENSE">MIT 许可证</a><a href="#">回到顶部 ↑</a></div></footer>
 </body>
 </html>

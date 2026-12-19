@@ -485,6 +485,10 @@
     $('printout').replaceChildren();
   });
   // 先渲染默认页；等 Andika 的基础和扩展字符子集都可用后，按实际字宽再次排版。
-  switchTo('han');
+  // 首页只传预设类型。只从已知选项中匹配，不将练习原文附在网址上。
+  const requested = new URLSearchParams(location.search).get('type');
+  const initialMode = Object.keys(modes).find(key => Object.hasOwn(modes[key],requested));
+  if (initialMode) switchTo(initialMode,requested);
+  else switchTo('han');
   Promise.all([document.fonts.load('16px Andika','a'),document.fonts.load('16px Andika','ǜ')]).then(update);
 })();

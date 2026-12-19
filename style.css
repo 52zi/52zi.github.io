@@ -17,7 +17,8 @@ header,.brand,nav,.actions,main,.heading,h2,.between,.row,.seg,.bar,.paperinfo,.
 header,.heading,.between,.row,.status{justify-content:space-between}
 header{height:72px;padding:0 30px;gap:28px;border-bottom:1px solid var(--line)}
 .brand{font:bold 23px 'STKaiti','KaiTi',serif;letter-spacing:2px;gap:11px;white-space:nowrap}
-.brand svg{width:35px;height:35px}
+.brand{color:inherit;text-decoration:none}
+.brand img{width:35px;height:35px}
 nav{height:100%;gap:clamp(12px,2.6vw,46px)}
 nav button{height:100%;border-radius:0;font-size:15px;color:#55635f;position:relative}
 nav button[aria-pressed=true]{color:var(--green);font-weight:650}
@@ -115,7 +116,7 @@ dialog .actions{margin-top:20px}
 #printHint.warning{color:var(--red)}
 @media(max-width:960px){header{padding:0 14px;gap:12px}.actions{gap:6px}.primary,.outline{padding:0 9px}nav{gap:13px}nav button{font-size:14px}.paperinfo span{display:none}.bar{padding:0 12px}}
 @media(max-width:790px){
-  header{flex-wrap:wrap;height:auto;gap:5px;padding-top:12px}.brand{font-size:18px;gap:6px;letter-spacing:0}.brand svg{width:28px;height:28px}
+  header{flex-wrap:wrap;height:auto;gap:5px;padding-top:12px}.brand{font-size:18px;gap:6px;letter-spacing:0}.brand img{width:28px;height:28px}
   .actions button{font-size:12px;height:34px;gap:4px}.actions svg{width:15px}nav{order:3;width:100%;height:45px;justify-content:space-around}
   main{display:block;height:auto}aside{width:auto;padding:0 18px;overflow:visible;border-right:0}section{padding:16px 0}.heading{margin-bottom:10px}
   article{border-top:1px solid var(--line)}.bar{height:45px}.row{min-height:40px}#workspace{flex:none;padding:14px;max-height:85dvh}.status{padding:0 10px;font-size:11px}.zoom,.pages{gap:2px}
