@@ -54,6 +54,51 @@ def check_preferences(page):
     assert not errors, errors
 
 
+def check_paper_sizes(page):
+    # 从编辑器直达链接开始，用实际 PDF 页框和下载文件核对尺寸与分页。
+    page.set_default_timeout(5000)
+    page.goto(Path('editor.html').resolve().as_uri())
+    page.evaluate('document.fonts.ready')
+    page.select_option('#language','en')
+    assert page.inner_text('#themeToggle') == 'Dark'
+    page.click('#themeToggle')
+    assert page.inner_text('#themeToggle') == 'Light'
+    assert page.inner_text('[data-orientation=landscape]') == 'Landscape'
+    for paper,short,long in [('A4',210,297),('A3',297,420),('B5',176,250),('16K',184,260),
+                             ('Letter',215.9,279.4),('Legal',215.9,355.6),('A5',148,210)]:
+        page.select_option('#paperSize',paper)
+        for direction,w,h in [('portrait',short,long),('landscape',long,short)]:
+            page.click(f'[data-orientation={direction}]')
+            total = int(page.inner_text('#pageNum').split('/')[1])
+            preview = page.locator('.previewPage').first.bounding_box()
+            assert abs(preview['width']/preview['height'] - w/h) < 0.001
+            with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
+                assert len(doc) == total
+                for n,sheet in enumerate(doc,1):
+                    assert abs(sheet.rect.width*25.4/72-w)<0.4 and abs(sheet.rect.height*25.4/72-h)<0.4
+                    assert f'{n} / {total}' in sheet.get_text()
+    assert page.inner_text('#pageNum') == '1 / 3'
+    for fmt in ('svg','png'):
+        page.click('#download')
+        with page.expect_download() as event:
+            page.click('#'+fmt)
+        data = event.value.path().read_bytes()
+        if fmt == 'svg':
+            assert ElementTree.fromstring(data).get('viewBox') == '0 0 210 148'
+        else:
+            assert unpack('>II',data[16:24]) == (2480,1748)
+    # A5 横向、四边 30 mm 时只能排下一行大格子，不应因插入空行而卡死或漏字。
+    page.click('#openMargins')
+    for margin in ['Top','Bottom','Left','Right']:
+        page.fill('#margin'+margin,'30')
+    page.click('#marginForm [type=submit]')
+    page.fill('#size','24')
+    page.check('#blank')
+    assert page.is_visible('#paperWarning') and page.inner_text('#pageNum') == '1 / 8'
+    page.click('[data-orientation=portrait]')
+    assert page.is_hidden('#paperWarning')
+
+
 def check_readings(page):
     page.fill('#source', '行')
     editor = page.locator('#plainText')
@@ -246,6 +291,7 @@ if __name__ == '__main__':
         try:
             check(browser.new_page(offline=True))
             check_preferences(browser.new_page(offline=True,color_scheme='dark'))
+            check_paper_sizes(browser.new_page(offline=True,color_scheme='light'))
         finally:
             browser.close()
-    print('PASS: offline, readings, Unicode, zoom, long article, print range, A4, SVG/PNG, four modes, mobile, languages and themes')
+    print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, four modes, mobile, languages and themes')

@@ -1,5 +1,5 @@
 /**
- * 排版模块：原文 → 带位置的字音对 → 行 → A4 页。除特别标注外，长度均为毫米。
+ * 排版模块：原文 → 带位置的字音对 → 行 → 纸张。除特别标注外，长度均为毫米。
  * 这里只计算位置，不生成可见元素；预览缩放不参与断行和分页。
  * 依赖浏览器的字体测量和先加载的 pinyinPro，不能直接在无 DOM 的 Node 中执行。
  */
@@ -279,7 +279,7 @@ const Layout = (() => {
   function paginate(o, source, fixes) {
     const tokens = o.mode === 'han' || o.variant === 'fromHan' ? annotate(source, fixes)
       : Array.from(source, text => ({text}));
-    const available = 210 - o.marginLeft - o.marginRight;
+    const available = o.paper.width - o.marginLeft - o.marginRight;
     const article = o.variant === 'article' && o.format !== 'grid' ? articleRows(tokens,o,available) : null;
     const square = !article && (o.mode === 'han' || o.mode === 'num');
     const pyHeight = square && o.mode === 'han' && (o.showPy || o.study !== 'normal') ? o.size * .42 : 0;
@@ -292,19 +292,19 @@ const Layout = (() => {
     if (o.showHeader && o.showName) labels.push('姓名');
     if (o.showHeader && o.showDate) labels.push('日期');
     const top = o.marginTop + (title || labels.length ? 14 : 0);
-    const bottom = 297 - o.marginBottom;
+    const bottom = o.paper.height - o.marginBottom;
     // pitch 是相邻行顶端的距离。末行下方无需行间距，所以分子补回一次 gap。
     const pitch = (article ? article.height : o.size + pyHeight) + o.gap;
     const perPage = Math.floor((bottom - top - (o.showPageNo ? 6 : 0) + o.gap) / pitch);
     const rows = article ? article.rows : square ? squareRows(o,tokens,cols) : ruledRows(o,source,tokens,w);
-    const stride = o.blank ? 2 : 1;
-    const capacity = Math.floor(perPage / stride);
-    // 先按原文行分组，再插练习行，保证两行不跨页。capacity 必须为正；
-    // 当前控件范围保证这个条件。即使输入为空也创建一页，供打印空白格纸。
+    // 小纸横向配合大边距时可能仅能放下一行，此时优先排范字，避免零容量分页。
+    const stride = o.blank && perPage >= 2 ? 2 : 1;
+    const capacity = Math.max(1,Math.floor(perPage / stride));
+    // 先按原文行分组，再插练习行，保证两行不跨页。空白练习纸也至少有一页。
     const pages = [];
     for (let i = 0; i < Math.max(1, rows.length); i += capacity) {
       const part = rows.slice(i, i + capacity);
-      pages.push(o.blank ? part.flatMap(row => [row, []]) : part);
+      pages.push(stride === 2 ? part.flatMap(row => [row, []]) : part);
     }
     return {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight,pages};
   }

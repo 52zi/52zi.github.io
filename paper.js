@@ -1,5 +1,5 @@
 /**
- * 排版模型的绘图层。纸张固定 210 × 297 mm，每个 SVG 用户单位对应 1 mm。
+ * 排版模型的绘图层。按所选纸张设置 viewBox，每个 SVG 用户单位对应 1 mm。
  * 页眉页脚用整页坐标；正文每行平移一次后用行内坐标，避免重复叠加边距。
  */
 const Paper = (() => {
@@ -103,18 +103,20 @@ const Paper = (() => {
    */
   function render(model, page, interactive=false) {
     const {o,left,top,bottom,title,labels,pitch,perPage,pages,w,square} = model;
-    const svg = node(null,'svg',{width:'210mm',height:'297mm',viewBox:'0 0 210 297',lang:'zh-CN'});
-    node(svg,'rect',{width:210,height:297,fill:'white'});
-    // 每个右侧标签占 35 mm。标题只占剩余区域，防止长标题盖住姓名或日期栏。
+    const {width,height} = o.paper;
+    const svg = node(null,'svg',{width:`${width}mm`,height:`${height}mm`,viewBox:`0 0 ${width} ${height}`,lang:'zh-CN'});
+    node(svg,'rect',{width,height,fill:'white'});
+    // 窄纸或大边距时缩短填写横线，给标题保留一栏。
+    const slot = Math.min(35,w / Math.max(1,labels.length + Number(!!title)));
     if (title) {
-      const titleSize = Math.min(6.1,(w-labels.length*35)/title.length);
+      const titleSize = Math.min(6.1,(w-labels.length*slot)/title.length);
       text(svg,title,left,top-6,titleSize,fonts.kai,ink,'start').setAttribute('font-weight','bold');
     }
     labels.forEach((label,i) => {
-      const x = left + w - 31 - 35*(labels.length-1-i);
+      const x = left + w - slot*(labels.length-i) + 4;
       const gap = document.documentElement.lang === 'en' ? 12 : 9;
       text(svg,t(label),x,top-6,3.4,fonts.hei,muted,'start');
-      path(svg,`M${x+gap} ${top-5.5}h${31-gap}`,'#a2afa9');
+      path(svg,`M${x+gap} ${top-5.5}h${slot-4-gap}`,'#a2afa9');
     });
     // 按物理行数而非已有内容行数绘制，使末页余下的行也有可供练写的格线。
     for (let r=0;r<perPage;r++) {
@@ -144,13 +146,14 @@ const Paper = (() => {
    */
   function png(svg) {
     const canvas = document.createElement('canvas');
-    // A4 在约 300 像素/英寸下的像素数。这里只确定像素尺寸，不写入打印 DPI。
-    canvas.width = 2480;
-    canvas.height = 3508;
+    // 从导出快照取纸张毫米尺寸，按每英寸约 300 像素栅格化。
+    const {width,height} = svg.viewBox.baseVal;
+    canvas.width = Math.round(width*300/25.4);
+    canvas.height = Math.round(height*300/25.4);
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
     ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.scale(canvas.width/210, canvas.height/297);
+    ctx.scale(canvas.width/width, canvas.height/height);
     for (const el of svg.querySelectorAll('path,text')) {
       ctx.save();
       const attr = name => el.getAttribute(name);

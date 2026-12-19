@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>字帖编辑器 · 墨格字帖 Moge Zitie</title>
   <link rel="icon" href="mark.svg">
-  <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、A4 打印与 PDF 保存。文字在浏览器本地处理。">
-  <script src="preferences.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="preferences.css">
-  <script defer src="editor-messages.js"></script>
-  <script defer src="interface.js"></script>
+  <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、多种纸张横竖打印与 PDF 保存。文字在浏览器本地处理。">
+  <script src="preferences.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="preferences.css?v=2">
+  <style id="pageRule"></style>
+  <script defer src="editor-messages.js?v=2"></script>
+  <script defer src="interface.js?v=2"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="layout.js"></script>
-  <script defer src="paper.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="layout.js?v=2"></script>
+  <script defer src="paper.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
-<body>
+<body class="editorPage">
   <header>
     <div class="identity">
-      <a class="brand" href="index.html" title="返回首页"><img src="mark.svg" alt="">墨格字帖</a>
+      <a class="brand" href="index.html" title="返回首页" aria-label="墨格字帖"><img src="mark.svg" alt=""><span>墨格字帖</span></a>
       <a class="homeLink" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>首页</a>
     </div>
     <nav aria-label="字帖类型">
@@ -30,7 +31,7 @@
       <button data-mode="num">数字字帖</button>
       <button data-mode="py">拼音字帖</button>
     </nav>
-    <div class="preferences"></div>
+    <div class="preferences" role="group" aria-label="语言与外观"></div>
     <div class="actions">
       <div class="export">
         <button id="download" class="outline" aria-expanded="false" aria-controls="formats"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出图片</button>
@@ -70,12 +71,18 @@
         </div>
         <div id="tones" hidden aria-label="快捷输入韵母"></div>
       </section>
-      <!-- 页眉开关和四边距在各类型间共用；标题文字是例外，按子类型保存。 -->
+      <!-- 纸张、方向、页眉开关和四边距在各类型间共用；标题文字按子类型保存。 -->
       <section id="pageSettings" aria-label="页面设置">
         <div class="heading">
           <h2><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 18h8"/></svg>页面设置</h2>
           <button id="openMargins" aria-haspopup="dialog" aria-controls="marginDialog">页边距 <span id="marginSummary"></span><span aria-hidden="true">›</span></button>
         </div>
+        <label class="row" for="paperSize">纸张尺寸<select id="paperSize"></select></label>
+        <div class="seg" role="group" id="orientation" aria-label="纸张方向">
+          <button type="button" data-orientation="portrait" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="1.5"/><path d="M7 6h6M7 9h6M7 12h3"/></svg>纵向</button>
+          <button type="button" data-orientation="landscape" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1.5"/><path d="M5 8h10M5 11h5"/></svg>横向</button>
+        </div>
+        <p id="paperWarning" role="status" hidden>当前纸张放不下练习空行，请减小格子或页边距。</p>
         <div class="pageToggles">
           <label>显示页眉<input id="showHeader" type="checkbox" class="switch" checked></label>
           <label>显示页码<input id="showPageNo" type="checkbox" class="switch" checked></label>
@@ -119,7 +126,7 @@
     </aside>
     <article>
       <div class="bar">
-        <div class="paperinfo"><select id="viewMode" aria-label="预览方式"><option value="scroll">上下滚动</option><option value="paged">左右翻页</option></select><span>A4 · 210 × 297 mm</span></div>
+        <div class="paperinfo"><select id="viewMode" aria-label="预览方式"><option value="scroll">上下滚动</option><option value="paged">左右翻页</option></select><span id="paperSummary"></span></div>
         <div class="pages"><button id="prev" aria-label="上一页">‹</button><span id="pageNum" aria-live="polite"></span><button id="next" aria-label="下一页">›</button></div>
         <div class="zoom"><button id="less" aria-label="缩小">−</button><button id="zoom" title="点击适应宽度">100%</button><button id="more" aria-label="放大">+</button></div>
       </div>
@@ -140,7 +147,7 @@
       <label class="row">下边距<input type="range" id="marginBottom" min="0" max="30" step="0.5"><output for="marginBottom"></output></label>
       <label class="row">左边距<input type="range" id="marginLeft" min="0" max="30" step="0.5"><output for="marginLeft"></output></label>
       <label class="row">右边距<input type="range" id="marginRight" min="0" max="30" step="0.5"><output for="marginRight"></output></label>
-      <p>边距适用于所有字帖，按 A4 纸张实际尺寸计算。</p>
+      <p>边距适用于所有字帖，按所选纸张实际尺寸计算。</p>
       <div class="actions"><button class="outline" type="button" id="cancelMargins">取消</button><button class="primary" type="submit">确认</button></div>
     </form>
   </dialog>
@@ -156,6 +163,7 @@
   <dialog id="printDialog" aria-labelledby="printTitle">
     <form id="printForm">
       <div class="heading"><h2 id="printTitle">打印 / 保存 PDF</h2><span id="printTotal"></span></div>
+      <p id="printPaper"></p>
       <label class="row">打印范围<select id="printScope">
         <option value="all">全部页面</option>
         <option value="current">当前页</option>

@@ -35,6 +35,11 @@
   const marginSliders = [...document.querySelectorAll('#marginForm input[type=range]')];
   const defaultMargin = 15;
   const pageSettings = Object.fromEntries(marginSliders.map(el => [el.id,defaultMargin]));
+  // 短边、长边均为毫米。B5 采用 ISO 规格；16K 采用 184 × 260 mm。
+  const paperSizes = {
+    A4:[210,297], A3:[297,420], A5:[148,210], B5:[176,250], '16K':[184,260],
+    Letter:[215.9,279.4], Legal:[215.9,355.6]
+  };
   const colors = {'松绿':'#70a496','朱红':'#d6817b','湖蓝':'#749bc2','墨灰':'#939b9c','乌黑':'#424749'};
   /** @type {Map<string,{source:string,options:object,fixes:Map<number,string>}>} 仅在当前页面存活。 */
   const drafts = new Map();
@@ -61,6 +66,36 @@
   function activate(key,value) {
     document.querySelectorAll(`[data-${key}]`).forEach(b => b.setAttribute('aria-pressed',b.dataset[key] === value));
   }
+  // 先同步预览占位框和 @page，确保直接 Ctrl+P 也能读到正确的纸张方向。
+  function setPaper(orientation) {
+    for (const option of $('paperSize').options) {
+      const [short,long] = paperSizes[option.value];
+      const [width,height] = orientation === 'landscape' ? [long,short] : [short,long];
+      option.textContent = `${option.value} · ${width} × ${height} mm`;
+      if (option.selected) pageSettings.paper = {orientation,width,height};
+    }
+    const {width,height} = pageSettings.paper;
+    activate('orientation',orientation);
+    $('paperSummary').textContent = $('paperSize').selectedOptions[0].textContent;
+    sheet.style.setProperty('--paper-ratio',`${width} / ${height}`);
+    $('pageRule').textContent = `@page {size:${width}mm ${height}mm; margin:0}`;
+    if (model) {
+      page = 0;
+      zoom = 0;
+      workspace.scrollLeft = 0;
+      alignScroll(0);
+      update($('plainText').getAttribute('aria-invalid') === 'true');
+      resize();
+    }
+  }
+  for (const name of Object.keys(paperSizes)) $('paperSize').add(new Option(name,name));
+  $('paperSize').onchange = () => setPaper(pageSettings.paper.orientation);
+  for (const button of $('orientation').children) button.onclick = () => {
+    if (button.dataset.orientation !== pageSettings.paper.orientation) {
+      setPaper(button.dataset.orientation);
+    }
+  };
+  setPaper('portrait');
   // 每次构造新对象，避免“恢复默认”修改其他草稿。长度默认 mm，文章字号为 pt。
   function defaults() {
     const square = mode === 'han' || mode === 'num';
@@ -140,6 +175,7 @@
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
+    $('paperWarning').hidden = !o.blank || model.perPage > 1;
     // 输入时回写规范化拼音会打断输入法、移动光标，因此聚焦时只刷新预览。
     if (!keepPinyin && !$('pinyinEditor').hidden && document.activeElement !== $('plainText')) {
       refreshPinyin();
@@ -397,12 +433,12 @@
 
   for (const [id,step] of [['prev',-1],['next',1]]) $(id).onclick = () => goToPage(page+step);
   /**
-   * 100% 对应浏览器 96 CSS px/in 下的 A4 宽度，适宽时最多放到 100%。
+   * 100% 对应浏览器 96 CSS px/in 下的纸张宽度，适宽时最多放到 100%。
    * 用“已滚动的页数（含小数）”保存锚点，改变纸宽后再换回像素。
    */
   function resize() {
     const box = $('workspace');
-    const full = 210*96/25.4;
+    const full = pageSettings.paper.width*96/25.4;
     const fit = (box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft)*2)/full;
     const value = zoom || Math.min(1,fit);
     const anchor = continuous() ? box.scrollTop/pageStep() : 0;
@@ -468,6 +504,7 @@
     const total = model.pages.length;
     if (total === 1) return startPrint({snapshot:model,start:0,end:1});
     $('printTotal').textContent = t('共 {total} 页',{total});
+    $('printPaper').textContent = $('paperSummary').textContent + ' · ' + t(pageSettings.paper.orientation === 'portrait' ? '纵向' : '横向');
     $('printScope').value = total > batchSize ? 'range' : 'all';
     $('printFrom').max = $('printTo').max = total;
     $('printFrom').value = 1;

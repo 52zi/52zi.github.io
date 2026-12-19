@@ -59,7 +59,7 @@
 
 ## 核对 A4 分页
 
-`layout.js` 用毫米，`paper.js` 的 `viewBox="0 0 210 297"` 与之对应。文章字号用 `pt × 25.4 / 72` 换算。下面以默认词组模板为例：
+`app.js` 中 `setPaper()` 将纸型与方向转换成毫米宽高，写入 `pageSettings.paper`、预览宽高比和打印 `@page`。`layout.js` 按该尺寸分页，`paper.js` 从同一快照生成 SVG，并按其 `viewBox` 换算 PNG 像素。文章字号用 `pt × 25.4 / 72` 换算。下面以默认 A4 纵向的词组模板为例：
 
 ```text
 可用宽 = 210 − 左 15 − 右 15 = 180 mm
@@ -83,7 +83,7 @@
 - **增加设置**：在 `editor.html` 的 `#options` 内添加控件，`id` 与 `defaults()` 的键一致。滑块后紧跟 `output`，在 `sync()` 里补单位、显隐规则，最后在布局或绘图层消费该值。
 - **增加子类型**：在 `modes` 中加全局唯一的键和四项文案；检查 `sync()`、`paginate()` 和对应行生成函数。避免把子类型键复用到另一个一级类型，否则会共享草稿。
 - **改格线或字体**：验证预览、SVG、PNG、PDF 四种结果。PNG 只回放路径、文字和直接父组的平移；新增 SVG 图元时同步扩展 `Paper.png()`。替换 Andika 还要校准 `ruledRows()` 的 x 高比例。
-- **改滚动**：`.previewPage` 空框维持 A4 比例；`pageStep()` 读取实际高度和容器的 `row-gap`。不要按已挂载的 SVG 数量推算总页数。
+- **改滚动**：`.previewPage` 空框维持所选纸张比例；`pageStep()` 读取实际高度和容器的 `row-gap`。不要按已挂载的 SVG 数量推算总页数。
 
 从仓库根目录执行以下检查。Python 只用于测试，安装依赖和浏览器时需要联网。
 

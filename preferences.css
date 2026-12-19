@@ -7,6 +7,9 @@
 .homeLink{gap:6px;padding:0 11px;text-decoration:none;white-space:nowrap}
 .homeLink svg,.preferences svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #themeToggle{justify-content:center;width:37px;cursor:pointer;padding:0}
+#themeLabel{display:none}
+.editorPage #themeLabel{display:inline}
+.editorPage #themeToggle{width:auto;padding:0 10px;gap:5px}
 #themeToggle .sun,[data-theme=dark] #themeToggle .moon{display:none}
 [data-theme=dark] #themeToggle .sun{display:inline;color:#facb77}
 .languagePicker{position:relative}
@@ -36,14 +39,18 @@ html:lang(en) .guide h2{font-size:clamp(24px,2.3vw,32px)}
   html:lang(en) .hero h1{font-size:clamp(35px,10vw,49px)}
 }
 @media(max-width:560px){
-  .languagePicker{width:37px;justify-content:center}
-  .languagePicker:after{display:none}
-  .languagePicker svg{position:static}
-  #language{position:absolute;inset:0;width:100%;padding:0;opacity:0}
+  .top .languagePicker{width:37px;justify-content:center}
+  .top .languagePicker:after{display:none}
+  .top .languagePicker svg{position:static}
+  .top #language{position:absolute;inset:0;width:100%;padding:0;opacity:0}
+  .editorPage #language{width:108px;padding-left:30px;padding-right:18px;font-size:13px}
+  .editorPage #themeToggle{padding:0 7px;font-size:13px}
   .languagePicker:focus-within{outline:2px solid var(--focus);outline-offset:2px}
   header .top .brand{font-size:19px;letter-spacing:0;gap:5px}
   header .top .compact{padding-inline:9px}
 }
+@media(max-width:440px){.identity .brand span{display:none}.identity .brand{gap:0}}
+@media(max-width:365px){.editorPage #language{width:95px;padding-left:9px}.editorPage .languagePicker svg{display:none}.identity{gap:5px}}
 @media(max-width:400px){
   header .top .compact span{display:none}
   header .top .brand img{width:27px;height:27px}
