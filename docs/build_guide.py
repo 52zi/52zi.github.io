@@ -25,6 +25,8 @@ template = '''<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>使用与打印 · 墨格字帖</title>
+  <meta name="description" content="学习如何用墨格字帖制作田字格描红、拼音默写、英文和数字练习纸，校正多音字，设置纸张尺寸，打印或导出 PDF、PNG 和 SVG。">
+  <link rel="canonical" href="https://52zi.github.io/guide.html">
   <link rel="icon" href="mark.svg">
   <script src="preferences.js?v=8lang1"></script>
   <link rel="stylesheet" href="home.css?v=8lang1">
@@ -44,14 +46,15 @@ template = '''<!doctype html>
     th,td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:10px}
     th{background:var(--soft,#edf4ef)}
     @media(max-width:560px){.prose{padding-top:32px}table{font-size:14px}td,th{padding:6px}td:first-child{width:24%}td:nth-child(2){width:32%}}
-    @media print{header{display:none}.prose{max-width:none;padding:0}tr,li,pre{break-inside:avoid}h2{break-after:avoid}}
+    @media print{header,footer{display:none}.prose{max-width:none;padding:0}tr,li,pre{break-inside:avoid}h2{break-after:avoid}}
   </style>
   <script>
     const pageMessages = {}, extraMessages = {};
     const requested = new URLSearchParams(location.search).get('lang');
     if (Object.hasOwn(Preferences.languages,requested)) document.documentElement.lang = requested;
   </script>
-  <script defer src="interface.js?v=guide1"></script>
+  <script defer src="interface.js?v=feedback1"></script>
+  <script defer src="analytics.js"></script>
 </head>
 <body>
   <header><div class="wrap top">
@@ -62,6 +65,10 @@ template = '''<!doctype html>
   <main class="wrap prose" translate="no">
 <!-- ARTICLES -->
   </main>
+  <footer><div class="wrap">
+    <a href="https://github.com/52zi/52zi.github.io/issues/new" target="_blank" rel="noopener noreferrer">意见反馈</a>
+    <a href="privacy.html">隐私说明</a>
+  </div></footer>
   <script>
     function showGuide() {
       const lang = document.documentElement.lang;

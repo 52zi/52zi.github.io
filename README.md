@@ -1,6 +1,6 @@
 # 墨格字帖 · Moge Zitie
 
-[网站首页](https://52zi.github.io/) · [在线制作字帖](https://52zi.github.io/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [联系邮箱](mailto:brave.yhm@gmail.com)
+[网站首页](https://52zi.github.io/) · [在线制作字帖](https://52zi.github.io/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [意见反馈](https://github.com/52zi/52zi.github.io/issues/new) · [联系邮箱](mailto:brave.yhm@gmail.com)
 
 **[使用指南 · User guide](https://52zi.github.io/guide.html)**
 
@@ -56,11 +56,21 @@
 
 本站使用组织仓库 `52zi/52zi.github.io`，对应根站点 [52zi.github.io](https://52zi.github.io/)。推送到 `main` 即可触发更新。自行部署时请同步修改首页的规范网址、仓库链接、联系邮箱和隐私说明。
 
+四个页面通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://52zi.github.io` 加载。访问量按各页规范路径归并，离线版不加载统计。
+
+[robots.txt](robots.txt) 已声明[站点地图](sitemap.xml)。新增页面时同步更新地图和页面的规范网址。站长可在以下平台验证 `https://52zi.github.io/` 并提交 `https://52zi.github.io/sitemap.xml`：
+
+- [Google Search Console](https://search.google.com/search-console/welcome)：选择「网址前缀」，通过 HTML 标记或验证文件验证所有权，进入「站点地图」提交。
+- [百度搜索资源平台](https://ziyuan.baidu.com/site/index)：添加并验证站点，在[普通收录](https://ziyuan.baidu.com/linksubmit/index)中按可用方式提交站点地图或页面地址。
+- 其他站长平台：[360 搜索](https://zhanzhang.so.com/) · [搜狗](https://zhanzhang.sogou.com/) · [神马](https://zhanzhang.sm.cn/) · [头条搜索](https://zhanzhang.toutiao.com/)。站点验证方式和提交权限以各平台后台为准。
+
+网页发布生效后可运行 `python docs/indexnow.py index.html editor.html guide.html privacy.html`，仅保留本次有更新的文件名。[IndexNow](https://www.indexnow.org/faq) 会将通知共享给参与方，包括 Bing、Yandex、Naver、Seznam.cz、Yep 和 Amazon。根目录中与验证值同名的 `.txt` 文件必须公开。HTTP 200 表示收到通知，202 表示等待验证；是否收录由各搜索引擎决定。
+
 首页预留一个自适应广告位，默认关闭。[查看广告位预览](https://52zi.github.io/?ads=preview#sponsor)只显示本地示意框。启用前请阅读 [Google AdSense 接入方案](docs/adsense.md)。本站的[隐私说明](privacy.html)可从首页底部访问。
 
 ## 问题与建议
 
-可在 [GitHub Issues](https://github.com/52zi/52zi.github.io/issues) 提交问题，或发送邮件至 [brave.yhm@gmail.com](mailto:brave.yhm@gmail.com)。反馈打印问题时，请注明浏览器、纸张尺寸和缩放比例。
+可在 [GitHub Issues](https://github.com/52zi/52zi.github.io/issues/new) 提交问题，或发送邮件至 [brave.yhm@gmail.com](mailto:brave.yhm@gmail.com)。反馈打印问题时，请注明浏览器、纸张尺寸和缩放比例。
 
 ## 素材来源与许可证
 

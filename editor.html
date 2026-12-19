@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>字帖编辑器 · 墨格字帖 Moge Zitie</title>
+  <link rel="canonical" href="https://52zi.github.io/editor.html">
   <link rel="icon" href="mark.svg">
   <meta name="description" content="输入课文，自动生成带拼音的田字格练习纸。支持多音字校正、英文和数字描红、多种纸张横竖打印与 PDF 保存。文字在浏览器本地处理。">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=8lang1">
+  <link rel="stylesheet" href="style.css?v=feedback1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
   <script defer src="editor-messages.js?v=8lang1"></script>
-  <script defer src="interface.js?v=guide1"></script>
+  <script defer src="interface.js?v=feedback1"></script>
+  <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
@@ -123,7 +125,11 @@
           <label class="row">描红颜色<input id="traceColor" type="color"></label>
         </details>
       </section>
-      <section><a class="text" href="guide.html" target="_blank" rel="noopener">使用与打印指南</a></section>
+      <section class="helpLinks">
+        <a class="text" href="guide.html" target="_blank" rel="noopener">使用与打印指南</a>
+        <a class="text" href="https://github.com/52zi/52zi.github.io/issues/new" target="_blank" rel="noopener noreferrer">意见反馈</a>
+        <a class="text" href="privacy.html" target="_blank" rel="noopener">隐私说明</a>
+      </section>
     </aside>
     <article>
       <div class="bar">
