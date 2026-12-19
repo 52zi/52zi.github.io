@@ -110,6 +110,19 @@ const Paper = (() => {
     if (copy && faint) glyph.setAttribute('fill-opacity',o.copyOpacity/100);
   }
 
+  function mathRow(g,model,row,answers) {
+    const cellWidth = model.w/model.cols;
+    const size = Math.min(model.o.size*.49,cellWidth/7.5);
+    const y = model.o.size*.65;
+    row.forEach(([a,op,b,result],i) => {
+      const x = i*cellWidth;
+      const sum = `${a} ${op} ${b} =`;
+      text(g,sum,x+1,y,Math.min(size,(cellWidth*.63-1)/Layout.width(sum,1)),Layout.latin,ink,'start');
+      path(g,`M${x+cellWidth*.66} ${y+1.5}h${cellWidth*.29}`,model.o.color);
+      if (answers) text(g,result,x+cellWidth*.805,y,size,Layout.latin,'#126851');
+    });
+  }
+
   /**
    * @param {object} model Layout.paginate 的返回值。
    * @param {number} page 页索引，从 0 开始，调用方保证在 pages 范围内。
@@ -117,7 +130,9 @@ const Paper = (() => {
    * @returns {SVGSVGElement} 完整单页，尚未挂载到 DOM。
    */
   function render(model, page, interactive=false) {
-    const {o,left,top,bottom,title,labels,pitch,perPage,pages,w,square} = model;
+    const {o,left,top,bottom,labels,pitch,perPage,pages,w,square} = model;
+    const answers = page >= model.questionPages;
+    const title = answers ? `${t('答案')} · ${page-model.questionPages+1}` : model.title;
     const {width,height} = o.paper;
     const svg = node(null,'svg',{width:`${width}mm`,height:`${height}mm`,viewBox:`0 0 ${width} ${height}`,lang:'zh-CN'});
     node(svg,'rect',{width,height,fill:'white'});
@@ -138,7 +153,17 @@ const Paper = (() => {
     for (let r=0;r<perPage;r++) {
       const g = node(svg,'g',{transform:`translate(${left} ${top+r*pitch})`});
       const row = pages[page][r] || [];
-      if (model.article) {
+      if (o.variant === 'math') {
+        mathRow(g,model,row,answers);
+      } else if (o.variant === 'pen') {
+        path(g,`M0 0H${w}M0 ${o.size}H${w}`,o.color);
+        const [first,rest] = School.penRow(o.pattern,r,w,o.size);
+        path(g,first,ink);
+        path(g,rest,o.traceColor,true);
+        g.lastChild.setAttribute('stroke-width','.45');
+      } else if (o.variant === 'blank' && o.blankType === 'lined') {
+        path(g,`M0 ${o.size}H${w}`,o.color);
+      } else if (model.article) {
         articleText(g,model,row,interactive);
       } else if (square) {
         squares(g,model);

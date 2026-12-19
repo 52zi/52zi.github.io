@@ -48,6 +48,12 @@ Switching between these layouts keeps your corrections. For one character or wor
 - **English:** Enter `ABC` and enable **Pair upper/lowercase** to practice `Aa Bb Cc`. In [Paragraph](https://52zi.github.io/editor.html?type=paragraph), set tracing and blank rows separately.
 - **Numbers:** In **Groups**, separate numbers with spaces, as in `12 34 56`. **Sequence** keeps the order and line breaks you enter.
 
+## Classroom tools
+
+- [Excel import](https://52zi.github.io/excel.html): Choose Name or Words, then import an `.xlsx` or UTF-8 CSV/TSV file up to 2 MB. Select a sheet and column, skip headers, remove duplicates or append. Check the preview before confirming; this regenerates pinyin.
+- [Mental math](https://52zi.github.io/math.html): Choose operations and a maximum value for 10–200 questions. Multiplication and exact division use the 1–9 tables. Turn off the answer key for students.
+- [Pinyin](https://52zi.github.io/pinyin.html), [pen control](https://52zi.github.io/pen.html) and [blank paper](https://52zi.github.io/blank.html): Choose sounds, strokes or grids and adjust spacing. Turn off headers and page numbers to print only the ruling.
+
 ## Print or save a PDF
 
 The default is A4 portrait. Other sizes are A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter and Legal. Changing size or orientation repaginates the worksheet and returns to page one.

@@ -48,6 +48,12 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 - **Inglés:** escribe `ABC` y activa **Mayúsculas y minúsculas** para practicar `Aa Bb Cc`. En [Párrafo](https://52zi.github.io/editor.html?type=paragraph), ajusta las filas para repasar y las filas en blanco por separado.
 - **Números:** en **Grupos**, separa los números con espacios, por ejemplo `12 34 56`. **Secuencia** respeta el orden y los saltos de línea.
 
+## En el aula
+
+- [Importar Excel](https://52zi.github.io/excel.html): elige nombres o palabras y abre un `.xlsx` o CSV/TSV UTF-8 de hasta 2 MB. Selecciona hoja y columna. Puedes omitir el encabezado, quitar duplicados o añadir al texto. Al confirmar se recalcula el pinyin.
+- [Cálculo mental](https://52zi.github.io/math.html): elige operaciones y límite para 10–200 ejercicios. Las multiplicaciones y divisiones exactas usan las tablas del 1 al 9. Oculta las respuestas para los alumnos.
+- [Pinyin](https://52zi.github.io/pinyin.html), [trazos](https://52zi.github.io/pen.html) y [papel de práctica](https://52zi.github.io/blank.html): elige sonidos, trazos o cuadrículas y ajusta el espaciado.
+
 ## Imprimir o guardar en PDF
 
 El formato inicial es A4 vertical. También puedes elegir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter o Legal. Al cambiar el tamaño o la orientación se vuelven a distribuir las páginas y se muestra la primera.

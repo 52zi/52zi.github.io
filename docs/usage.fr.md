@@ -48,6 +48,12 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 - **Anglais :** saisissez `ABC` et activez **Majuscules et minuscules** pour obtenir `Aa Bb Cc`. Dans [Paragraphe](https://52zi.github.io/editor.html?type=paragraph), réglez séparément les lignes à repasser et les lignes vides.
 - **Chiffres :** dans **Groupes**, séparez les nombres par des espaces, par exemple `12 34 56`. **Suite** conserve l’ordre et les retours à la ligne.
 
+## En classe
+
+- [Importer Excel](https://52zi.github.io/excel.html) : choisissez les noms ou les mots puis ouvrez un `.xlsx` ou un CSV/TSV UTF-8 de 2 Mo maximum. Choisissez la feuille et la colonne. Retirez l’en-tête ou les doublons, ou ajoutez au texte. La confirmation recalcule le pinyin.
+- [Calcul mental](https://52zi.github.io/math.html) : choisissez les opérations et le maximum pour 10 à 200 calculs. Les multiplications et divisions exactes utilisent les tables de 1 à 9. Masquez le corrigé pour les élèves.
+- [Pinyin](https://52zi.github.io/pinyin.html), [graphisme](https://52zi.github.io/pen.html) et [papier d’écriture](https://52zi.github.io/blank.html) : choisissez les sons, motifs ou grilles et réglez l’espacement.
+
 ## Imprimer ou enregistrer au format PDF
 
 Le format initial est A4 portrait. Vous pouvez aussi choisir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter ou Legal. Tout changement de format ou d’orientation recalcule la pagination et réaffiche la première page.

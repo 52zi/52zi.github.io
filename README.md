@@ -12,6 +12,16 @@
 
 [五页打印样张](examples.pdf) · [文档中心](docs/README.md) · [开发指南](docs/development.md) · [优化评审](docs/review.md) · [参考项目分析](ANALYSIS.md) · [开发清单](TODO.md)
 
+## 课堂工具
+
+| 页面 | 用法 |
+|---|---|
+| [Excel 批量导入](https://52zi.github.io/excel.html) | 选择「姓名」「词组」等练习后导入 `.xlsx`、UTF-8 CSV 或 TSV（≤ 2 MB）。可选表、选列、跳过首行、去重、追加并预览。每条占一行。超出当前输入上限请分批处理，旧版 `.xls` 请先另存为 `.xlsx`。 |
+| [口算练习](https://52zi.github.io/math.html) | 10、20、50、100 以内，每份 10–200 题。加减乘除可单选或混合。乘除法使用九九表，无负数和余数。附答案页可关闭，换纸和打印不重新出题。 |
+| [拼音专项](https://52zi.github.io/pinyin.html) | 23 个声母、24 个韵母和 16 个整体认读音节，可分别修改和打印。 |
+| [控笔训练](https://52zi.github.io/pen.html) | 横线、竖线、折线、波浪线、连环线及综合练习。 |
+| [空白练习纸](https://52zi.github.io/blank.html) | 田字格、米字格、方格、拼音田字格、四线三格及横线纸。关闭页眉、页码可只印格线。 |
+
 ## 文章生成拼音
 
 选择「汉字字帖 → 文章」，粘贴课文即可在汉字上方显示带调拼音。可切换「纯拼音」「格子练写」或「逐行抄写」，切换时保留校音结果。「复制全文拼音」会复制所有页，保留原文标点、换行以及当前声调设置。文章输入上限为 10000 个 UTF-16 代码单元。
@@ -74,7 +84,7 @@
 
 本站使用组织仓库 `52zi/52zi.github.io`，对应根站点 [52zi.github.io](https://52zi.github.io/)。推送到 `main` 即可触发更新。自行部署时请同步修改首页的规范网址、仓库链接、联系邮箱和隐私说明。
 
-四个页面通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://52zi.github.io` 加载。访问量按各页规范路径归并，离线版不加载统计。
+站点通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://52zi.github.io` 加载。访问量按各页规范路径归并，离线版不加载统计。
 
 [robots.txt](robots.txt) 已声明 [XML 站点地图](sitemap.xml)。另外提供[纯文本地图](sitemap.txt)，方便站长在抓取异常时单独提交和排查。新增页面时同步更新两份地图和页面的规范网址。站长可在以下平台验证 `https://52zi.github.io/` 并提交 `https://52zi.github.io/sitemap.xml`：
 
@@ -100,6 +110,9 @@
 
 ## 修改与检查
 
+- `docs/build_tools.py`：修改 `editor.html` 后运行 `python docs/build_tools.py`，同步更新五个独立工具页。每页直接加载对应练习，具有独立标题、说明和规范网址。
+- `school.js`、`school-messages.js`：口算出题、答案分页、控笔轨迹和课堂工具词典。
+- `import.js`：表格在本机解析。读取 `.xlsx` 时按需加载 [read-excel-file 9.3.29](https://www.npmjs.com/package/read-excel-file/v/9.3.29) 的浏览器包。请随包保留 [read-excel-file](vendor/read-excel-file.LICENSE)、[fflate](vendor/fflate.LICENSE) 和 [saxen](vendor/saxen.LICENSE) 的 MIT 许可。
 - `index.html`、`home.css`：站点首页、样张和使用指南。
 - `editor.html`、`style.css`：编辑区、预览区和打印样式。
 - `app.js`：示例、设置、按模式保存草稿、校音和导出事件。
@@ -108,12 +121,12 @@
 - `paper.js`：生成每页 SVG，或把相同图元绘制到 Canvas 输出 PNG。
 - `vendor/`：来自 npm 的 [pinyin-pro 3.29.5](https://github.com/zh-lx/pinyin-pro)（[MIT](vendor/pinyin-pro.LICENSE)）和 [@fontsource/andika 5.3.1](https://fontsource.org/fonts/andika) 的 Latin、Latin Extended 400 字重（[OFL 1.1](vendor/andika.LICENSE)）。分发时保留许可证。
 
-仅运行自动化检查需要 Python：
+运行自动化检查需要 Python：
 
 ```sh
-python -m pip install playwright pymupdf
+python -m pip install playwright pymupdf openpyxl
 python -m playwright install chromium
 python tests/smoke.py
 ```
 
-Windows 上的 Chromium 离线检查覆盖四种模式、混排校音、两种默写、空白页、SVG/PNG 导出、低缩放翻页、万字文章调色、指定页打印、81 字跨两页 A4 PDF 及 390px 窄屏宽度。样张展示五种练习的第一页。尚未实测实体打印机。
+Windows 上的 Chromium 离线检查覆盖表格导入、口算答案、拼音专项、控笔、空白纸、混排校音、两种默写、SVG/PNG 导出、低缩放翻页、万字文章调色、指定页打印、81 字跨两页 A4 PDF 及窄屏宽度。样张展示五种练习的第一页。尚未实测实体打印机。

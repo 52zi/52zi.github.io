@@ -53,6 +53,22 @@ section+section{border-top:1px solid var(--line)}
 #marginPresets button{font-size:12px}
 #marginDialog output{min-width:65px}
 .heading{margin-bottom:16px}
+#importBtn{margin-left:auto}
+#toolIntro{background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:18px}
+#toolIntro h1{margin:0;color:var(--green);font-size:18px;line-height:1.35}
+#toolIntro p{color:var(--ink);font-size:13px;line-height:1.7;margin-top:6px}
+#toolIntro details{margin:8px 0 0;padding:7px 0 0;font-size:13px}
+#toolIntro summary{margin:0}
+aside section:first-child .heading{flex-wrap:wrap;gap:4px}
+#importDialog{width:min(440px,94vw);max-height:92dvh}
+#importFile{margin:14px 0 4px;width:100%;font-size:13px}
+#importPreview{background:var(--soft);border-radius:7px;padding:8px 12px;font-size:14px;height:108px}
+#importStatus{color:var(--green)}
+#importStatus.warning{color:var(--red)}
+#shuffle{width:100%;margin:10px 0 2px;color:var(--green)}
+#variants.pyVariants{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#variants.pyVariants button{grid-column:span 2;overflow-wrap:anywhere;padding:4px 1px}
+#variants.pyVariants button:nth-child(-n+2){grid-column:span 3}
 h2{font-size:16px;gap:9px;margin:0}
 h2 svg{color:var(--green)}
 .text{font-size:13px;color:var(--green);padding:3px 5px}
@@ -135,7 +151,7 @@ dialog .actions{margin-top:20px}
 .row select{flex-shrink:0}
 #pinyinEditor .between,.status{flex-wrap:wrap}
 @media(max-width:1210px){header{padding:0 14px;gap:12px}.actions{gap:6px}.primary,.outline{padding:0 9px}nav{gap:13px}nav button{font-size:14px}.paperinfo span{display:none}.bar{padding:0 12px}}
-@media(max-width:1150px){
+@media(max-width:1270px){
   header{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:57px 43px;height:100px;gap:0 14px}
   nav{grid-column:1/-1;width:100%;justify-content:space-evenly}
   main{height:calc(100dvh - 100px)}
@@ -159,6 +175,7 @@ dialog .actions{margin-top:20px}
   .status{gap:3px 10px}
 }
 @media(max-width:365px){.actions svg{display:none}.primary,.outline{padding:0 6px}header{padding:0 9px}aside{padding:0 12px}.brand{font-size:16px}.brand img{width:23px;height:23px}nav button{font-size:13px}.bar{padding:0 4px}#zoom{width:40px}#pageNum{min-width:42px}}
+@media(max-width:500px){nav button{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:12px}}
 /* @page 的纸张尺寸和零边距由 setPaper() 写入 #pageRule。 */
 @media print{
   body>:not(#printout){display:none!important}

@@ -48,6 +48,12 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 - **Tiếng Anh:** nhập `ABC` và bật **Ghép chữ hoa và thường** để luyện `Aa Bb Cc`. Trong [Đoạn văn](https://52zi.github.io/editor.html?type=paragraph), đặt riêng số dòng tô và dòng trống.
 - **Chữ số:** trong **Nhóm số**, dùng dấu cách để tách nhóm, ví dụ `12 34 56`. **Dãy số** giữ thứ tự nhập và chỗ xuống dòng.
 
+## Công cụ lớp học
+
+- [Nhập Excel](https://52zi.github.io/excel.html): chọn tên hoặc từ, rồi mở `.xlsx` hay CSV/TSV UTF-8 tối đa 2 MB. Chọn trang tính và cột. Có thể bỏ tiêu đề, xóa mục trùng hoặc thêm vào văn bản. Xác nhận sẽ tạo lại pinyin.
+- [Tính nhẩm](https://52zi.github.io/math.html): chọn phép tính và giới hạn cho 10–200 câu. Nhân chia dùng bảng 1–9, chia hết. Tắt đáp án khi in cho học sinh.
+- [Pinyin](https://52zi.github.io/pinyin.html), [luyện nét](https://52zi.github.io/pen.html) và [giấy luyện viết](https://52zi.github.io/blank.html): chọn âm, nét hoặc ô rồi chỉnh khoảng cách.
+
 ## In hoặc lưu PDF
 
 Mặc định là A4 dọc. Bạn cũng có thể chọn A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter hoặc Legal. Khi đổi khổ hoặc hướng giấy, trình soạn sẽ chia lại trang và trở về trang đầu.

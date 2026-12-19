@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- 由 docs/build_tools.py 从 editor.html 生成。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小学口算题生成器｜加减乘除练习与答案 · 墨格字帖</title>
+  <link rel="canonical" href="https://52zi.github.io/math.html">
+  <link rel="icon" href="mark.svg">
+  <meta name="description" content="选择 10、20、50 或 100 以内的运算，生成 10–200 道口算题。减法没有负数，除法整除。换纸张或调整列数会保留题目，点「换一组题」重新出题。只给学生打印时可关闭答案页。 免费打印，无水印。">
+  <meta name="keywords" content="小学口算题生成器｜加减乘除练习与答案,免费字帖生成器,练习纸打印">
+  <script src="preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="style.css?v=school1">
+  <link rel="stylesheet" href="preferences.css?v=8lang1">
+  <style id="pageRule"></style>
+  <script defer src="editor-messages.js?v=copy1"></script>
+  <script defer src="school-messages.js?v=school1"></script>
+  <script defer src="interface.js?v=practice1"></script>
+  <script defer src="analytics.js"></script>
+  <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
+       注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
+  <script defer src="vendor/pinyin-pro.js"></script>
+  <script defer src="practice.js?v=practice1"></script>
+  <script defer src="import.js?v=school1"></script>
+  <script defer src="school.js?v=school1"></script>
+  <script defer src="layout.js?v=school1"></script>
+  <script defer src="paper.js?v=school1"></script>
+  <script defer src="app.js?v=school1"></script>
+</head>
+<body class="editorPage">
+  <header>
+    <div class="identity">
+      <a class="brand" href="index.html" title="返回首页" aria-label="墨格字帖"><img src="mark.svg" alt=""><span>墨格字帖</span></a>
+      <a class="homeLink" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>首页</a>
+    </div>
+    <nav aria-label="字帖类型">
+      <button data-mode="han" aria-pressed="true">汉字字帖</button>
+      <button data-mode="en">英文字帖</button>
+      <button data-mode="num">数字字帖</button>
+      <button data-mode="py">拼音字帖</button>
+      <button data-mode="tools">练习纸</button>
+    </nav>
+    <div class="preferences" role="group" aria-label="语言与外观"></div>
+    <div class="actions">
+      <div class="export">
+        <button id="download" class="outline" aria-expanded="false" aria-controls="formats"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出图片</button>
+        <div id="formats" hidden><button id="png">当前页 · PNG</button><button id="svg">当前页 · SVG</button></div>
+      </div>
+      <button id="print" class="primary"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>打印 / PDF</button>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <div id="toolIntro" data-start="math">
+        <h1>口算练习</h1>
+        <p data-msg="mathLead">选择 10、20、50 或 100 以内的运算，生成 10–200 道口算题。</p>
+        <details><summary>使用提示</summary><p data-msg="mathTip">减法没有负数，除法整除。换纸张或调整列数会保留题目，点「换一组题」重新出题。只给学生打印时可关闭答案页。</p></details>
+      </div>
+      <section>
+        <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M14 5H4v15h15V10M9 15l1-4 9-9 3 3-9 9z"/></svg>练习内容</h2><button class="text" id="importBtn">导入表格</button><button class="text" id="sample">填入示例</button></div>
+        <!-- 子类型由 app.js 的 modes 生成。切换子类型时同时恢复原文、设置与校音记录。 -->
+        <div id="variants" class="seg" aria-label="内容排版"></div>
+        <select id="preset" aria-label="选择练习素材" hidden></select>
+        <div id="schoolTools" hidden>
+          <div id="mathTools">
+            <label class="row">运算<select id="operation"><option value="+-">＋ −</option><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option><option value="*/">× ÷</option><option value="+-*/">＋ − × ÷</option></select></label>
+            <label class="row">数值上限<select id="mathLimit"><option>10</option><option>20</option><option>50</option><option>100</option></select></label>
+            <label class="row">题目数量<input type="range" id="mathCount" min="10" max="200" step="10"><output for="mathCount"></output></label>
+            <label class="row">每行题数<input type="range" id="mathCols" min="1" max="5"><output for="mathCols"></output></label>
+            <label class="row">附答案页<input type="checkbox" class="switch" id="answers"></label>
+            <button class="outline" id="shuffle">换一组题</button>
+          </div>
+          <label class="row" id="penTools">线条样式<select id="pattern"><option value="mixed">综合练习</option><option value="line">横线</option><option value="vertical">竖线</option><option value="zigzag">折线</option><option value="wave">波浪线</option><option value="loops">连环线</option></select></label>
+          <label class="row" id="blankTools">纸张样式<select id="blankType"><option value="tian">田字格</option><option value="mi">米字格</option><option value="box">方格</option><option value="pinyin">拼音田字格</option><option value="four">四线三格</option><option value="lined">横线纸</option></select></label>
+        </div>
+        <div class="editor" id="textInput">
+          <textarea id="source" maxlength="2000" aria-label="练习内容" spellcheck="false" placeholder="输入练习内容，留空生成空白练习纸"></textarea>
+          <div class="between"><span id="count"></span><button id="clear">清空</button></div>
+        </div>
+        <p id="hint"></p>
+        <div id="strokeNote" hidden>
+          <p id="strokeStatus" role="status"></p>
+          <button type="button" class="text" id="retryStrokes" hidden>重新加载</button>
+          <a href="vendor/ARPHICPL.TXT" target="_blank" rel="noopener">Hanzi Writer Data · © 1999 Arphic · APL</a>
+          <p>笔顺数据可按许可再分发，不提供担保。</p>
+        </div>
+        <div id="articleTools" hidden>
+          <div class="seg" aria-label="文章排版">
+            <button data-format="reading">整篇注音</button>
+            <button data-format="pinyin">纯拼音</button>
+            <button data-format="grid">格子练写</button>
+            <button data-format="copy">逐行抄写</button>
+          </div>
+        </div>
+        <div id="copyTools" hidden>
+          <div id="copyHan">
+            <label class="row">每行格数<input type="range" id="copyCols" min="1" max="52"><output for="copyCols"></output></label>
+            <label class="row">格子大小<input type="range" id="copySize" min="8" max="24" step="0.1"><output for="copySize"></output></label>
+            <label class="row">原文样式<select id="copyStyle"><option value="model">深色范字</option><option value="all">整篇描红</option><option value="first">开头描红</option></select></label>
+            <label class="row" hidden>描红前几个字<input type="range" id="copyFirst" min="1" max="100"><output for="copyFirst"></output></label>
+          </div>
+          <label class="row">每行追加描红<input type="range" id="copyTraces" min="0" max="3"><output for="copyTraces"></output></label>
+          <label class="row">每行追加留白<input type="range" id="copyBlanks" min="0" max="3"><output for="copyBlanks"></output></label>
+          <p id="copyWarning" role="status" hidden>纸面空间不足，已减少跟写行。请缩小格子或页边距。</p>
+        </div>
+        <!-- 拼音编辑器与原文分开：无效编辑可留在这里，预览继续使用上次有效读音。 -->
+        <div id="pinyinEditor" hidden>
+          <div class="between">
+            <label for="plainText">生成拼音</label>
+            <button class="text" id="restorePy">重新注音</button>
+            <button class="text" id="copyPy">复制全文拼音</button>
+          </div>
+          <textarea id="plainText" aria-label="全文拼音" spellcheck="false" rows="2" placeholder="输入汉字后，拼音将在这里显示" aria-describedby="pyHint copyStatus"></textarea>
+          <p id="pyHint">可直接修改，如 háng 或 hang2，音节用空格隔开。</p>
+          <p id="copyStatus" role="status"></p>
+        </div>
+        <div id="tones" hidden aria-label="快捷输入韵母"></div>
+      </section>
+      <!-- 纸张、方向、页眉开关和四边距在各类型间共用；标题文字按子类型保存。 -->
+      <section id="pageSettings" aria-label="页面设置">
+        <div class="heading">
+          <h2><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 18h8"/></svg>页面设置</h2>
+          <button id="openMargins" aria-haspopup="dialog" aria-controls="marginDialog">页边距 <span id="marginSummary"></span><span aria-hidden="true">›</span></button>
+        </div>
+        <label class="row" for="paperSize">纸张尺寸<select id="paperSize"></select></label>
+        <div class="seg" role="group" id="orientation" aria-label="纸张方向">
+          <button type="button" data-orientation="portrait" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="1.5"/><path d="M7 6h6M7 9h6M7 12h3"/></svg>纵向</button>
+          <button type="button" data-orientation="landscape" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1.5"/><path d="M5 8h10M5 11h5"/></svg>横向</button>
+        </div>
+        <p id="paperWarning" role="status" hidden>当前纸张放不下练习空行，请减小格子或页边距。</p>
+        <div class="pageToggles">
+          <label>显示页眉<input id="showHeader" type="checkbox" class="switch" checked></label>
+          <label>显示页码<input id="showPageNo" type="checkbox" class="switch" checked></label>
+        </div>
+        <div id="headerOptions">
+          <label><input id="showTitle" type="checkbox" checked>标题</label>
+          <label><input id="showName" type="checkbox" checked>姓名</label>
+          <label><input id="showDate" type="checkbox" checked>日期</label>
+          <input type="text" id="title" maxlength="32" aria-label="页眉标题" placeholder="输入页眉标题">
+        </div>
+      </section>
+      <!-- 这里的 input/select 以 id 对应 defaults() 的键。滑块后紧跟 output，
+           sync() 通过 nextElementSibling 写入数值和单位。 -->
+      <section id="options">
+        <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>字帖设置</h2><button class="text" id="reset">恢复默认</button></div>
+        <label class="row" id="fontRow">汉字字体<select id="font"><option value="kai">楷体</option><option value="song">宋体</option><option value="hei">黑体</option><option value="fang">仿宋</option><option value="yahei">微软雅黑</option></select></label>
+        <label class="row" id="articleSizeRow">正文字号<input type="range" id="articleSize" min="14" max="32"><output for="articleSize"></output></label>
+        <label class="row" id="pyColorRow">拼音颜色<input type="color" id="pyColor"></label>
+        <label class="row" hidden>范字颜色<input id="copyInk" type="color"></label>
+        <label class="row" hidden>描红不透明度<input type="range" id="copyOpacity" min="10" max="100" step="5"><output for="copyOpacity"></output></label>
+        <div id="gridRow" class="seg" aria-label="格子类型">
+          <button data-grid="tian"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path stroke-dasharray="2 2" d="M2 10h16M10 2v16"/></svg>田字格</button>
+          <button data-grid="mi"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path stroke-dasharray="2 2" d="M2 10h16M10 2v16M2 2l16 16M2 18 18 2"/></svg>米字格</button>
+          <button data-grid="box"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/></svg>方格</button>
+        </div>
+        <label class="row" id="studyRow">练习方式<select id="study"><option value="normal">范字 + 描红</option><option value="dictate">看拼音写汉字</option><option value="writePy">看汉字写拼音</option></select></label>
+        <label class="row" id="pyRow">显示拼音<input type="checkbox" id="showPy" class="switch"></label>
+        <label class="row" id="toneRow">显示声调<input type="checkbox" id="tone" class="switch"></label>
+        <label class="row" id="pairRow">大小写成对<input type="checkbox" id="pair" class="switch"></label>
+        <label class="row" id="traceRow">描红次数<input type="range" id="trace" min="0" max="10"><output for="trace"></output></label>
+        <label class="row" id="nameRowsRow" hidden>每个姓名的行数<input type="range" id="nameRows" min="1" max="10"><output for="nameRows"></output></label>
+        <label class="row"><span id="sizeLabel">格子大小</span><input type="range" id="size" min="10" max="24"><output for="size"></output></label>
+        <label class="row">行间距<input type="range" id="gap" min="0" max="10"><output for="gap"></output></label>
+        <label class="row">插入空行<input type="checkbox" id="blank" class="switch"></label>
+        <div class="row">格线颜色<div id="colors"></div></div>
+        <details><summary>更多设置</summary>
+          <label class="row" hidden>额外字间距<input type="range" id="articleSpacing" min="0" max="5" step="0.5"><output for="articleSpacing"></output></label>
+          <label class="row" hidden>每行居中<input type="checkbox" id="centerLines" class="switch"></label>
+          <label class="row" id="highlightRow">首组范字加深<input type="checkbox" id="highlight" class="switch"></label>
+          <label class="row" id="spaceRow">词组间空一格<input type="checkbox" id="space" class="switch"></label>
+          <label class="row">字号比例<input type="range" id="scale" min="65" max="115" step="5"><output for="scale"></output></label>
+          <label class="row">上下偏移<input type="range" id="offset" min="-10" max="10"><output for="offset"></output></label>
+          <label class="row">描红颜色<input id="traceColor" type="color"></label>
+        </details>
+      </section>
+      <section class="helpLinks">
+        <a class="text" href="guide.html" target="_blank" rel="noopener">使用与打印指南</a>
+        <a class="text" href="https://github.com/52zi/52zi.github.io/issues/new" target="_blank" rel="noopener noreferrer">意见反馈</a>
+        <a class="text" href="privacy.html" target="_blank" rel="noopener">隐私说明</a>
+      </section>
+    </aside>
+    <article>
+      <div class="bar">
+        <div class="paperinfo"><select id="viewMode" aria-label="预览方式"><option value="scroll">上下滚动</option><option value="paged">左右翻页</option></select><span id="paperSummary"></span></div>
+        <div class="pages"><button id="prev" aria-label="上一页">‹</button><span id="pageNum" aria-live="polite"></span><button id="next" aria-label="下一页">›</button></div>
+        <div class="zoom"><button id="less" aria-label="缩小">−</button><button id="zoom" title="点击适应宽度">100%</button><button id="more" aria-label="放大">+</button></div>
+      </div>
+      <!-- workspace 提供滚动视口，sheet 控制缩放；纸张的物理尺寸由 SVG 决定。 -->
+      <div id="workspace"><div id="sheet"></div></div>
+      <div class="status"><span id="info"></span><span id="tip">点击纸上的拼音可校音</span></div>
+    </article>
+  </main>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <form id="importForm">
+      <h2 id="importTitle">导入表格</h2>
+      <p>Excel (.xlsx) · UTF-8 CSV / TSV · ≤ 2 MB</p>
+      <input type="file" id="importFile" accept=".xlsx,.csv,.tsv" aria-label="导入表格">
+      <div id="importChoices" hidden>
+        <label class="row">工作表<select id="importSheet"></select></label>
+        <label class="row">数据列<select id="importColumn"></select></label>
+        <label class="row">跳过首行<input id="skipHeader" type="checkbox" class="switch"></label>
+        <label class="row">去除重复项<input id="uniqueRows" type="checkbox" class="switch"></label>
+        <label class="row">追加到原文<input id="appendRows" type="checkbox" class="switch"></label>
+        <textarea id="importPreview" readonly aria-label="导入预览"></textarea>
+      </div>
+      <p id="importStatus" role="status"></p>
+      <p>确认后会重新注音。文件仅在本机读取。</p>
+      <div class="actions"><button type="button" id="cancelImport" class="outline">取消</button><button class="primary" type="submit" disabled>确认</button></div>
+    </form>
+  </dialog>
+  <dialog id="marginDialog" aria-labelledby="marginTitle">
+    <form method="dialog" id="marginForm">
+      <div class="heading"><h2 id="marginTitle">页边距</h2><button type="button" class="text" id="resetMargins">重置</button></div>
+      <div class="seg" id="marginPresets" aria-label="边距预设">
+        <button type="button" data-mm="9.5">紧凑 9.5mm</button>
+        <button type="button" data-mm="15">标准 15mm</button>
+        <button type="button" data-mm="20">宽 20mm</button>
+      </div>
+      <label class="row">上边距<input type="range" id="marginTop" min="0" max="30" step="0.5"><output for="marginTop"></output></label>
+      <label class="row">下边距<input type="range" id="marginBottom" min="0" max="30" step="0.5"><output for="marginBottom"></output></label>
+      <label class="row">左边距<input type="range" id="marginLeft" min="0" max="30" step="0.5"><output for="marginLeft"></output></label>
+      <label class="row">右边距<input type="range" id="marginRight" min="0" max="30" step="0.5"><output for="marginRight"></output></label>
+      <p>边距适用于所有字帖，按所选纸张实际尺寸计算。</p>
+      <div class="actions"><button class="outline" type="button" id="cancelMargins">取消</button><button class="primary" type="submit">确认</button></div>
+    </form>
+  </dialog>
+  <dialog id="correct">
+    <form method="dialog">
+      <h2 id="correctTitle">校正读音</h2>
+      <div id="readings"></div>
+      <input id="reading" aria-label="读音" maxlength="12" placeholder="输入带调拼音或 hang2" required>
+      <p>只修改这一次出现的字，编辑原文后重新注音。</p>
+      <div class="actions"><button class="outline" value="cancel" formnovalidate>取消</button><button class="primary" value="save">确定</button></div>
+    </form>
+  </dialog>
+  <dialog id="printDialog" aria-labelledby="printTitle">
+    <form id="printForm">
+      <div class="heading"><h2 id="printTitle">打印 / 保存 PDF</h2><span id="printTotal"></span></div>
+      <p id="printPaper"></p>
+      <label class="row">打印范围<select id="printScope">
+        <option value="all">全部页面</option>
+        <option value="current">当前页</option>
+        <option value="range">指定页码</option>
+      </select></label>
+      <div id="rangeFields" hidden>
+        <label>从第 <input type="number" id="printFrom" min="1" required> 页</label>
+        <label>到第 <input type="number" id="printTo" min="1" required> 页</label>
+      </div>
+      <p id="printHint" role="status"></p>
+      <div class="actions"><button class="outline" id="cancelPrint" type="button">取消</button><button class="primary" type="submit">继续打印</button></div>
+    </form>
+  </dialog>
+  <!-- 屏幕上远处的页可能只有占位框。beforeprint 在此重建所选页面，afterprint 释放。 -->
+  <div id="printout"></div>
+</body>
+</html>

@@ -48,6 +48,12 @@
 - **英文字帖**：輸入 `ABC`，開啟「大小寫成對」即可練習 `Aa Bb Cc`。選[段落](https://52zi.github.io/editor.html?type=paragraph)可調整描紅及空白行數。
 - **數字字帖**：「數字組合」用空格分隔，如 `12 34 56`；「連續書寫」保留輸入順序和換行。
 
+## 課堂工具
+
+- [Excel 批次匯入](https://52zi.github.io/excel.html)：先選姓名或詞組，匯入 2 MB 內的 `.xlsx` 或 UTF-8 CSV、TSV。選取工作表及欄位，可略過標題列、移除重複項目或附加至原文。預覽後確認，拼音會重新計算。
+- [口算](https://52zi.github.io/math.html)：選擇運算和上限，每份 10–200 題。乘除法使用九九表。列印給學生時可關閉答案頁。
+- [拼音練習](https://52zi.github.io/pinyin.html)、[控筆](https://52zi.github.io/pen.html)與[空白練習紙](https://52zi.github.io/blank.html)：選擇音節、線條或格子，調整行距。關閉頁首與頁碼即可只印格線。
+
 ## 列印前檢查
 
 預設為 A4 直向。也可選 A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter 或 Legal。變更紙張或方向後會重新分頁並回到第一頁。

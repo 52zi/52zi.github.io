@@ -13,7 +13,7 @@ def render_guide(path):
     title, links, content = path.read_text(encoding='utf-8').split('\n\n', 2)
     # 网页版自带语言选择器，改用站内相对链接，以便直接从磁盘打开。
     actions = links.split(' · ', 1)[1].replace('https://52zi.github.io/', '').replace('../examples.pdf', 'examples.pdf')
-    content = content.replace('](https://52zi.github.io/editor.html?', '](editor.html?')
+    content = content.replace('](https://52zi.github.io/', '](')
     body = markdown.render(f'{title}\n\n{actions}\n\n{content}')
     hidden = '' if lang == 'zh-CN' else ' hidden'
     return f'<article lang="{lang}"{hidden}>\n{body}</article>'

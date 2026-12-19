@@ -336,6 +336,9 @@ const Layout = (() => {
     const tokens = o.mode === 'han' || o.variant === 'fromHan' ? annotate(source, fixes)
       : Array.from(source, text => ({text}));
     const available = o.paper.width - o.marginLeft - o.marginRight;
+    const math = o.variant === 'math';
+    const gridPaper = o.variant === 'blank' && !['four','lined'].includes(o.blankType);
+    if (gridPaper) o = {...o,grid:o.blankType === 'pinyin' ? 'tian' : o.blankType};
     const copy = o.format === 'copy';
     const follow = copy || o.variant === 'paragraph';
     const article = passage(o.variant) && !copy && o.format !== 'grid' ? articleRows(tokens,o,available) : null;
@@ -346,8 +349,8 @@ const Layout = (() => {
       const n = Math.max(columnRange.min,Math.min(columnRange.max,o.copyCols));
       o = {...o,study:'normal',highlight:true,size:o.copyCols ? Math.min(24,available/n) : o.copySize};
     }
-    const square = !article && (o.mode === 'han' || o.mode === 'num');
-    const pyHeight = square && o.mode === 'han' && (o.showPy || o.study !== 'normal') ? o.size * .42 : 0;
+    const square = !article && (o.mode === 'han' || o.mode === 'num' || gridPaper);
+    const pyHeight = square && (gridPaper ? o.blankType === 'pinyin' : o.mode === 'han' && (o.showPy || o.study !== 'normal')) ? o.size * .42 : 0;
     const cols = Math.floor(available / o.size + 1e-9);
     // 多余宽度在“扣完非对称边距的区域”内均分，而非相对整张纸居中。
     const w = square ? cols * o.size : available;
@@ -356,11 +359,14 @@ const Layout = (() => {
     const labels = [];
     if (o.showHeader && o.showName) labels.push('姓名');
     if (o.showHeader && o.showDate) labels.push('日期');
-    const top = o.marginTop + (title || labels.length ? 14 : 0);
+    const top = o.marginTop + (title || labels.length || (math && o.answers) ? 14 : 0);
     const bottom = o.paper.height - o.marginBottom;
     // pitch 是相邻行顶端的距离。末行下方无需行间距，所以分子补回一次 gap。
     const pitch = (article ? article.height : o.size + pyHeight) + o.gap;
     const perPage = Math.floor((bottom - top - (o.showPageNo ? 6 : 0) + o.gap) / pitch);
+    const base = {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight};
+    if (math) return School.paginate(base);
+    if (o.mode === 'tools') return {...base,pages:[[]]};
     const rows = article ? article.rows : square ? squareRows(o,tokens,cols) : ruledRows(o,source,tokens,w);
     // 小纸横向配合大边距时可能仅能放下一行，此时优先排范字，避免零容量分页。
     const traces = follow ? o.copyTraces : 0;
@@ -376,8 +382,7 @@ const Layout = (() => {
         return Array.from({length:stride},(_,j) => j===0 ? row : j<=traces ? trace : []);
       }));
     }
-    return {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight,pages,
-      columnRange,shortened:stride < 1+traces+blanks};
+    return {...base,pages,columnRange,shortened:stride < 1+traces+blanks};
   }
   return {paginate, syllable, checkedSyllable, width, latin, plainPinyin, parsePinyin};
 })();

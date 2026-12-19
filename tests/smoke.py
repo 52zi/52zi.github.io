@@ -1,5 +1,7 @@
 """离线端到端检查。从仓库根目录运行：python tests/smoke.py。"""
 from pathlib import Path
+from io import BytesIO
+from openpyxl import Workbook
 from struct import unpack
 from xml.etree import ElementTree
 
@@ -47,7 +49,7 @@ def check_preferences(page):
         assert 'Name' in doc[0].get_text()
     for fmt in ['png','svg']:
         page.click('#download')
-        with page.expect_download() as event:
+        with page.expect_download(timeout=15000) as event:
             page.click('#'+fmt)
         data = event.value.path().read_bytes()
         if fmt == 'png':
@@ -74,7 +76,7 @@ def check_practice(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.on('request', lambda r: bundles.append(r.url) if '/vendor/strokes.js' in r.url else None)
     page.goto(Path('index.html').resolve().as_uri())
-    assert page.locator('.practiceLinks a').count() == 6
+    assert page.locator('.practiceLinks:not(.schoolLinks) a').count() == 6
     page.click('.practiceLinks a[href*="type=grades"]')
     sheet = page.locator('#sheet')
     source = page.locator('#source')
@@ -253,6 +255,98 @@ def check_copywork(page):
     page.fill('#source','One.\nTwo.')
     page.fill('#copyTraces','2')
     assert rows.all_text_contents()[:8] == ['One.']*3+['']+['Two.']*3+['']
+    assert not errors, errors
+
+
+def check_school(page):
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
+    page.set_default_timeout(8000)
+    page.goto(Path('index.html').resolve().as_uri())
+    urls = page.locator('.schoolLinks a').evaluate_all('a=>a.map(x=>x.href)')
+    assert len(urls)==5
+    for url,slug in zip(urls,['excel','math','pinyin','pen','blank']):
+        page.goto(url)
+        assert page.get_attribute('[rel=canonical]','href') == f'https://52zi.github.io/{slug}.html'
+        assert page.is_visible('#toolIntro h1') and page.locator('#sheet svg').count()
+    page.goto(urls[0])
+    page.click('[data-variant=names]')
+    original = page.input_value('#source')
+    workbook = Workbook()
+    workbook.active.append(['测试'])
+    roster = workbook.create_sheet('名单')
+    for row in [('序号','姓名'),(1,'王一'),(2,'李宁'),(3,'李宁')]:
+        roster.append(row)
+    stream = BytesIO()
+    workbook.save(stream)
+    page.click('#importBtn')
+    def upload(name,data):
+        page.set_input_files('#importFile',{'name':name,'mimeType':'application/octet-stream','buffer':data})
+    upload('names.xlsx',stream.getvalue())
+    page.select_option('#importSheet','1')
+    page.select_option('#importColumn','1')
+    page.check('#skipHeader')
+    assert page.input_value('#importPreview')=='王一\n李宁\n李宁'
+    page.check('#uniqueRows')
+    assert page.input_value('#source') == original
+    page.click('#importForm [type=submit]')
+    assert page.input_value('#source') == '王一\n李宁'
+    assert page.locator('#sheet g').first.text_content() == '王一'*3
+    page.click('#importBtn')
+    upload('names.csv',b'"A,B",2\r\n"C""D",3')
+    page.check('#appendRows')
+    assert page.input_value('#importPreview') == '王一\n李宁\nA,B\nC"D'
+    upload('long.tsv',b'A'*2001)
+    page.wait_for_selector('#importStatus.warning')
+    assert page.is_disabled('#importForm [type=submit]')
+    page.click('#cancelImport')
+    assert page.input_value('#source')=='王一\n李宁'
+
+    page.goto(urls[1])
+    page.select_option('#operation','+-*/')
+    page.select_option('#mathLimit','100')
+    page.fill('#mathCount','40')
+    def questions():
+        return page.locator('.previewPage').first.locator('g text').all_text_contents()
+    problems = questions()
+    assert len(problems) == 40 and len(set(problems)) == 40
+    page.fill('#mathCols','3')
+    assert questions() == problems
+    answers = page.locator('.previewPage').nth(1).locator('g text').all_text_contents()
+    assert answers[::2] == problems
+    for question,expected in zip(problems,answers[1::2]):
+        a,op,b,_ = question.split()
+        a,b = int(a),int(b)
+        result = {'+':a+b,'−':a-b,'×':a*b,'÷':a/b}[op]
+        assert 0 < result <= 100 and result == int(expected)
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
+        assert len(doc)==2 and '答案' in doc[1].get_text() and '答案' not in doc[0].get_text()
+    page.uncheck('#answers')
+    assert page.inner_text('#pageNum')=='1 / 1' and questions()==problems
+    page.click('#shuffle')
+    assert questions()!=problems
+    page.goto(urls[2])
+    for variant,count in [('initials',23),('finals',24),('whole',16)]:
+        page.click(f'[data-variant={variant}]')
+        assert len(set(page.input_value('#source').split()))==count
+    page.goto(urls[3])
+    assert page.locator('#sheet path[stroke-dasharray]').count()>=5
+    page.select_option('#pattern','loops')
+    assert 'c' in page.locator('#sheet g path[stroke-dasharray]').first.get_attribute('d')
+    page.goto(urls[4])
+    page.uncheck('#showHeader')
+    page.uncheck('#showPageNo')
+    styles = set()
+    for style in ['box','mi','tian','pinyin','four','lined']:
+        page.select_option('#blankType',style)
+        assert not page.locator('#sheet text').count()
+        styles.add(page.locator('#sheet g').first.inner_html())
+    assert len(styles)==6
+    page.set_viewport_size({'width':320,'height':800})
+    for lang in ['zh-CN','zh-TW','en','ja','ko','es','fr','vi']:
+        page.select_option('#language',lang)
+        assert page.evaluate('document.body.scrollWidth <= innerWidth'), lang
     assert not errors, errors
 
 
@@ -511,6 +605,7 @@ if __name__ == '__main__':
             check_paper_sizes(browser.new_page(offline=True,color_scheme='light'))
             check_practice(browser.new_page(offline=True))
             check_copywork(browser.new_page(offline=True))
+            check_school(browser.new_page(offline=True))
         finally:
             browser.close()
-    print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, strokes, names, grades, poems, mobile, languages and themes')
+    print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, strokes, names, grades, poems, copywork, XLSX/CSV, math, pen, pinyin, blank sheets, mobile, languages and themes')

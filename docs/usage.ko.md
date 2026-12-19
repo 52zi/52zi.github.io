@@ -48,6 +48,12 @@
 - **영어:** `ABC`를 입력하고 **대소문자 짝짓기**를 켜면 `Aa Bb Cc`를 연습할 수 있습니다. [문단](https://52zi.github.io/editor.html?type=paragraph)에서 따라 쓸 줄과 빈 줄 수를 따로 정하세요.
 - **숫자:** **숫자 묶음**에서는 `12 34 56`처럼 띄어 쓰세요. **이어 쓰기**는 입력 순서와 줄 바꿈을 유지합니다.
 
+## 교실 도구
+
+- [Excel 가져오기](https://52zi.github.io/excel.html): 이름이나 낱말을 선택한 뒤 2 MB 이하의 `.xlsx` 또는 UTF-8 CSV/TSV 파일을 여세요. 시트와 열을 고르고 첫 행이나 중복을 빼거나 원문에 추가하세요. 미리 본 뒤 확인하면 병음이 다시 생성됩니다.
+- [암산](https://52zi.github.io/math.html): 연산과 최댓값을 정해 10~200문제를 만듭니다. 곱셈과 나눗셈은 구구단 범위입니다. 학생용은 정답지를 끄세요.
+- [병음](https://52zi.github.io/pinyin.html), [선 긋기](https://52zi.github.io/pen.html), [빈 연습지](https://52zi.github.io/blank.html)에서 음절, 선 또는 칸을 고르고 간격을 조절하세요.
+
 ## 인쇄 및 PDF 저장
 
 기본 용지는 A4 세로입니다. A3, A5, B5(176 × 250 mm), 16K(184 × 260 mm), Letter, Legal도 지원합니다. 크기나 방향을 바꾸면 쪽을 다시 나누고 첫 쪽으로 돌아갑니다.

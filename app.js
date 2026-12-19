@@ -29,12 +29,20 @@
     },
     py: {
       syllables:['直接输入','ā á ǎ à ō ó ǒ ò nǐ hǎo lǜ','空格分隔，支持 ni3、lv4 或点击下方韵母。','拼音练习'],
-      fromHan:['汉字转拼音','春天来了，花儿开了。','输入汉字，自动转为带调音节，每音节一行。','拼音练习']
+      fromHan:['汉字转拼音','春天来了，花儿开了。','输入汉字，自动转为带调音节，每音节一行。','拼音练习'],
+      initials:['声母','b p m f d t n l g k h j q x zh ch sh r z c s y w','空格分隔，可删去已掌握的音节或字母。','声母练习'],
+      finals:['韵母','a o e i u ü ai ei ui ao ou iu ie üe er an en in un ün ang eng ing ong','空格分隔，可删去已掌握的音节或字母。','韵母练习'],
+      whole:['整体认读','zhi chi shi ri zi ci si yi wu yu ye yue yuan yin yun ying','空格分隔，可删去已掌握的音节或字母。','整体认读音节']
+    },
+    tools: {
+      math:['口算','','乘除法用九九表，除法无余数。答案在试题之后。','口算练习'],
+      pen:['控笔','','从左侧实线开始，沿虚线练习。','控笔训练'],
+      blank:['空白纸','','选择格线样式，按实际尺寸打印。','空白练习纸']
     }
   };
   // 作用域由选择器区分：fields 跟随当前草稿；pageSettings 跨类型共享。
   // 页眉标题的文字属于草稿，是否显示它则属于页面设置。
-  const fields = [...document.querySelectorAll('#options input,#options select,#copyTools input,#copyTools select,#title')];
+  const fields = [...document.querySelectorAll(':is(#options,#copyTools,#schoolTools) :is(input,select),#title')];
   const pageChecks = [...document.querySelectorAll('#pageSettings input[type=checkbox]')];
   const marginSliders = [...document.querySelectorAll('#marginForm input[type=range]')];
   const defaultMargin = 15;
@@ -111,7 +119,8 @@
     const square = mode === 'han' || mode === 'num';
     return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',
       showPy:variant !== 'names',tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
-      gap:square ? 3 : 6,blank:false,font:'kai',scale:100,traceColor:'#e99791',
+      gap:square || mode === 'tools' ? 3 : 6,blank:false,font:'kai',scale:100,traceColor:variant === 'pen' ? '#54786e' : '#e99791',
+      operation:'+-',mathLimit:'20',mathCount:50,mathCols:4,answers:true,pattern:'mixed',blankType:'tian',
       copyCols:0,copySize:12,copyStyle:'model',copyFirst:5,copyInk:'#222e2a',copyOpacity:40,
       copyTraces:variant === 'paragraph' ? 0 : 1,copyBlanks:1,
       format:'reading',articleSize:22,articleSpacing:0,centerLines:variant === 'poems',pyColor:'#b84032',
@@ -165,6 +174,7 @@
     $('preset').hidden = !choices.length;
     $('preset').replaceChildren(...choices.map(([label],i) => new Option(label,i,false,i === presets[variant])));
     $('variants').classList.toggle('hanVariants',mode === 'han');
+    $('variants').classList.toggle('pyVariants',mode === 'py');
     buttons($('variants'),Object.entries(modes[mode]).map(([k,v])=>[k,t(v[0])]),'variant',v => switchTo(mode,v));
     activate('variant',variant);
   }
@@ -174,12 +184,23 @@
    */
   function sync(keepPinyin = false) {
     if (!o.customTitle) o.title = titleFor(o);
+    const tools = mode === 'tools';
+    const math = variant === 'math';
+    if (math && !o.problems) o.problems = School.generate(o);
+    $('schoolTools').hidden = !tools;
+    $('mathTools').hidden = !math;
+    $('penTools').hidden = variant !== 'pen';
+    $('blankTools').hidden = variant !== 'blank';
+    const intro = $('toolIntro');
+    if (intro) intro.hidden = intro.dataset.start === 'words' ? tools : intro.dataset.start === 'initials' ? mode !== 'py' : intro.dataset.start !== variant;
+    $('textInput').hidden = $('sample').hidden = $('importBtn').hidden = tools;
+    document.querySelector('#options details').hidden = tools && variant !== 'pen';
     for (const el of fields) {
       if (el.type === 'checkbox') el.checked = o[el.id];
       else el.value = o[el.id];
       if (el.type === 'range') {
         const suffix = {trace:t(' 次'),nameRows:'',scale:'%',offset:'%',articleSize:' pt',copyOpacity:'%',
-          copyCols:'',copyFirst:'',copyTraces:'',copyBlanks:''}[el.id] ?? ' mm';
+          mathCount:'',mathCols:'',copyCols:'',copyFirst:'',copyTraces:'',copyBlanks:''}[el.id] ?? ' mm';
         el.nextElementSibling.value = el.value + suffix;
       }
     }
@@ -194,7 +215,7 @@
     $('copyTools').hidden = !follow;
     $('copyHan').hidden = !copy;
     $('copyFirst').closest('.row').hidden = o.copyStyle !== 'first';
-    $('blank').closest('.row').hidden = follow;
+    $('blank').closest('.row').hidden = follow || tools;
     $('copyInk').closest('.row').hidden = $('copyOpacity').closest('.row').hidden = !copy;
     $('articleTools').hidden = !article;
     $('pinyinEditor').hidden = !han && variant !== 'fromHan';
@@ -202,22 +223,23 @@
     $('articleSizeRow').hidden = $('pyColorRow').hidden = !reading;
     for (const id of ['articleSpacing','centerLines']) $(id).closest('.row').hidden = !reading;
     for (const id of ['colors','scale','offset']) $(id).closest('.row').hidden = reading;
+    if (tools) $('scale').closest('.row').hidden = $('offset').closest('.row').hidden = true;
     $('size').closest('.row').hidden = $('traceColor').closest('.row').hidden = reading || copy;
-    $('highlightRow').hidden = reading || strokes || copy;
+    $('highlightRow').hidden = reading || strokes || copy || tools;
     $('gridRow').hidden = !square;
     $('studyRow').hidden = !han || reading || strokes || copy;
     $('fontRow').hidden = !han || strokes || (reading && o.format === 'pinyin');
     $('pyRow').hidden = !han || reading || (!copy && o.study !== 'normal');
     $('toneRow').hidden = !reading && mode !== 'py' && !(han && (copy ? o.showPy : o.study === 'dictate' || o.study === 'normal' && o.showPy));
     $('pairRow').hidden = variant !== 'letters';
-    $('traceRow').hidden = article || strokes || ['paragraph','sequence'].includes(variant);
+    $('traceRow').hidden = article || strokes || tools || ['paragraph','sequence'].includes(variant);
     $('nameRowsRow').hidden = variant !== 'names';
     $('traceRow').firstChild.textContent = t(o.study === 'dictate' ? '重复次数' : '描红次数');
     $('spaceRow').hidden = !square || $('traceRow').hidden;
     $('spaceRow').firstChild.textContent = t(['single','digits'].includes(variant) ? '隔一格练写' : '组间空一格');
     $('highlightRow').firstChild.textContent = t($('traceRow').hidden ? '范字加深' : '首组范字加深');
-    $('tones').hidden = variant !== 'syllables';
-    $('sizeLabel').textContent = t(square ? '格子大小' : '行高');
+    $('tones').hidden = mode !== 'py' || variant === 'fromHan';
+    $('sizeLabel').textContent = t(square || (variant === 'blank' && !['four','lined'].includes(o.blankType)) ? '格子大小' : '行高');
     activate('grid',o.grid);
     activate('color',o.color);
     update(keepPinyin);
@@ -229,6 +251,11 @@
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
+    if (variant === 'math') {
+      $('mathCols').max = Math.min(5,Math.floor(model.w/36));
+      $('mathCols').value = model.cols;
+      $('mathCols').nextElementSibling.value = model.cols;
+    }
     strokeStatus();
     $('paperWarning').hidden = !model.shortened || !$('copyTools').hidden;
     $('copyWarning').hidden = !model.shortened;
@@ -242,10 +269,12 @@
     if (!keepPinyin && !$('pinyinEditor').hidden && document.activeElement !== $('plainText')) {
       refreshPinyin();
     }
-    const layout = model.article ? t(o.format === 'reading' ? '整篇注音' : '纯拼音') + ' · '
+    const layout = mode === 'tools' && !model.square ? (variant === 'math' ? t('{n} 列 × ',{n:model.cols}) : t(modes[mode][variant][0])+' · ')
+      : model.article ? t(o.format === 'reading' ? '整篇注音' : '纯拼音') + ' · '
       : model.square ? t('{n} 列 × ',{n:model.cols}) : t('四线三格') + ' · ';
     $('info').textContent = layout + t('{n} 行 / 页',{n:model.perPage});
-    $('tip').textContent = t(model.article || (model.pyHeight && model.o.study !== 'writePy') ? '点击纸上的拼音可校音' : '仅在本机处理');
+    $('tip').textContent = variant === 'math' && o.answers ? t('答案从第 {n} 页开始',{n:model.questionPages+1}) :
+      t(model.article || (mode === 'han' && model.pyHeight && model.o.study !== 'writePy') ? '点击纸上的拼音可校音' : '仅在本机处理');
     preview();
   }
   function refreshPinyin() {
@@ -296,7 +325,7 @@
   function repaint() {
     // 仅替换外观属性，保留按列数计算的实际格宽及抄写专用的练习方式。
     const {color,grid,font,highlight,pyColor,traceColor,copyInk} = o;
-    model = {...model,o:{...model.o,color,grid,font,pyColor,traceColor,copyInk,
+    model = {...model,o:{...model.o,color,grid:variant === 'blank' ? model.o.grid : grid,font,pyColor,traceColor,copyInk,
       highlight:o.format === 'copy' || highlight}};
     if (paintFrame) return;
     paintFrame = requestAnimationFrame(() => {
@@ -425,6 +454,13 @@
     input.focus();edit();
   });
   $('source').oninput = edit;
+  TableImport.init($('source'),edit);
+  $('shuffle').onclick = () => {
+    o.problems = School.generate(o);
+    page = 0;
+    alignScroll(0);
+    update();
+  };
   $('sample').onclick = () => { $('source').value = sampleFor(variant);edit(); };
   $('clear').onclick = () => { $('source').value = '';edit();$('source').focus(); };
   $('reset').onclick = () => {
@@ -467,6 +503,11 @@
     if (el.id === 'title') o.customTitle = true;
     if (el.id === 'copySize') o.copyCols = 0;
     o[el.id] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? el.valueAsNumber : el.value;
+    if (['operation','mathLimit','mathCount'].includes(el.id)) {
+      o.problems = null;
+      page = 0;
+      alignScroll(0);
+    }
     if (['pyColor','traceColor','highlight','font','copyInk'].includes(el.id)) repaint();
     else sync();
   };
@@ -625,10 +666,11 @@
   });
   // 先渲染默认页；等 Andika 的基础和扩展字符子集都可用后，按实际字宽再次排版。
   // 首页只传预设类型。只从已知选项中匹配，不将练习原文附在网址上。
-  const requested = new URLSearchParams(location.search).get('type');
+  const requested = new URLSearchParams(location.search).get('type') || $('toolIntro')?.dataset.start;
   const initialMode = Object.keys(modes).find(key => Object.hasOwn(modes[key],requested));
   if (requested === 'copy') switchTo('han','article','copy');
   else if (initialMode) switchTo(initialMode,requested);
   else switchTo('han');
+  if (new URLSearchParams(location.search).get('import') === '1' && mode !== 'tools') $('importBtn').click();
   Promise.all([document.fonts.load('16px Andika','a'),document.fonts.load('16px Andika','ǜ')]).then(() => update());
 })();

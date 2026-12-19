@@ -9,19 +9,22 @@
   <meta name="description" content="输入生字、姓名或整篇课文，自动注音，逐字校正多音字。生成中英文抄写纸、田字格笔顺描红、姓名字帖、小学词语练习和古诗默写卷。免登录，免费打印无水印 PDF。">
   <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印,笔顺描红,姓名字帖,小学词语练习,古诗默写">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=copy1">
+  <link rel="stylesheet" href="style.css?v=school1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
   <script defer src="editor-messages.js?v=copy1"></script>
+  <script defer src="school-messages.js?v=school1"></script>
   <script defer src="interface.js?v=practice1"></script>
   <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
   <script defer src="practice.js?v=practice1"></script>
-  <script defer src="layout.js?v=copy1"></script>
-  <script defer src="paper.js?v=copy1"></script>
-  <script defer src="app.js?v=copy1"></script>
+  <script defer src="import.js?v=school1"></script>
+  <script defer src="school.js?v=school1"></script>
+  <script defer src="layout.js?v=school1"></script>
+  <script defer src="paper.js?v=school1"></script>
+  <script defer src="app.js?v=school1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -34,6 +37,7 @@
       <button data-mode="en">英文字帖</button>
       <button data-mode="num">数字字帖</button>
       <button data-mode="py">拼音字帖</button>
+      <button data-mode="tools">练习纸</button>
     </nav>
     <div class="preferences" role="group" aria-label="语言与外观"></div>
     <div class="actions">
@@ -46,12 +50,25 @@
   </header>
   <main>
     <aside>
+      <!-- TOOL_INTRO -->
       <section>
-        <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M14 5H4v15h15V10M9 15l1-4 9-9 3 3-9 9z"/></svg>练习内容</h2><button class="text" id="sample">填入示例</button></div>
+        <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M14 5H4v15h15V10M9 15l1-4 9-9 3 3-9 9z"/></svg>练习内容</h2><button class="text" id="importBtn">导入表格</button><button class="text" id="sample">填入示例</button></div>
         <!-- 子类型由 app.js 的 modes 生成。切换子类型时同时恢复原文、设置与校音记录。 -->
         <div id="variants" class="seg" aria-label="内容排版"></div>
         <select id="preset" aria-label="选择练习素材" hidden></select>
-        <div class="editor">
+        <div id="schoolTools" hidden>
+          <div id="mathTools">
+            <label class="row">运算<select id="operation"><option value="+-">＋ −</option><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option><option value="*/">× ÷</option><option value="+-*/">＋ − × ÷</option></select></label>
+            <label class="row">数值上限<select id="mathLimit"><option>10</option><option>20</option><option>50</option><option>100</option></select></label>
+            <label class="row">题目数量<input type="range" id="mathCount" min="10" max="200" step="10"><output for="mathCount"></output></label>
+            <label class="row">每行题数<input type="range" id="mathCols" min="1" max="5"><output for="mathCols"></output></label>
+            <label class="row">附答案页<input type="checkbox" class="switch" id="answers"></label>
+            <button class="outline" id="shuffle">换一组题</button>
+          </div>
+          <label class="row" id="penTools">线条样式<select id="pattern"><option value="mixed">综合练习</option><option value="line">横线</option><option value="vertical">竖线</option><option value="zigzag">折线</option><option value="wave">波浪线</option><option value="loops">连环线</option></select></label>
+          <label class="row" id="blankTools">纸张样式<select id="blankType"><option value="tian">田字格</option><option value="mi">米字格</option><option value="box">方格</option><option value="pinyin">拼音田字格</option><option value="four">四线三格</option><option value="lined">横线纸</option></select></label>
+        </div>
+        <div class="editor" id="textInput">
           <textarea id="source" maxlength="2000" aria-label="练习内容" spellcheck="false" placeholder="输入练习内容，留空生成空白练习纸"></textarea>
           <div class="between"><span id="count"></span><button id="clear">清空</button></div>
         </div>
@@ -168,6 +185,24 @@
       <div class="status"><span id="info"></span><span id="tip">点击纸上的拼音可校音</span></div>
     </article>
   </main>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <form id="importForm">
+      <h2 id="importTitle">导入表格</h2>
+      <p>Excel (.xlsx) · UTF-8 CSV / TSV · ≤ 2 MB</p>
+      <input type="file" id="importFile" accept=".xlsx,.csv,.tsv" aria-label="导入表格">
+      <div id="importChoices" hidden>
+        <label class="row">工作表<select id="importSheet"></select></label>
+        <label class="row">数据列<select id="importColumn"></select></label>
+        <label class="row">跳过首行<input id="skipHeader" type="checkbox" class="switch"></label>
+        <label class="row">去除重复项<input id="uniqueRows" type="checkbox" class="switch"></label>
+        <label class="row">追加到原文<input id="appendRows" type="checkbox" class="switch"></label>
+        <textarea id="importPreview" readonly aria-label="导入预览"></textarea>
+      </div>
+      <p id="importStatus" role="status"></p>
+      <p>确认后会重新注音。文件仅在本机读取。</p>
+      <div class="actions"><button type="button" id="cancelImport" class="outline">取消</button><button class="primary" type="submit" disabled>确认</button></div>
+    </form>
+  </dialog>
   <dialog id="marginDialog" aria-labelledby="marginTitle">
     <form method="dialog" id="marginForm">
       <div class="heading"><h2 id="marginTitle">页边距</h2><button type="button" class="text" id="resetMargins">重置</button></div>
