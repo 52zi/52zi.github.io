@@ -136,6 +136,8 @@ function createDictionary() {
       const outline = strokes.map(d=>`<path d="${d}"/>`).join('');
       const body = part ? [[256,450],[0,-62],[512,-62]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.5)">${outline}</g>`).join('') : outline;
       if (part) $('orderHint').textContent = `${t('部件组合示意')} · ${part} × 3`;
+      // 字典与轮廓库的笔画划分可能不同，保留完整轮廓，不截断或拼凑笔画。
+      else if (strokes.length !== n) $('orderHint').textContent = t('字典标注 {n} 笔，本字形演示 {m} 笔。',{n,m:strokes.length});
       $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${c}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)" fill="#183b34">${body}</g></svg>`;
     } else if (code && code.length === n) {
       if (ids) compose(ids);
