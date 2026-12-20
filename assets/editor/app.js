@@ -506,10 +506,23 @@
     $('lessonResult').textContent = result;
     $('lessonApply').disabled = tooLong || !added || result === draft.source;
   }
+  const volume = $('lessonBook');
+  function renderVolumes() {
+    const current = volume.value || 'first';
+    volume.replaceChildren();
+    // 保留原有一年级数据键，按年级、学期排列。
+    [...'一二三四五六'].forEach((grade,i) => {
+      volume.add(new Option(t('{n}年级上册',{n:i+1}),i ? grade+'上' : 'first'));
+      volume.add(new Option(t('{n}年级下册',{n:i+1}),i ? grade+'下' : 'second'));
+    });
+    volume.value = current;
+  }
+  renderVolumes();
   function renderLessons() {
     const kind = $('lessonKind').value, custom = kind === 'custom';
     $('lessonText').hidden = !custom;
-    const book = Schoolbook.books[kind], unit = $('lessonUnit');
+    const book = kind === 'old' && Schoolbook.books[volume.value], unit = $('lessonUnit');
+    volume.hidden = !book;
     unit.hidden = !book;
     if (book) {
       const units = new Set(book.map(row=>row[0]));
@@ -535,7 +548,7 @@
     renderLessons();
     lessonDialog.showModal();
   };
-  $('lessonKind').onchange = $('lessonText').oninput = renderLessons;
+  volume.onchange = $('lessonKind').onchange = $('lessonText').oninput = renderLessons;
   // 单元只过滤可见项，保留同册其他单元已选的课文。
   $('lessonUnit').onchange = e => {
     const unit = e.target.value;
@@ -765,6 +778,15 @@
   });
   // 只更新默认页眉和界面。保留每份原文、手工标题、校音、页码和未提交的拼音输入。
   document.addEventListener('moge-language',() => {
+    renderVolumes();
+    if (lessonDialog.open) {
+      const checked = [...list.querySelectorAll('input')].map(el=>el.checked);
+      const unit = $('lessonUnit').value;
+      renderLessons();
+      list.querySelectorAll('input').forEach((el,i)=>el.checked = checked[i]);
+      $('lessonUnit').value = unit;
+      $('lessonUnit').dispatchEvent(new Event('change'));
+    }
     for (const {options} of drafts.values()) {
       if (!options.customTitle) options.title = titleFor(options);
     }

@@ -1,8 +1,11 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
   '综合生字帖':['綜合生字帖','Combined worksheet','総合漢字練習','종합 한자 연습','Ficha combinada','Fiche complète','Phiếu tổng hợp'],
-  '统编一年级上册（旧版）':['統編一年級上冊（舊版）','Tongbian grade 1 · I (old)','統編 1年上（旧版）','통편 1학년 상 (구판)','Tongbian 1.º · I (anterior)','Tongbian 1 · I (ancienne éd.)','Thống biên lớp 1 · I (cũ)'],
-  '统编一年级下册（旧版）':['統編一年級下冊（舊版）','Tongbian grade 1 · II (old)','統編 1年下（旧版）','통편 1학년 하 (구판)','Tongbian 1.º · II (anterior)','Tongbian 1 · II (ancienne éd.)','Thống biên lớp 1 · II (cũ)'],
+  '新版或其他教材（粘贴生字）':['新版或其他教材（貼上生字）','New or other edition (paste list)','新版・その他（貼り付け）','신판 등 (붙여넣기)','Otra edición (pegar lista)','Autre édition (coller)','Bản mới hoặc khác (dán)'],
+  '统编语文（旧版）':['統編語文（舊版）','Tongbian (old edition)','統編国語（旧版）','통편 국어 (구판)','Tongbian (ed. anterior)','Tongbian (ancienne éd.)','Thống biên (bản cũ)'],
+  '年级与册次':['年級與冊次','Grade and volume','学年と巻','학년과 권','Curso y tomo','Classe et tome','Lớp và tập'],
+  '{n}年级上册':['{n}年級上冊','Grade {n} · I','{n}年上','{n}학년 상','{n}.º · I','Classe {n} · I','Lớp {n} · I'],
+  '{n}年级下册':['{n}年級下冊','Grade {n} · II','{n}年下','{n}학년 하','{n}.º · II','Classe {n} · II','Lớp {n} · II'],
   '单元':['單元','Unit','単元','단원','Unidad','Unité','Chủ đề'],
   '全部单元':['全部單元','All units','全単元','전체 단원','Todas las unidades','Toutes les unités','Mọi chủ đề'],
   '第 {n} 单元':['第 {n} 單元','Unit {n}','第{n}単元','{n}단원','Unidad {n}','Unité {n}','Chủ đề {n}'],

@@ -36,7 +36,7 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 
 ## Luyện tiếng Trung
 
-- Trong Chữ mới, chọn chủ đề lớp 1 bộ Thống biên bản cũ (100 và 200 chữ). Hãy kiểm tra phiên bản. Phiếu tổng hợp có thứ tự nét và ví dụ tự soạn; ô trống dành cho chữ thiếu ví dụ hoặc có cách đọc khác.
+- Trong Chữ mới, chọn tập sách Thống biên bản cũ lớp 1–6. Các bài đã chọn được giữ khi đổi chủ đề nhưng bị xóa khi đổi tập. Với bản mới hoặc sách khác, dán mỗi bài một dòng. Phiếu tổng hợp có thứ tự nét và ví dụ tự soạn nếu cách đọc khớp.
 
 - [Chữ mới](https://moge.i-dz.com/editor.html?type=lessons): Dán mỗi bài một dòng không kèm tiêu đề hoặc chọn danh sách từ hay thơ. Mỗi chữ chỉ giữ lần đầu xuất hiện. Thêm hoặc thay văn bản rồi kiểm tra lại pinyin. Có thể lặp hàng để điền đầy trang cuối mà không đổi bản gốc.
 

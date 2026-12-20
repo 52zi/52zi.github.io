@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/editor/style.css?v=lessons1">
   <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="assets/i18n/editor-messages.js?v=book1"></script>
+  <script defer src="assets/i18n/editor-messages.js?v=books12"></script>
   <script defer src="assets/i18n/school-messages.js?v=school1"></script>
   <script defer src="assets/i18n/player-messages.js?v=1"></script>
   <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
@@ -26,10 +26,11 @@
   <script defer src="assets/shared/stroke-player.js?v=1"></script>
   <script defer src="assets/editor/import.js?v=school1"></script>
   <script defer src="assets/editor/school.js?v=school1"></script>
-  <script defer src="assets/editor/schoolbook.js?v=book1"></script>
+  <script defer src="assets/editor/writing-lists.js?v=books12"></script>
+  <script defer src="assets/editor/schoolbook.js?v=books12"></script>
   <script defer src="assets/editor/layout.js?v=book1"></script>
   <script defer src="assets/editor/paper.js?v=book1"></script>
-  <script defer src="assets/editor/app.js?v=book1"></script>
+  <script defer src="assets/editor/app.js?v=books12"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -200,12 +201,12 @@
   <dialog id="lessonDialog" aria-labelledby="lessonTitle">
     <h2 id="lessonTitle">多课选字</h2>
     <select id="lessonKind" aria-label="选择练习素材">
-      <option value="custom">教材生字表（每行一课）</option>
-      <option value="first">统编一年级上册（旧版）</option>
-      <option value="second">统编一年级下册（旧版）</option>
+      <option value="custom">新版或其他教材（粘贴生字）</option>
+      <option value="old">统编语文（旧版）</option>
       <option value="grades">自编词表</option>
       <option value="poems">古诗</option>
     </select>
+    <select id="lessonBook" aria-label="年级与册次" hidden></select>
     <select id="lessonUnit" aria-label="单元" hidden></select>
     <textarea id="lessonText" class="editor" maxlength="10000" placeholder="春 风 花 草&#10;花 鸟 月 光" aria-label="教材生字表（每行一课）"></textarea>
     <label class="row">全选<input type="checkbox" id="lessonAll"></label>

@@ -36,7 +36,7 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 
 ## Exercices de chinois
 
-- Dans Nouveaux caractères, choisissez une unité de Tongbian de première année (ancienne édition, 100 et 200 caractères). Vérifiez votre édition. La fiche complète ajoute les traits et des exemples originaux, avec un espace vide si aucun exemple ne correspond à la lecture.
+- Dans Nouveaux caractères, choisissez un tome de Tongbian (ancienne édition, classes 1 à 6). La sélection reste active entre unités mais s’efface au changement de tome. Pour les autres éditions, collez une leçon par ligne. La fiche complète affiche les traits et des exemples originaux si la lecture correspond.
 
 - [Nouveaux caractères](https://moge.i-dz.com/editor.html?type=lessons) : collez une leçon par ligne sans titre ou choisissez des listes ou des poèmes. Seule la première occurrence est retenue. Ajoutez ou remplacez le texte et vérifiez le pinyin. Répétez les lignes pour remplir la dernière page sans modifier le texte.
 
