@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学习工坊 · 墨格字帖</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="learn.css">
+  <script defer src="vendor/pinyin-pro.js"></script>
+  <script defer src="practice.js?v=strokes2"></script>
+  <script defer src="school.js"></script>
+  <script defer src="vendor/unihan.js"></script>
+  <script defer src="dictionary.js"></script>
+  <script defer src="learn.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
+    <a href="editor.html">字帖编辑器 ↗</a>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="学习工坊">
+      <a href="#dictionary">汉字字典</a><a href="#review">复习本</a><a href="#vertical">小学数学</a>
+      <a href="#cards">识字卡片</a><a href="#essay">写作与书法</a><a href="#schedule">学习表格</a>
+    </nav>
+    <p id="warning" role="status"></p>
+    <section id="lookupView" hidden>
+      <form id="search"><input aria-label="查询汉字" placeholder="输入一个汉字" maxlength="2" required><button class="primary">查字</button></form>
+      <p id="error" role="alert"></p>
+      <div class="entry">
+        <div id="glyph"></div>
+        <div>
+          <h1 id="sound"></h1><p id="facts"></p><p id="meaning" lang="en"></p>
+          <div class="actions"><button id="play" class="primary">播放笔顺</button><button id="step">下一笔</button><span id="progress"></span></div>
+          <div class="actions"><button id="mistakes"></button><button id="stars"></button><button id="practice">练写此字</button></div>
+        </div>
+      </div>
+      <div class="actions"><h2>部首查字</h2><select id="radical" aria-label="部首"></select><select id="count" aria-label="总笔画"></select><span id="total"></span></div>
+      <div id="matches" class="characters"></div><button id="more">显示更多</button>
+      <p class="muted">部首按 Unicode 康熙部首归类 · 英文释义来自 <a href="vendor/unihan.LICENSE">Unihan 17.0</a> · 笔顺以当地教材为准</p>
+    </section>
+    <section id="reviewView" hidden><h1>复习本</h1>
+      <p class="muted">本机保存错字、收藏和最近 50 个查过的字。</p><div id="lists"></div>
+    </section>
+    <section id="work" hidden>
+      <aside>
+        <h1>学习工坊</h1><label>练习类型<select id="kind"></select></label>
+        <div id="settings"></div>
+        <div class="actions"><button class="primary" id="print">打印 / PDF</button><span id="pages" role="status"></span></div>
+        <p id="issue" role="alert"></p>
+      </aside>
+      <div id="desk"><div id="preview"></div></div>
+    </section>
+  </main>
+</body>
+</html>

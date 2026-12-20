@@ -33,27 +33,56 @@ const Practice = (() => {
     return grades.map((words,i) => [t('小学{n}年级',{n:Math.floor(i/2)+1}) + ` · ${i%2 ? 'B' : 'A'} · ${words.split(' ')[0]}`,words]);
   }
 
-  // 整包按需加载以支持 file://，请求路径不包含任何用户输入。
-  let paths = null, pending = null;
-  async function load() {
+  // 默认范字直接加载；其余字按码点分片。URL 只含固定十六进制编号，支持 file://。
+  let paths = null, commonPending = null;
+  const loaded = new Set(), pending = new Map();
+  const shard = char => (char.codePointAt(0) & 255).toString(16).padStart(2,'0');
+  const chars = text => [...new Set([...text].filter(c => /\p{Script=Han}/u.test(c)))];
+  function ready(text) {
+    return !!paths && chars(text).every(c => Object.hasOwn(paths,c) || loaded.has(shard(c)));
+  }
+  async function scriptData(src, read) {
     const script = document.createElement('script');
     try {
       await new Promise((resolve,reject) => {
         script.onload = resolve;
         script.onerror = reject;
-        script.src = 'vendor/strokes.js?v=2.0.1';
+        script.src = src;
         document.head.append(script);
       });
-      const binary = atob(window.mogeStrokeBundle);
-      const bytes = new Uint8Array(binary.length);
-      for (let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      paths = await new Response(stream).json();
+      return await read();
     } finally {
       script.remove();
-      delete window.mogeStrokeBundle;
-      pending = null;
     }
   }
-  return {choices, get paths() {return paths;}, load:() => pending ||= load()};
+  async function loadShard(key) {
+    try {
+      await scriptData(`vendor/strokes/${key}.js?v=2.0.1-split1`,async () => {
+        const binary = atob(window.mogeStrokeChunks[key]);
+        const bytes = Uint8Array.from(binary,c => c.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        Object.assign(paths,await new Response(stream).json());
+        loaded.add(key);
+      });
+    } finally {
+      delete window.mogeStrokeChunks?.[key];
+      pending.delete(key);
+    }
+  }
+  async function load(text = '山水木火田日月人') {
+    if (!paths) {
+      await (commonPending ||= scriptData('vendor/strokes.js?v=2.0.1-split1',() => {
+        if (!window.mogeStrokeCommon) throw new Error('Missing stroke data');
+        paths = window.mogeStrokeCommon;
+        delete window.mogeStrokeCommon;
+      }).finally(() => { commonPending = null; }));
+    }
+    // 同片并发请求共用 Promise；成功片常驻，失败片移除 pending 后可重试。
+    await Promise.all([...new Set(chars(text).filter(c => !Object.hasOwn(paths,c)).map(shard))]
+      .filter(key => !loaded.has(key)).map(key => {
+        if (!pending.has(key)) pending.set(key,loadShard(key));
+        return pending.get(key);
+      }));
+  }
+  return {choices, get paths() {return paths;}, load, ready};
 })();

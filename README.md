@@ -14,6 +14,12 @@
 
 ## 课堂工具
 
+[打开学习工坊](learn.html) · [汉字字典](learn.html#dictionary) · [复习本](learn.html#review)。字典支持按部首和笔画筛选、逐笔播放和单步查看。错字、收藏、最近 50 个查过的字仅保存在当前浏览器，可直接转成卡片或书法字帖。
+
+工坊提供 11 个 A4 打印模板：加减乘竖式、凑十法、九九乘法表、识字卡片、汉英对照卡片、作文纸、古诗竖排、书法字帖、班级课程表、学习计划表和每日打卡表。汉英卡片每行输入一组，如 `月亮 moon`。打印选 A4、无边距、100% 缩放，关闭浏览器页眉页脚。
+
+字典收录 Unicode 基本区 20,992 字，部首按康熙部首归类，笔顺与英文释义仅部分字可用。数据来自 [Unihan 17.0](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip)（[Unicode License v3](vendor/unihan.LICENSE)），可用 `python tools/build_unihan.py` 联网重新生成。离线使用时请保留整个 `vendor` 目录。
+
 | 页面 | 用法 |
 |---|---|
 | [Excel 批量导入](https://52zi.github.io/excel.html) | 选择「姓名」「词组」等练习后导入 `.xlsx`、UTF-8 CSV 或 TSV（≤ 2 MB）。可选表、选列、跳过首行、去重、追加并预览。每条占一行。超出当前输入上限请分批处理，旧版 `.xls` 请先另存为 `.xlsx`。 |
@@ -50,7 +56,7 @@
 | [分年级词表](https://52zi.github.io/editor.html?type=grades) | 小学一至六年级各两组，共 96 个自编练习词，可编辑，不对应特定教材。 |
 | [古诗注音和默写](https://52zi.github.io/editor.html?type=poems) | 12 首古诗可切换整篇注音、纯拼音、格子练写和逐行抄写。每首诗、每组词表各自暂存修改和校音。 |
 
-首次打开笔顺时加载约 12.7 MB 的本地数据包，使用浏览器的 `DecompressionStream` 解压。请保留完整的 `vendor` 目录。加载失败时可重试或使用普通范字。字形和笔顺可能与当地教材不同，请按教学需要核对。
+默认八字的笔顺数据约 7 KB，其他字按需加载分片，使用浏览器的 `DecompressionStream` 解压。请保留完整的 `vendor` 目录。加载失败时可重试或使用普通范字。字形和笔顺可能与当地教材不同，请按教学需要核对。
 
 ## 页面设置
 
@@ -106,7 +112,7 @@
 
 [设计调研](ANALYSIS.md) 记录了参考的公开站点、开源项目和实现差异。随项目分发的拼音库和字体分别按下列原许可使用。古诗选自唐宋作品，题目和作者见 [practice.js](practice.js)。
 
-[笔顺数据](vendor/strokes.js) 来自 [hanzi-writer-data 2.0.1](https://github.com/chanind/hanzi-writer-data)，源自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 与文鼎字体（© 1999 Arphic Technology Co., Ltd.）。2026-12-19 仅提取有序笔画轮廓并合并压缩，坐标不变。该数据按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。再分发须保留原许可和修改声明。运行 `python docs/build_strokes.py` 可下载、校验并重新生成数据，也可在命令后指定本地 npm `.tgz` 包。
+[笔顺数据](vendor/strokes.js) 来自 [hanzi-writer-data 2.0.1](https://github.com/chanind/hanzi-writer-data)，源自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 与文鼎字体（© 1999 Arphic Technology Co., Ltd.）。2026-12-19 仅提取有序笔画轮廓，默认八字独立加载，其余按码点拆为 [256 个压缩分片](vendor/strokes)，坐标与笔顺不变。该数据按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。再分发须保留原许可和修改声明。运行 `python docs/build_strokes.py` 可下载、校验并重新生成数据，也可在命令后指定本地 npm `.tgz` 包。发布及离线复制时须包含整个 `vendor/strokes/` 目录。
 
 ## 修改与检查
 

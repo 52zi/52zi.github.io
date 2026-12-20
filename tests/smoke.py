@@ -4,6 +4,8 @@ from io import BytesIO
 from openpyxl import Workbook
 from struct import unpack
 from xml.etree import ElementTree
+import os
+import sys
 
 import fitz
 from playwright.sync_api import sync_playwright
@@ -76,7 +78,7 @@ def check_practice(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.on('request', lambda r: bundles.append(r.url) if '/vendor/strokes.js' in r.url else None)
     page.goto(Path('index.html').resolve().as_uri())
-    assert page.locator('.practiceLinks:not(.schoolLinks) a').count() == 6
+    assert page.locator('.practiceLinks').first.locator('a').count() == 6
     page.click('.practiceLinks a[href*="type=grades"]')
     sheet = page.locator('#sheet')
     source = page.locator('#source')
@@ -137,6 +139,7 @@ def check_practice(page):
     assert source.input_value() == '王行' and page.is_enabled('#print')
     page.click('[data-variant=strokes]')
     source.fill('木𠀀')
+    page.wait_for_function('Practice.ready("木𠀀")')
     assert '𠀀' in page.inner_text('#strokeStatus') and '𠀀' in sheet.text_content()
     source.fill('木')
     assert not page.inner_text('#strokeStatus')
@@ -157,6 +160,7 @@ def check_practice(page):
             assert any(image.pixel(x,y)[:3] == (233,151,145)
                        for y in range(440,630,2) for x in range(400,590,2))
     source.fill('木'*7 + '想')
+    page.wait_for_function('Practice.ready("木想")')
     assert page.inner_text('#pageNum') == '1 / 2'
     with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
         assert len(doc) == 2 and all('xiǎng' in p.get_text() for p in doc)
@@ -598,14 +602,20 @@ def check(page):
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get('PLAYWRIGHT_EXECUTABLE') or None)
         try:
-            check(browser.new_page(offline=True))
-            check_preferences(browser.new_page(offline=True,color_scheme='dark'))
-            check_paper_sizes(browser.new_page(offline=True,color_scheme='light'))
-            check_practice(browser.new_page(offline=True))
-            check_copywork(browser.new_page(offline=True))
-            check_school(browser.new_page(offline=True))
+            if '--practice' in sys.argv:
+                check_practice(browser.new_page(offline=True))
+            else:
+                check(browser.new_page(offline=True))
+                check_preferences(browser.new_page(offline=True,color_scheme='dark'))
+                check_paper_sizes(browser.new_page(offline=True,color_scheme='light'))
+                check_practice(browser.new_page(offline=True))
+                check_copywork(browser.new_page(offline=True))
+                check_school(browser.new_page(offline=True))
         finally:
             browser.close()
+    if '--practice' in sys.argv:
+        print('PASS: [REDACTED] checks only')
+        sys.exit(0)
     print('PASS: offline, readings, Unicode, zoom, long article, print range, 14 paper layouts, SVG/PNG, strokes, names, grades, poems, copywork, XLSX/CSV, math, pen, pinyin, blank sheets, mobile, languages and themes')

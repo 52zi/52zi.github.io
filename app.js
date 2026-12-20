@@ -146,27 +146,39 @@
     page = 0;
     alignScroll(0);
     sync();
-    if (variant === 'strokes' && !Practice.paths && !strokeError) loadStrokes();
   }
   $('preset').onchange = e => {
     presets[variant] = e.target.selectedIndex;
     switchTo(mode,variant);
   };
+  let strokeJob = null, strokeSource = null;
   async function loadStrokes() {
+    const source = draft.source;
+    if (strokeJob?.source === source && strokeJob.draft === draft) return;
+    const job = strokeJob = {source,draft};
+    strokeSource = source;
     strokeError = false;
     strokeStatus();
-    try { await Practice.load(); } catch { strokeError = true; }
-    if (variant === 'strokes') update($('plainText').getAttribute('aria-invalid') === 'true');
+    let failed = false;
+    try { await Practice.load(source); } catch { failed = true; }
+    // 旧请求可以填缓存，但不能改写新输入或其他练习的加载状态。
+    if (strokeJob !== job) return;
+    strokeJob = null;
+    if (variant === 'strokes' && draft === job.draft && draft.source === source) {
+      strokeError = failed;
+      update($('plainText').getAttribute('aria-invalid') === 'true');
+    }
   }
   $('retryStrokes').onclick = loadStrokes;
   function strokeStatus() {
     const active = variant === 'strokes';
     $('strokeNote').hidden = !active;
-    $('download').disabled = $('print').disabled = active && !Practice.paths && !strokeError;
+    const waiting = active && !Practice.ready(draft.source);
+    $('download').disabled = $('print').disabled = waiting && !strokeError;
     if (!active) return;
     $('retryStrokes').hidden = !strokeError;
     const missing = [...new Set(model.tokens.filter(c => /\p{Script=Han}/u.test(c.text) && !Practice.paths?.[c.text]).map(c => c.text))];
-    $('strokeStatus').textContent = strokeError ? t('笔顺加载失败，暂用普通范字。') : !Practice.paths ? t('正在加载笔顺数据…')
+    $('strokeStatus').textContent = strokeError ? t('笔顺加载失败，暂用普通范字。') : waiting ? t('正在加载笔顺数据…')
       : missing.length ? t('以下字暂无笔顺，已显示普通范字：{chars}',{chars:missing.join('、')}) : '';
   }
   function renderVariants() {
@@ -251,6 +263,10 @@
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
+    if (variant === 'strokes') {
+      if (Practice.ready(draft.source)) strokeError = false;
+      else if (!strokeError || strokeSource !== draft.source) loadStrokes();
+    }
     if (variant === 'math') {
       $('mathCols').max = Math.min(5,Math.floor(model.w/36));
       $('mathCols').value = model.cols;

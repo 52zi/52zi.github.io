@@ -5,5 +5,6 @@ https://52zi.github.io/math.html
 https://52zi.github.io/pinyin.html
 https://52zi.github.io/pen.html
 https://52zi.github.io/blank.html
+https://52zi.github.io/learn.html
 https://52zi.github.io/guide.html
 https://52zi.github.io/privacy.html
