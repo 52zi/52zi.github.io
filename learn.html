@@ -11,13 +11,15 @@
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <link rel="stylesheet" href="learn.css?v=strokes4">
   <link rel="stylesheet" href="navigation.css?v=menu2">
-  <script defer src="learn-messages.js?v=counts1"></script>
+  <script defer src="learn-messages.js?v=player1"></script>
+  <script defer src="player-messages.js?v=1"></script>
   <script defer src="interface.js?v=tools1"></script>
   <script defer src="navigation.js?v=menu2"></script>
   <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="practice.js?v=ids-8ab230b"></script>
+  <script defer src="practice.js?v=player1"></script>
   <script defer src="school.js"></script>
-  <script defer src="dictionary.js?v=counts1"></script>
+  <script defer src="stroke-player.js?v=1"></script>
+  <script defer src="dictionary.js?v=player1"></script>
   <script defer src="learn-math.js"></script>
   <script defer src="learn-cards.js"></script>
   <script defer src="learn-writing.js"></script>
@@ -47,7 +49,8 @@
         <div>
           <h1 id="sound"></h1><p id="facts"></p><p id="meaning" lang="en"></p>
           <div id="orderHint" class="muted"></div><div id="orderSteps"></div>
-          <div class="actions"><button id="play" class="primary" disabled>播放笔顺</button><button id="step" disabled>下一笔</button><span id="progress" role="status"></span></div>
+          <div class="actions"><button id="previousStroke" disabled>上一笔</button><button id="play" class="primary" disabled>播放笔顺</button><button id="step" disabled>下一笔</button>
+            <select id="strokeSpeed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><span id="progress" role="status"></span></div>
           <div class="actions"><button id="mistakes"></button><button id="stars"></button><button id="practice">练写此字</button></div>
         </div>
       </div>

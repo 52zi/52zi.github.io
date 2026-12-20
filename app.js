@@ -542,8 +542,22 @@
     $('correct').showModal();
     $('reading').select();
   }
-  $('sheet').onclick = correct;
-  $('sheet').onkeydown = e => { if (e.key === 'Enter') correct(e); };
+  const player = createStrokePlayer();
+  $('strokeDialog').onclose = player.pause;
+  function inspectCell(e) {
+    const {glyph,sound} = e.target.dataset;
+    if (!glyph) return correct(e);
+    $('strokeTitle').textContent = `${glyph}  ${sound || pinyinPro.pinyin(glyph,{multiple:true})}`;
+    $('strokeDialog').showModal();
+    player.show(glyph);
+  }
+  $('sheet').onclick = inspectCell;
+  $('sheet').onkeydown = e => {
+    if (e.key === 'Enter' || (e.key === ' ' && e.target.dataset.glyph)) {
+      e.preventDefault();
+      inspectCell(e);
+    }
+  };
   $('correct').querySelector('form').onsubmit = e => {
     if (e.submitter?.value === 'cancel') return;
     const py = Layout.checkedSyllable($('reading').value);

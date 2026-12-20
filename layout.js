@@ -231,7 +231,7 @@ const Layout = (() => {
       if (!paths?.length || cols < 2) { rows.push([token]); continue; }
       for (let start = 0; start < paths.length; start += cols-1) {
         const row = [{...token,paths}];
-        for (let j=start; j<paths.length && row.length<cols; j++) row.push({paths,step:j+1});
+        for (let j=start; j<paths.length && row.length<cols; j++) row.push({text:token.text,paths,step:j+1});
         rows.push(row);
       }
     }

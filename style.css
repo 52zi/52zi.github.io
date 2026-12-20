@@ -138,6 +138,17 @@ article{flex:1;min-width:0;display:flex;flex-direction:column;background:#edf0ee
 .status{background:#fafcfb;border-top:1px solid var(--line);min-height:35px;padding:0 26px}
 dialog{border:0;border-radius:14px;padding:24px;color:var(--ink);width:min(370px,92vw)}
 dialog::backdrop{background:#172d2760}
+[data-glyph]{cursor:pointer}
+[data-glyph]:is(:hover,:focus-visible){outline:.25px solid var(--green)}
+#strokeDialog .heading button{width:36px;height:36px;font-size:24px}
+#strokeDialog .actions{justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+#strokeDialog .actions button{padding:0 10px}
+#strokeDialog #glyph{width:min(100%,256px);aspect-ratio:1;margin:12px auto;display:grid;place-items:center;color:#183b34;font:164px/1 KaiTi,serif;border:1px solid #c76752;background:linear-gradient(90deg,transparent 49.8%,#e5b7ad 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#e5b7ad 50%,transparent 50.2%),white}
+#strokeDialog #glyph svg{width:100%;height:100%}
+#strokeDialog #orderSteps{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#strokeDialog #orderSteps span{padding:0 4px}
+#strokeDialog #orderSteps [aria-current]{background:#126c56;color:white}
+#strokeDialog #progress button{white-space:normal}
 #readings{margin:15px 0;flex-wrap:wrap;gap:8px}
 #reading{width:100%;font:18px Andika,sans-serif}
 dialog .actions{margin-top:20px}

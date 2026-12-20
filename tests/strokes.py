@@ -112,6 +112,25 @@ def check_behavior(page, resources):
     wait_ready(page)
     assert page.input_value('#source') == '木'
     assert page.locator('#sheet path[transform]').count() == 14
+    # 补充轮廓用于逐笔纸；部件示意只在播放器里展示。
+    page.fill('#source', '汙沊')
+    wait_ready(page)
+    assert page.locator('#sheet [data-glyph="汙"]').count() == 7
+    assert '沊' in page.inner_text('#strokeStatus') and '汙' not in page.inner_text('#strokeStatus')
+    page.locator('#sheet [data-glyph="汙"]').nth(1).click()
+    page.wait_for_selector('#glyph svg[aria-label="汙"]')
+    assert page.locator('#glyph path').count() == 6
+    page.click('#previousStroke')
+    assert page.inner_text('#progress') == '5 / 6 笔'
+    page.select_option('#strokeSpeed', '2')
+    page.click('#play')
+    page.wait_for_selector('#progress:has-text("6 / 6 笔")')
+    page.keyboard.press('Escape')
+    page.locator('#sheet [data-glyph="沊"]').press('Enter')
+    page.wait_for_selector('#glyph svg[aria-label="沊"]')
+    assert '部件组合示意' in page.inner_text('#orderHint')
+    page.click('#strokeDialog form button')
+    assert page.input_value('#source') == '汙沊'
     # 长输入仍只画当前页；已有缓存的字不重复传输。
     page.fill('#source', '木' * 7 + '想')
     wait_ready(page)

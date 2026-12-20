@@ -39,7 +39,8 @@ const Practice = (() => {
   const shard = char => (char.codePointAt(0) & 255).toString(16).padStart(2,'0');
   const chars = text => [...new Set([...text].filter(c => /\p{Script=Han}/u.test(c)))];
   function ready(text) {
-    return !!paths && chars(text).every(c => Object.hasOwn(paths,c) || loaded.has(shard(c)));
+    return !!paths && chars(text).every(c => Object.hasOwn(paths,c) ||
+      (loaded.has(shard(c)) && (!basic(c) || (window.mogeExtraChars && !window.mogeExtraChars.includes(c)))));
   }
   async function scriptData(src, read) {
     const script = document.createElement('script');
@@ -70,6 +71,7 @@ const Practice = (() => {
       pending.delete(key);
     }
   }
+  const basic = c => /^[\u4e00-\u9fff]$/u.test(c);
   async function load(text = '山水木火田日月人') {
     if (!paths) {
       await (commonPending ||= scriptData('vendor/strokes.js?v=2.0.1-split1',() => {
@@ -84,16 +86,23 @@ const Practice = (() => {
         if (!pending.has(key)) pending.set(key,loadShard(key));
         return pending.get(key);
       }));
-  }
-  async function loadDictionaryChar(c) {
-    // 仅在原库未收录时加载补充索引，补充包故障不影响常用字和字帖编辑器。
-    await load(c);
-    if (paths[c]) return;
+    if (chars(text).every(c=>paths[c] || !basic(c))) return;
+    // 编辑器和字典共享补充轮廓；常用字仍只加载原库。
     if (!window.mogeExtraChars) {
       await (indexPending ||= scriptData('vendor/extra-strokes/index.js?v=1',() => {
         if (!window.mogeExtraChars) throw new Error('Missing stroke index');
       }).finally(() => { indexPending = null; }));
     }
+    await Promise.all(chars(text).filter(c=>!paths[c] && window.mogeExtraChars.includes(c)).map(async c=>{
+      const key = 'extra-'+(c.codePointAt(0) & 15).toString(16);
+      if (!pending.has(key)) pending.set(key,loadShard(key));
+      await pending.get(key);
+      if (!paths[c]?.length) throw new Error('Missing indexed character');
+    }));
+  }
+  async function loadDictionaryChar(c) {
+    await load(c);
+    if (paths[c] || !basic(c)) return;
     if (!window.mogeExtraChars.includes(c)) {
       // 五类码只表示顺序，不能混入字帖使用的 SVG 轮廓库。
       if (!window.mogeOrder) {
@@ -123,10 +132,13 @@ const Practice = (() => {
       }
       return {code};
     }
-    const key = 'extra-'+(c.codePointAt(0) & 15).toString(16);
-    if (!pending.has(key)) pending.set(key,loadShard(key));
-    await pending.get(key);
-    if (!paths[c]?.length) throw new Error('Missing indexed character');
   }
-  return {choices, get paths() {return paths;}, load, ready, loadDictionaryChar};
+  let factsPending;
+  async function strokeCount(c) {
+    if (typeof Unihan === 'undefined') {
+      await (factsPending ||= scriptData('vendor/unihan.js',()=>Unihan).finally(()=>{ factsPending=null; }));
+    }
+    return Unihan[c]?.[1];
+  }
+  return {choices, get paths() {return paths;}, load, ready, loadDictionaryChar, strokeCount};
 })();

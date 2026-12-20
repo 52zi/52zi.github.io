@@ -10,11 +10,12 @@
   <meta name="description" content="选择 10、20、50 或 100 以内的运算，生成 10–200 道口算题。减法没有负数，除法整除。换纸张或调整列数会保留题目，点「换一组题」重新出题。只给学生打印时可关闭答案页。 免费打印，无水印。">
   <meta name="keywords" content="小学口算题生成器｜加减乘除练习与答案,免费字帖生成器,练习纸打印">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=school1">
+  <link rel="stylesheet" href="style.css?v=player1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
   <script defer src="editor-messages.js?v=copy1"></script>
   <script defer src="school-messages.js?v=school1"></script>
+  <script defer src="player-messages.js?v=1"></script>
   <link rel="stylesheet" href="navigation.css?v=menu2">
   <script defer src="interface.js?v=tools1"></script>
   <script defer src="navigation.js?v=menu2"></script>
@@ -22,12 +23,13 @@
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="practice.js?v=strokes2"></script>
+  <script defer src="practice.js?v=player1"></script>
+  <script defer src="stroke-player.js?v=1"></script>
   <script defer src="import.js?v=school1"></script>
   <script defer src="school.js?v=school1"></script>
-  <script defer src="layout.js?v=school1"></script>
-  <script defer src="paper.js?v=school1"></script>
-  <script defer src="app.js?v=tools1"></script>
+  <script defer src="layout.js?v=player1"></script>
+  <script defer src="paper.js?v=player1"></script>
+  <script defer src="app.js?v=player1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -227,6 +229,15 @@
       <p>边距适用于所有字帖，按所选纸张实际尺寸计算。</p>
       <div class="actions"><button class="outline" type="button" id="cancelMargins">取消</button><button class="primary" type="submit">确认</button></div>
     </form>
+  </dialog>
+  <dialog id="strokeDialog" aria-labelledby="strokeTitle">
+    <form method="dialog" class="heading"><h2 id="strokeTitle"></h2><button aria-label="关闭" autofocus>×</button></form>
+    <div id="glyph"></div>
+    <div id="orderHint"></div><div id="orderSteps"></div>
+    <div class="between"><span id="progress" role="status"></span>
+      <select id="strokeSpeed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+    <div class="actions"><button id="previousStroke" class="outline" disabled>上一笔</button><button id="play" class="primary" disabled>播放笔顺</button><button id="step" class="outline" disabled>下一笔</button></div>
   </dialog>
   <dialog id="correct">
     <form method="dialog">

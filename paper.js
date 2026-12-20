@@ -67,6 +67,16 @@ const Paper = (() => {
     return label;
   }
   // 阅读排版中的 x 已按变宽字音对算好。纯拼音模式仍需画出没有拼音的标点等内容。
+  function strokeTarget(el,cell) {
+    if (!/^\p{Script=Han}$/u.test(cell.text)) return;
+    el.dataset.glyph = cell.text;
+    el.dataset.sound = cell.py || '';
+    if (!cell.step && !cell.trace) {
+      el.setAttribute('role','button');
+      el.setAttribute('tabindex','0');
+      el.setAttribute('aria-label',`${t('播放笔顺')} ${cell.text}`);
+    }
+  }
   function articleText(g, model, row, interactive) {
     const {o,article:{size,pySize}} = model;
     const only = o.format === 'pinyin';
@@ -75,8 +85,9 @@ const Paper = (() => {
         reading(g,cell,cell.py,cell.x,only ? size : pySize,pySize,o.pyColor,interactive);
         if (only) continue;
       }
-      text(g,cell.text,cell.x,only ? size : size*1.62,cell.latin ? size*.8 : size,
+      const glyph = text(g,cell.text,cell.x,only ? size : size*1.62,cell.latin ? size*.8 : size,
         cell.latin ? Layout.latin : fonts[o.font],ink);
+      if (interactive) strokeTarget(glyph,cell);
     }
   }
   function squareText(g, model, cell, i, interactive) {
@@ -101,6 +112,7 @@ const Paper = (() => {
       for (let j=0; j<(cell.step ?? cell.paths.length); j++) {
         node(g,'path',{d:cell.paths[j],transform,fill:j+1 === cell.step ? o.traceColor : ink});
       }
+      if (interactive) strokeTarget(node(g,'rect',{x:x-o.size/2,y:h,width:o.size,height:o.size,fill:'transparent'}),cell);
       return;
     }
     const isLatin = /^[\da-z]$/iu.test(cell.text);
@@ -108,6 +120,7 @@ const Paper = (() => {
     const glyph = text(g,cell.text,x,h + o.size*(.5 + o.offset/100) + size*(isLatin ? .36 : .34),size,
       isLatin ? Layout.latin : fonts[o.font], copy ? o.copyInk : faint ? o.traceColor : ink);
     if (copy && faint) glyph.setAttribute('fill-opacity',o.copyOpacity/100);
+    if (interactive) strokeTarget(glyph,cell);
   }
 
   function mathRow(g,model,row,answers) {
