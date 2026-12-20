@@ -362,9 +362,11 @@ const Layout = (() => {
     const top = o.marginTop + (title || labels.length || (math && o.answers) ? 14 : 0);
     const bottom = o.paper.height - o.marginBottom;
     // pitch 是相邻行顶端的距离。末行下方无需行间距，所以分子补回一次 gap。
-    const pitch = (article ? article.height : o.size + pyHeight) + o.gap;
+    // 综合版的笔顺条和下方练写格一起换页，不把逐笔路径复制到所有分页。
+    const strip = o.variant === 'lessons' && o.combined ? 13 : 0;
+    const pitch = (article ? article.height : o.size + pyHeight) + strip + o.gap;
     const perPage = Math.floor((bottom - top - (o.showPageNo ? 6 : 0) + o.gap) / pitch);
-    const base = {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight};
+    const base = {o,tokens,article,square,cols,w,left,top,bottom,title,labels,pitch,perPage,pyHeight,strip};
     if (math) return School.paginate(base);
     if (o.mode === 'tools') return {...base,pages:[[]]};
     const rows = article ? article.rows : square ? squareRows(o,tokens,cols) : ruledRows(o,source,tokens,w);

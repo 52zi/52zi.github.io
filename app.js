@@ -119,7 +119,7 @@
   // 每次构造新对象，避免“恢复默认”修改其他草稿。长度默认 mm，文章字号为 pt。
   function defaults() {
     const square = mode === 'han' || mode === 'num';
-    return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',fillPage:false,
+    return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',fillPage:false,combined:false,
       showPy:variant !== 'names',tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
       gap:square || mode === 'tools' ? 3 : 6,blank:false,font:'kai',scale:100,traceColor:variant === 'pen' ? '#54786e' : '#e99791',
       operation:'+-',mathLimit:'20',mathCount:50,mathCols:4,answers:true,pattern:'mixed',blankType:'tian',
@@ -167,14 +167,17 @@
     // 旧请求可以填缓存，但不能改写新输入或其他练习的加载状态。
     if (strokeJob !== job) return;
     strokeJob = null;
-    if (variant === 'strokes' && draft === job.draft && draft.source === source) {
+    if (needsStrokes() && draft === job.draft && draft.source === source) {
       strokeError = failed;
       update($('plainText').getAttribute('aria-invalid') === 'true');
     }
   }
   $('retryStrokes').onclick = loadStrokes;
+  function needsStrokes() {
+    return variant === 'strokes' || (variant === 'lessons' && o.combined);
+  }
   function strokeStatus() {
-    const active = variant === 'strokes';
+    const active = needsStrokes();
     $('strokeNote').hidden = !active;
     const waiting = active && !Practice.ready(draft.source);
     $('download').disabled = $('print').disabled = waiting && !strokeError;
@@ -204,6 +207,7 @@
     if (math && !o.problems) o.problems = School.generate(o);
     $('schoolTools').hidden = !tools;
     $('pickLessons').hidden = variant !== 'lessons';
+    $('combined').closest('.row').hidden = variant !== 'lessons';
     $('fillPage').closest('.row').hidden = !['lessons','single','words','grades'].includes(variant);
     $('mathTools').hidden = !math;
     $('penTools').hidden = variant !== 'pen';
@@ -270,7 +274,7 @@
     $('headerOptions').hidden = !pageSettings.showHeader;
     $('title').hidden = !pageSettings.showTitle;
     model = Layout.paginate({...o,...pageSettings}, draft.source, draft.fixes);
-    if (variant === 'strokes') {
+    if (needsStrokes()) {
       if (Practice.ready(draft.source)) strokeError = false;
       else if (!strokeError || strokeSource !== draft.source) loadStrokes();
     }
@@ -483,9 +487,10 @@
   const list = $('lessonList'), all = $('lessonAll'), lessonDialog = $('lessonDialog');
   function previewLessons() {
     const checked = [...list.querySelectorAll(':checked')];
-    all.disabled = !list.childElementCount;
-    all.checked = !all.disabled && checked.length === list.childElementCount;
-    all.indeterminate = !all.checked && !!checked.length;
+    const visible = [...list.querySelectorAll('label:not([hidden]) input')];
+    all.disabled = !visible.length;
+    all.checked = !all.disabled && visible.every(input=>input.checked);
+    all.indeterminate = !all.checked && visible.some(input=>input.checked);
     const base = $('lessonAppend').checked ? draft.source : '';
     const seen = new Set(base);
     let added = '';
@@ -504,13 +509,21 @@
   function renderLessons() {
     const kind = $('lessonKind').value, custom = kind === 'custom';
     $('lessonText').hidden = !custom;
-    const rows = custom ? $('lessonText').value.split('\n').map((line,i)=>[`${i+1}. ${line}`,line]) : Practice.choices(kind);
+    const book = Schoolbook.books[kind], unit = $('lessonUnit');
+    unit.hidden = !book;
+    if (book) {
+      const units = new Set(book.map(row=>row[0]));
+      unit.replaceChildren(new Option(t('全部单元'),''),...[...units].map(n=>new Option(t('第 {n} 单元',{n}),n)));
+    }
+    const rows = book ? book.map(([n,title,chars])=>[`${t('第 {n} 单元',{n})} · ${title} · ${chars}`,chars,n])
+      : custom ? $('lessonText').value.split('\n').map((line,i)=>[`${i+1}. ${line}`,line]) : Practice.choices(kind);
     list.replaceChildren();
-    for (const [title,text] of rows) {
+    for (const [title,text,n] of rows) {
       if (!/\p{Script=Han}/u.test(text)) continue;
       const label = document.createElement('label'), input = document.createElement('input');
       input.type = 'checkbox';
       input.value = text;
+      if (book) label.dataset.unit = n;
       input.checked = custom;
       label.append(input,kind === 'grades' ? `${title} · ${text}` : title);
       list.append(label);
@@ -523,9 +536,15 @@
     lessonDialog.showModal();
   };
   $('lessonKind').onchange = $('lessonText').oninput = renderLessons;
+  // 单元只过滤可见项，保留同册其他单元已选的课文。
+  $('lessonUnit').onchange = e => {
+    const unit = e.target.value;
+    for (const label of list.children) label.hidden = !!unit && label.dataset.unit !== unit;
+    previewLessons();
+  };
   list.onchange = $('lessonAppend').onchange = previewLessons;
   all.onchange = () => {
-    for (const input of list.querySelectorAll('input')) input.checked = all.checked;
+    for (const input of list.querySelectorAll('label:not([hidden]) input')) input.checked = all.checked;
     previewLessons();
   };
   $('lessonCancel').onclick = () => lessonDialog.close();
@@ -860,6 +879,7 @@
               !options.problems.every(validProblem)))) throw Error();
         // 兼容开关上线前暂存的草稿。
         if (options.fillPage === undefined) options.fillPage = false;
+        if (options.combined === undefined) options.combined = false;
         for (const el of fields) {
           const value = options[el.id];
           if (el.type === 'checkbox' && typeof value !== 'boolean') throw Error();

@@ -36,6 +36,8 @@ Switching between these layouts keeps your corrections. For one character or wor
 
 ## Chinese practice
 
+- Under New characters → Select lessons, choose a unit in the older Tongbian grade 1 books (100 and 200 characters). Check your edition. Combined worksheet adds stroke order and original examples, leaving a blank for missing examples or different readings.
+
 - [New characters](https://moge.i-dz.com/editor.html?type=lessons): Select lessons and paste one list per line without titles, or choose word lists or poems. Characters keep their first occurrence. Append new characters or replace the text, then check pinyin again. Repeat rows to fill the last page without changing the text.
 
 - [Strokes](https://moge.i-dz.com/editor.html?type=strokes): Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the `vendor` folder for offline use.

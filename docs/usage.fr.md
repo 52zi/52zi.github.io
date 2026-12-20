@@ -36,6 +36,8 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 
 ## Exercices de chinois
 
+- Dans Nouveaux caractères, choisissez une unité de Tongbian de première année (ancienne édition, 100 et 200 caractères). Vérifiez votre édition. La fiche complète ajoute les traits et des exemples originaux, avec un espace vide si aucun exemple ne correspond à la lecture.
+
 - [Nouveaux caractères](https://moge.i-dz.com/editor.html?type=lessons) : collez une leçon par ligne sans titre ou choisissez des listes ou des poèmes. Seule la première occurrence est retenue. Ajoutez ou remplacez le texte et vérifiez le pinyin. Répétez les lignes pour remplir la dernière page sans modifier le texte.
 
 - [Traits](https://moge.i-dz.com/editor.html?type=strokes) : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier `vendor` pour travailler hors ligne.

@@ -36,6 +36,8 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 
 ## Práctica de chino
 
+- En Caracteres nuevos, elige una unidad de Tongbian de primer grado (edición anterior, 100 y 200 caracteres). Comprueba tu edición. La ficha combinada añade trazos y ejemplos propios; deja espacio si falta un ejemplo o la lectura difiere.
+
 - [Caracteres nuevos](https://moge.i-dz.com/editor.html?type=lessons): Pega una lección por línea sin títulos o elige listas o poemas. Se conserva la primera aparición de cada carácter. Añade o sustituye el texto y revisa el pinyin. Puedes repetir filas para llenar la última página sin cambiar el texto.
 
 - [Trazos](https://moge.i-dz.com/editor.html?type=strokes): Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta `vendor` para trabajar sin conexión.

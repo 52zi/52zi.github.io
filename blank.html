@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css?v=lessons1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=lessons1"></script>
+  <script defer src="editor-messages.js?v=book1"></script>
   <script defer src="school-messages.js?v=school1"></script>
   <script defer src="player-messages.js?v=1"></script>
   <link rel="stylesheet" href="navigation.css?v=menu2">
@@ -27,9 +27,10 @@
   <script defer src="stroke-player.js?v=1"></script>
   <script defer src="import.js?v=school1"></script>
   <script defer src="school.js?v=school1"></script>
-  <script defer src="layout.js?v=lessons1"></script>
-  <script defer src="paper.js?v=player1"></script>
-  <script defer src="app.js?v=lessons1"></script>
+  <script defer src="schoolbook.js?v=book1"></script>
+  <script defer src="layout.js?v=book1"></script>
+  <script defer src="paper.js?v=book1"></script>
+  <script defer src="app.js?v=book1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -152,6 +153,7 @@
            sync() 通过 nextElementSibling 写入数值和单位。 -->
       <section id="options">
         <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>字帖设置</h2><button class="text" id="reset">恢复默认</button></div>
+        <label class="row" hidden>综合生字帖<input id="combined" type="checkbox" class="switch"></label>
         <label class="row" hidden>循环铺满末页<input id="fillPage" type="checkbox" class="switch"></label>
         <label class="row" id="fontRow">汉字字体<select id="font"><option value="kai">楷体</option><option value="song">宋体</option><option value="hei">黑体</option><option value="fang">仿宋</option><option value="yahei">微软雅黑</option></select></label>
         <label class="row" id="articleSizeRow">正文字号<input type="range" id="articleSize" min="14" max="32"><output for="articleSize"></output></label>
@@ -204,9 +206,12 @@
     <h2 id="lessonTitle">多课选字</h2>
     <select id="lessonKind" aria-label="选择练习素材">
       <option value="custom">教材生字表（每行一课）</option>
+      <option value="first">统编一年级上册（旧版）</option>
+      <option value="second">统编一年级下册（旧版）</option>
       <option value="grades">自编词表</option>
       <option value="poems">古诗</option>
     </select>
+    <select id="lessonUnit" aria-label="单元" hidden></select>
     <textarea id="lessonText" class="editor" maxlength="10000" placeholder="春 风 花 草&#10;花 鸟 月 光" aria-label="教材生字表（每行一课）"></textarea>
     <label class="row">全选<input type="checkbox" id="lessonAll"></label>
     <div id="lessonList"></div>

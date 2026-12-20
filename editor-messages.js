@@ -1,5 +1,12 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
+  '综合生字帖':['綜合生字帖','Combined worksheet','総合漢字練習','종합 한자 연습','Ficha combinada','Fiche complète','Phiếu tổng hợp'],
+  '统编一年级上册（旧版）':['統編一年級上冊（舊版）','Tongbian grade 1 · I (old)','統編 1年上（旧版）','통편 1학년 상 (구판)','Tongbian 1.º · I (anterior)','Tongbian 1 · I (ancienne éd.)','Thống biên lớp 1 · I (cũ)'],
+  '统编一年级下册（旧版）':['統編一年級下冊（舊版）','Tongbian grade 1 · II (old)','統編 1年下（旧版）','통편 1학년 하 (구판)','Tongbian 1.º · II (anterior)','Tongbian 1 · II (ancienne éd.)','Thống biên lớp 1 · II (cũ)'],
+  '单元':['單元','Unit','単元','단원','Unidad','Unité','Chủ đề'],
+  '全部单元':['全部單元','All units','全単元','전체 단원','Todas las unidades','Toutes les unités','Mọi chủ đề'],
+  '第 {n} 单元':['第 {n} 單元','Unit {n}','第{n}単元','{n}단원','Unidad {n}','Unité {n}','Chủ đề {n}'],
+  '组词':['組詞','Word','熟語','단어','Palabra','Mot','Từ'],
   '生字':['生字','New characters','新出漢字','새 한자','Caracteres nuevos','Nouveaux caractères','Chữ mới'],
   '多课选字':['多課選字','Select lessons','複数の課から選択','여러 과에서 선택','Elegir lecciones','Choisir les leçons','Chọn nhiều bài'],
   '教材生字表（每行一课）':['教材生字表（每行一課）','Textbook lists (one lesson per line)','教科書の漢字（1行に1課）','교과서 한자 (한 줄에 한 과)','Libro (una lección por línea)','Manuel (une leçon par ligne)','SGK (mỗi dòng một bài)'],

@@ -123,6 +123,30 @@ const Paper = (() => {
     if (interactive) strokeTarget(glyph,cell);
   }
 
+  // 笔顺只用本字轮廓；两行仍放不下时按实际笔数缩小，保留最后一笔。
+  function lessonStrip(svg,model,cell,y,interactive) {
+    const {left,w,o} = model;
+    const label = node(svg,'g',{transform:`translate(${left} ${y})`});
+    text(label,t('组词'),0,7.5,3,fonts.hei,muted,'start');
+    path(label,'M13 9H35',muted);
+    if (o.study === 'dictate') return;
+    const word = Schoolbook.words.get(cell.text);
+    if (word && pinyinPro.pinyin(word,{type:'array'})[word.indexOf(cell.text)] === cell.py) {
+      text(label,word,19,7.5,4.4,fonts[o.font],ink);
+    }
+    const paths = Practice.paths?.[cell.text];
+    if (!paths?.length) return;
+    const width = w-38, lines = paths.length*6 > width ? 2 : 1;
+    const count = Math.ceil(paths.length/lines), size = Math.min(11/lines,width/count);
+    const mini = {pyHeight:0,o:{...o,size,scale:100,offset:0}};
+    for (let r=0;r<lines;r++) {
+      const g = node(svg,'g',{transform:`translate(${left+38} ${y+1+r*size})`});
+      for (let i=0;i<count && r*count+i<paths.length;i++) {
+        squareText(g,mini,{...cell,paths,step:r*count+i+1},i,interactive);
+      }
+    }
+  }
+
   function mathRow(g,model,row,answers) {
     const cellWidth = model.w/model.cols;
     const size = Math.min(model.o.size*.49,cellWidth/7.5);
@@ -164,8 +188,10 @@ const Paper = (() => {
     });
     // 按物理行数而非已有内容行数绘制，使末页余下的行也有可供练写的格线。
     for (let r=0;r<perPage;r++) {
-      const g = node(svg,'g',{transform:`translate(${left} ${top+r*pitch})`});
       const row = pages[page][r] || [];
+      const y = top+r*pitch;
+      if (model.strip && row[0]) lessonStrip(svg,model,row[0],y,interactive);
+      const g = node(svg,'g',{transform:`translate(${left} ${y+(model.strip || 0)})`});
       if (o.variant === 'math') {
         mathRow(g,model,row,answers);
       } else if (o.variant === 'pen') {
