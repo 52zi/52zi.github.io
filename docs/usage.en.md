@@ -6,7 +6,7 @@
 
 Choose **English** from the language menu at the top. Switching languages changes the controls and default header, but keeps your text, custom title and pronunciation corrections. The site starts in light mode. Choose **Dark** to switch themes. Printed sheets and exported images always have a white background.
 
-To work offline, download and extract the entire project, then open `editor.html` in your browser. Text stays on your device. **Export before closing or reloading the page.** The browser remembers your theme and language, but not your drafts.
+To work offline, download and extract the entire project, then open `editor.html` in your browser. Text stays on your device. Reloading resets drafts by default. Enable “Keep drafts on reload” to store text (including names), pinyin corrections, questions and settings in this tab. Switch it off to delete this page’s saved copy.
 
 ## Make four exercises from one passage
 
@@ -39,7 +39,7 @@ Switching between these layouts keeps your corrections. For one character or wor
 - [Strokes](https://moge.i-dz.com/editor.html?type=strokes): Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the `vendor` folder for offline use.
 - [Names](https://moge.i-dz.com/editor.html?type=names): Enter one name per line. Choose 1–10 rows per name and set tracing copies separately. Pinyin is off by default. Check surnames if you enable it.
 - [Word lists](https://moge.i-dz.com/editor.html?type=grades): Each grade from 1 to 6 has two editable lists, A and B. These are original practice sets, independent of any textbook.
-- [Poems](https://moge.i-dz.com/editor.html?type=poems): Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft until you reload.
+- [Poems](https://moge.i-dz.com/editor.html?type=poems): Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft.
 
 ## Other exercises
 

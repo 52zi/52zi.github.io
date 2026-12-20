@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css?v=player1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=copy1"></script>
+  <script defer src="editor-messages.js?v=draft1"></script>
   <script defer src="school-messages.js?v=school1"></script>
   <script defer src="player-messages.js?v=1"></script>
   <link rel="stylesheet" href="navigation.css?v=menu2">
@@ -28,7 +28,7 @@
   <script defer src="school.js?v=school1"></script>
   <script defer src="layout.js?v=player1"></script>
   <script defer src="paper.js?v=player1"></script>
-  <script defer src="app.js?v=player1"></script>
+  <script defer src="app.js?v=draft1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -79,6 +79,8 @@
           <div class="between"><span id="count"></span><button id="clear">清空</button></div>
         </div>
         <p id="hint"></p>
+        <label class="row">刷新后保留本页草稿<input id="keepDrafts" type="checkbox" class="switch" autocomplete="off"></label>
+        <p id="draftStatus" role="status" hidden></p>
         <div id="strokeNote" hidden>
           <p id="strokeStatus" role="status"></p>
           <button type="button" class="text" id="retryStrokes" hidden>重新加载</button>

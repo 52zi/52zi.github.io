@@ -6,7 +6,7 @@
 
 Elige **Español** en el menú de idiomas de la parte superior. Al cambiar de idioma se traducen los controles y el encabezado predeterminado. Se conservan el texto, el título personalizado y las correcciones. La primera vez se usa el modo claro. Pulsa **Oscuro** para cambiarlo. Las fichas impresas y las imágenes exportadas siempre tienen fondo blanco.
 
-Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre `editor.html` en el navegador. El texto se procesa en tu dispositivo. **Exporta la ficha antes de cerrar o recargar la página.** El navegador recuerda el idioma y el tema, pero no los borradores.
+Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre `editor.html` en el navegador. El texto se procesa en tu dispositivo. Por defecto, al recargar se borran los borradores. Activa «Conservar borradores al recargar» para guardar el texto (incluidos nombres), las correcciones, los ejercicios y los ajustes en esta pestaña. Desactívalo para borrar la copia de esta página.
 
 ## Un texto, cuatro ejercicios
 
@@ -39,7 +39,7 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 - [Trazos](https://moge.i-dz.com/editor.html?type=strokes): Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta `vendor` para trabajar sin conexión.
 - [Nombres](https://moge.i-dz.com/editor.html?type=names): Escribe un nombre por línea. Elige de 1 a 10 filas por nombre y ajusta aparte las copias para repasar. Si activas el pinyin, revisa los apellidos.
 - [Listas](https://moge.i-dz.com/editor.html?type=grades): Cada curso de 1.º a 6.º tiene dos listas editables (A y B), creadas para practicar sin seguir un libro concreto.
-- [Poemas](https://moge.i-dz.com/editor.html?type=poems): Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador hasta que recargues la página.
+- [Poemas](https://moge.i-dz.com/editor.html?type=poems): Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador.
 
 ## Otros ejercicios
 

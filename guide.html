@@ -52,7 +52,7 @@
 <p><a href="editor.html?type=article">打开文章示例</a> · <a href="examples.pdf">查看打印样张</a></p>
 <h2>开始使用</h2>
 <p>在页面顶部的语言菜单选择「简体中文」。切换语言只改变界面和默认页眉，练习原文、手动校音和自定义标题都会保留。首次使用默认白天模式，点击「夜晚」可以切换主题。打印和导出的纸张始终为白底。</p>
-<p>要离线使用，下载并解压整个项目，直接用浏览器打开 <code>editor.html</code>。练习内容在本机处理。<strong>关闭或刷新页面前请先导出</strong>，浏览器只记住语言和主题，不保存草稿。</p>
+<p>要离线使用，下载并解压整个项目，直接用浏览器打开 <code>editor.html</code>。练习内容在本机处理。默认刷新后重置。开启「刷新后保留本页草稿」可在当前标签页暂存本页各练习的原文（含姓名）、有效校音、题目和设置。关闭开关会删除暂存副本，保留当前编辑内容。重要内容请在离开前导出。</p>
 <h2>同一篇文章，生成四种练习</h2>
 <p>选「汉字字帖 → 文章」，打开内置示例《雨后的纸船》。也可以粘贴自己的文章。<strong>先定稿，再校音</strong>：编辑原文会重新计算上下文并清空当前稿的人工读音。</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -90,7 +90,7 @@
 </tbody>
 </table>
 <p>同一篇文章切换排版会保留校音。古诗也可逐行抄写。调「每行格数」会自动换算格宽，直接调「格子大小」则按毫米排满整格，以最后调整的选项为准。想只印浅色原文，选「整篇描红」，把两个追加行数都设为 0。</p>
-<p>要让每个字或每个词独占一行、后面重复描红，请改用「单字」或「词组」并填入练习内容。不同子类型各有一份草稿，刷新页面后重置。</p>
+<p>要让每个字或每个词独占一行、后面重复描红，请改用「单字」或「词组」并填入练习内容。不同子类型各有一份草稿。</p>
 <h2>校正读音</h2>
 <ul>
 <li><strong>改一处</strong>：点预览里的拼音，在候选读音中选择，或输入 <code>hang2</code>。对应的描红副本一起更新，其他位置的同一个字不受影响。</li>
@@ -104,7 +104,7 @@
 <li><a href="editor.html?type=strokes">笔顺</a>：输入「木」，第一格是范字，后面四格依次描新添的一笔。首次打开按需加载 9,574 字的笔顺数据。缺字只显示范字，离线使用请保留 <code>vendor</code> 目录。</li>
 <li><a href="editor.html?type=names">姓名</a>：每行一个姓名。每个姓名可练 1–10 行，描红次数另设。默认不印拼音，开启后请核对姓氏读音。</li>
 <li><a href="editor.html?type=grades">词表</a>：一至六年级各有 A、B 两组自编词语，可改成老师布置的词语，不对应特定教材。</li>
-<li><a href="editor.html?type=poems">古诗</a>：任选 12 首中的一首，先读注音，再选「格子练写 → 看拼音写汉字」默写。每首诗和每组词表各有一份临时草稿，刷新后清空。</li>
+<li><a href="editor.html?type=poems">古诗</a>：任选 12 首中的一首，先读注音，再选「格子练写 → 看拼音写汉字」默写。每首诗和每组词表各有一份临时草稿。</li>
 </ul>
 <h2>其他练习</h2>
 <ul>
@@ -136,7 +136,7 @@
 <p><a href="editor.html?type=article">Open the sample passage</a> · <a href="examples.pdf">View sample sheets</a></p>
 <h2>Get started</h2>
 <p>Choose <strong>English</strong> from the language menu at the top. Switching languages changes the controls and default header, but keeps your text, custom title and pronunciation corrections. The site starts in light mode. Choose <strong>Dark</strong> to switch themes. Printed sheets and exported images always have a white background.</p>
-<p>To work offline, download and extract the entire project, then open <code>editor.html</code> in your browser. Text stays on your device. <strong>Export before closing or reloading the page.</strong> The browser remembers your theme and language, but not your drafts.</p>
+<p>To work offline, download and extract the entire project, then open <code>editor.html</code> in your browser. Text stays on your device. Reloading resets drafts by default. Enable “Keep drafts on reload” to store text (including names), pinyin corrections, questions and settings in this tab. Switch it off to delete this page’s saved copy.</p>
 <h2>Make four exercises from one passage</h2>
 <p>Choose <strong>Chinese → Passage</strong> to open “A Paper Boat After Rain,” or paste your own text. <strong>Finish editing the text before correcting pinyin.</strong> Changing the source recalculates readings in context and clears manual corrections for that draft.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -187,7 +187,7 @@
 <li><a href="editor.html?type=strokes">Strokes</a>: Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the <code>vendor</code> folder for offline use.</li>
 <li><a href="editor.html?type=names">Names</a>: Enter one name per line. Choose 1–10 rows per name and set tracing copies separately. Pinyin is off by default. Check surnames if you enable it.</li>
 <li><a href="editor.html?type=grades">Word lists</a>: Each grade from 1 to 6 has two editable lists, A and B. These are original practice sets, independent of any textbook.</li>
-<li><a href="editor.html?type=poems">Poems</a>: Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft until you reload.</li>
+<li><a href="editor.html?type=poems">Poems</a>: Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft.</li>
 </ul>
 <h2>Other exercises</h2>
 <ul>
@@ -218,7 +218,7 @@
 <p><a href="editor.html?type=article">Abrir el texto de ejemplo</a> · <a href="examples.pdf">Ver fichas de muestra</a></p>
 <h2>Primeros pasos</h2>
 <p>Elige <strong>Español</strong> en el menú de idiomas de la parte superior. Al cambiar de idioma se traducen los controles y el encabezado predeterminado. Se conservan el texto, el título personalizado y las correcciones. La primera vez se usa el modo claro. Pulsa <strong>Oscuro</strong> para cambiarlo. Las fichas impresas y las imágenes exportadas siempre tienen fondo blanco.</p>
-<p>Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre <code>editor.html</code> en el navegador. El texto se procesa en tu dispositivo. <strong>Exporta la ficha antes de cerrar o recargar la página.</strong> El navegador recuerda el idioma y el tema, pero no los borradores.</p>
+<p>Para trabajar sin conexión, descarga y descomprime el proyecto completo y abre <code>editor.html</code> en el navegador. El texto se procesa en tu dispositivo. Por defecto, al recargar se borran los borradores. Activa «Conservar borradores al recargar» para guardar el texto (incluidos nombres), las correcciones, los ejercicios y los ajustes en esta pestaña. Desactívalo para borrar la copia de esta página.</p>
 <h2>Un texto, cuatro ejercicios</h2>
 <p>Elige <strong>Chino → Texto</strong> para abrir «El barco de papel» o pega tu propio texto. <strong>Termina de editar el original antes de corregir el pinyin.</strong> Si cambias el texto, se recalculan las lecturas según el contexto y se borran las correcciones manuales de ese borrador.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -269,7 +269,7 @@
 <li><a href="editor.html?type=strokes">Trazos</a>: Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta <code>vendor</code> para trabajar sin conexión.</li>
 <li><a href="editor.html?type=names">Nombres</a>: Escribe un nombre por línea. Elige de 1 a 10 filas por nombre y ajusta aparte las copias para repasar. Si activas el pinyin, revisa los apellidos.</li>
 <li><a href="editor.html?type=grades">Listas</a>: Cada curso de 1.º a 6.º tiene dos listas editables (A y B), creadas para practicar sin seguir un libro concreto.</li>
-<li><a href="editor.html?type=poems">Poemas</a>: Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador hasta que recargues la página.</li>
+<li><a href="editor.html?type=poems">Poemas</a>: Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador.</li>
 </ul>
 <h2>Otros ejercicios</h2>
 <ul>
@@ -300,7 +300,7 @@
 <p><a href="editor.html?type=article">Ouvrir le texte d’exemple</a> · <a href="examples.pdf">Voir les modèles imprimables</a></p>
 <h2>Premiers pas</h2>
 <p>Choisissez <strong>Français</strong> dans le menu des langues en haut de la page. Le changement de langue traduit les commandes et l’en-tête par défaut. Votre texte, votre titre personnalisé et vos corrections restent en place. Le mode clair est actif à la première visite. Cliquez sur <strong>Sombre</strong> pour changer de thème. Les impressions et les images exportées gardent un fond blanc.</p>
-<p>Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez <code>editor.html</code> dans votre navigateur. Le texte est traité sur votre appareil. <strong>Exportez votre fiche avant de fermer ou de recharger la page.</strong> Le navigateur mémorise la langue et le thème, mais pas les brouillons.</p>
+<p>Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez <code>editor.html</code> dans votre navigateur. Le texte est traité sur votre appareil. Par défaut, le rechargement efface les brouillons. Activez « Garder les brouillons au rechargement » pour conserver le texte (noms compris), les corrections, les questions et les réglages dans cet onglet. Désactivez cette option pour supprimer la copie de cette page.</p>
 <h2>Un texte, quatre exercices</h2>
 <p>Choisissez <strong>Chinois → Texte</strong> pour ouvrir « Le bateau en papier » ou collez votre propre texte. <strong>Terminez la rédaction avant de corriger le pinyin.</strong> Toute modification du texte recalcule la prononciation en contexte et efface les corrections manuelles du brouillon concerné.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -351,7 +351,7 @@
 <li><a href="editor.html?type=strokes">Traits</a> : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier <code>vendor</code> pour travailler hors ligne.</li>
 <li><a href="editor.html?type=names">Noms</a> : saisissez un nom par ligne. Choisissez de 1 à 10 lignes par nom et réglez séparément les copies à repasser. Si vous activez le pinyin, vérifiez la lecture des noms de famille.</li>
 <li><a href="editor.html?type=grades">Listes</a> : chaque niveau de 1 à 6 propose deux listes modifiables (A et B), créées indépendamment des manuels scolaires.</li>
-<li><a href="editor.html?type=poems">Poèmes</a> : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon jusqu’au rechargement de la page.</li>
+<li><a href="editor.html?type=poems">Poèmes</a> : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon.</li>
 </ul>
 <h2>Autres exercices</h2>
 <ul>
@@ -382,7 +382,7 @@
 <p><a href="editor.html?type=article">例文を開く</a> · <a href="examples.pdf">印刷見本</a></p>
 <h2>はじめに</h2>
 <p>画面上部の言語メニューで「日本語」を選びます。言語を切り替えると操作画面と既定のヘッダーが変わります。原文、修正した読み、自分で付けた表題はそのままです。初回はライトモードです。「ダーク」で切り替えても、印刷と画像出力は白地のままです。</p>
-<p>オフラインではプロジェクト一式をダウンロードして展開し、ブラウザーで <code>editor.html</code> を開きます。文章は端末内で処理されます。<strong>ページを閉じたり再読み込みしたりする前に出力してください。</strong> 言語とテーマは記憶されますが、下書きは消えます。</p>
+<p>オフラインではプロジェクト一式をダウンロードして展開し、ブラウザーで <code>editor.html</code> を開きます。文章は端末内で処理されます。初期設定では再読み込みで下書きが消えます。「再読み込み後も下書きを保持」で原文（氏名を含む）、発音の修正、問題、設定をこのタブに保存します。オフにするとこのページの保存分を削除します。</p>
 <h2>一つの文章で四つの練習</h2>
 <p>「漢字 → 文章」で例文「雨上がりの紙の舟」を開くか、自分の文章を貼り付けます。<strong>原文を確定してから読みを直してください。</strong> 原文を編集すると文脈に合わせて読みが再計算され、その下書きの修正が消えます。</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -433,7 +433,7 @@
 <li><a href="editor.html?type=strokes">筆順</a>：「木」を入力して、最初の見本に続く4マスで新しい一画を順になぞります。初回に9,574字の筆順を読み込み、未収録の字は見本のみ表示します。オフラインでは <code>vendor</code> フォルダーを残してください。</li>
 <li><a href="editor.html?type=names">名前</a>：一行に一人分ずつ入力します。練習行数（1～10行）となぞる回数は別々に指定できます。ピンインを表示する場合は姓の読みを確認してください。</li>
 <li><a href="editor.html?type=grades">単語集</a>：小学1～6年生向けに各学年2組（A・B）を用意しました。特定の教科書に依存しない独自の教材で、編集できます。</li>
-<li><a href="editor.html?type=poems">漢詩</a>：12首から選び、ピンイン付きで読んだら、マス目練習に切り替えてピンインを見ながら漢字を書きます。再読み込みまで、詩や単語集ごとに下書きが残ります。</li>
+<li><a href="editor.html?type=poems">漢詩</a>：12首から選び、ピンイン付きで読んだら、マス目練習に切り替えてピンインを見ながら漢字を書きます。詩や単語集ごとに下書きが残ります。</li>
 </ul>
 <h2>その他の練習</h2>
 <ul>
@@ -464,7 +464,7 @@
 <p><a href="editor.html?type=article">예문 열기</a> · <a href="examples.pdf">인쇄 예시</a></p>
 <h2>시작하기</h2>
 <p>화면 위쪽의 언어 메뉴에서 <strong>한국어</strong>를 선택하세요. 언어를 바꾸면 화면과 기본 머리글이 바뀌고, 원문과 직접 수정한 발음, 직접 쓴 제목은 유지됩니다. 처음에는 밝은 화면이 표시됩니다. <strong>어둡게</strong>를 눌러도 인쇄물과 내보낸 이미지는 흰 바탕입니다.</p>
-<p>오프라인에서는 프로젝트 전체를 내려받아 압축을 풀고 브라우저에서 <code>editor.html</code>을 여세요. 글은 기기에서 처리됩니다. <strong>페이지를 닫거나 새로 고치기 전에 연습지를 내보내세요.</strong> 언어와 테마는 기억하지만 초안은 사라집니다.</p>
+<p>오프라인에서는 프로젝트 전체를 내려받아 압축을 풀고 브라우저에서 <code>editor.html</code>을 여세요. 글은 기기에서 처리됩니다. 기본적으로 새로 고치면 초기화됩니다. ‘새로 고친 후 초안 유지’를 켜면 원문(이름 포함), 병음 수정, 문제와 설정을 이 탭에 저장합니다. 끄면 이 페이지의 저장본이 삭제됩니다.</p>
 <h2>글 한 편으로 네 가지 연습하기</h2>
 <p><strong>한자 → 본문</strong>에서 예문 「비 온 뒤의 종이배」를 열거나 직접 글을 붙여 넣으세요. <strong>원문을 완성한 뒤 병음을 수정하세요.</strong> 원문을 편집하면 문맥에 따라 발음을 다시 계산하고 해당 초안의 수동 수정을 지웁니다.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -515,7 +515,7 @@
 <li><a href="editor.html?type=strokes">필순</a>: 木을 입력하고 첫 칸의 본보기를 보며 다음 네 칸에서 새 획을 따라 쓰세요. 처음 사용할 때 9,574자의 필순을 불러옵니다. 자료가 없는 글자는 본보기만 나옵니다. 오프라인에서는 <code>vendor</code> 폴더를 유지하세요.</li>
 <li><a href="editor.html?type=names">이름</a>: 한 줄에 이름 하나씩 입력합니다. 이름당 줄 수(1~10)와 따라 쓰기 횟수를 따로 정합니다. 병음을 켜면 성씨의 발음을 확인하세요.</li>
 <li><a href="editor.html?type=grades">낱말</a>: 초등 1~6학년별로 두 목록(A, B)을 편집할 수 있습니다. 특정 교과서와 무관하게 직접 만든 목록입니다.</li>
-<li><a href="editor.html?type=poems">한시</a>: 12편 중 하나를 골라 병음과 함께 읽은 뒤 칸 쓰기로 바꿔 병음을 보고 한자를 쓰세요. 새로 고치기 전까지 시와 목록별로 초안이 유지됩니다.</li>
+<li><a href="editor.html?type=poems">한시</a>: 12편 중 하나를 골라 병음과 함께 읽은 뒤 칸 쓰기로 바꿔 병음을 보고 한자를 쓰세요. 시와 목록별로 초안이 유지됩니다.</li>
 </ul>
 <h2>다른 연습</h2>
 <ul>
@@ -546,7 +546,7 @@
 <p><a href="editor.html?type=article">Mở bài đọc mẫu</a> · <a href="examples.pdf">Xem mẫu in</a></p>
 <h2>Bắt đầu</h2>
 <p>Chọn <strong>Tiếng Việt</strong> trong trình đơn ngôn ngữ ở đầu trang. Khi đổi ngôn ngữ, các nút và đầu trang mặc định sẽ được dịch. Văn bản gốc, tiêu đề tự đặt và cách đọc đã sửa vẫn được giữ nguyên. Lần đầu mở trang, giao diện ở chế độ sáng. Nhấn <strong>Tối</strong> để đổi chế độ. Bản in và ảnh xuất ra luôn có nền trắng.</p>
-<p>Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở <code>editor.html</code> trong trình duyệt. Văn bản được xử lý trên thiết bị. <strong>Hãy xuất phiếu trước khi đóng hoặc tải lại trang.</strong> Trình duyệt ghi nhớ ngôn ngữ và giao diện nhưng không lưu bản nháp.</p>
+<p>Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở <code>editor.html</code> trong trình duyệt. Văn bản được xử lý trên thiết bị. Mặc định bản nháp mất khi tải lại. Bật “Giữ bản nháp khi tải lại” để lưu văn bản (kể cả tên), chỉnh sửa pinyin, câu hỏi và cài đặt trong thẻ này. Tắt để xóa bản lưu của trang này.</p>
 <h2>Một bài đọc, bốn cách luyện</h2>
 <p>Chọn <strong>Chữ Hán → Bài đọc</strong> để mở bài mẫu “Thuyền giấy sau mưa” hoặc dán văn bản của bạn. <strong>Hoàn tất văn bản trước khi sửa pinyin.</strong> Khi bạn sửa bản gốc, trình soạn sẽ xác định lại cách đọc theo ngữ cảnh và xóa các chỉnh sửa pinyin trong bản nháp đó.</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -597,7 +597,7 @@
 <li><a href="editor.html?type=strokes">Thứ tự nét</a>: Nhập 木. Xem chữ mẫu rồi tô nét mới trong từng ô của bốn ô tiếp theo. Lần đầu sử dụng, trình duyệt tải dữ liệu nét của 9.574 chữ. Chữ chưa có dữ liệu chỉ hiện chữ mẫu. Giữ thư mục <code>vendor</code> để dùng ngoại tuyến.</li>
 <li><a href="editor.html?type=names">Họ tên</a>: Nhập mỗi tên một dòng. Chọn 1–10 dòng cho mỗi tên và đặt riêng số lần tô. Khi bật pinyin, hãy kiểm tra cách đọc họ.</li>
 <li><a href="editor.html?type=grades">Từ vựng</a>: Mỗi lớp từ 1 đến 6 có hai danh sách A và B có thể chỉnh sửa. Các danh sách được biên soạn riêng, không theo sách giáo khoa cụ thể.</li>
-<li><a href="editor.html?type=poems">Thơ cổ</a>: Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng cho đến khi tải lại trang.</li>
+<li><a href="editor.html?type=poems">Thơ cổ</a>: Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng.</li>
 </ul>
 <h2>Các bài tập khác</h2>
 <ul>
@@ -628,7 +628,7 @@
 <p><a href="editor.html?type=article">開啟文章範例</a> · <a href="examples.pdf">查看列印樣張</a></p>
 <h2>開始使用</h2>
 <p>在頁面上方的語言選單選「繁體中文」。切換語言只會改變介面和預設頁首，原文、手動修正的讀音和自訂標題都會保留。首次開啟時使用日間模式，按「夜間」即可切換。列印和匯出的紙張一律為白底。</p>
-<p>如要離線使用，請下載並解壓縮整個專案，用瀏覽器開啟 <code>editor.html</code>。文字在本機處理。<strong>重新整理或關閉頁面前請先匯出</strong>，瀏覽器只會記住語言和主題，不會儲存草稿。</p>
+<p>如要離線使用，請下載並解壓縮整個專案，用瀏覽器開啟 <code>editor.html</code>。文字在本機處理。預設重新整理後重設。開啟「重新整理後保留本頁草稿」會在目前分頁暫存原文（含姓名）、校音、題目和設定。關閉開關可刪除本頁暫存副本。</p>
 <h2>用同一篇文章做四種練習</h2>
 <p>選「漢字字帖 → 文章」，開啟內建範例《雨後的紙船》，或貼上自己的文章。<strong>先定稿，再校音</strong>：更動原文會重新判讀上下文，清除這份草稿的手動校音。</p>
 <pre><code class="language-text">雨停了，我和爷爷沿着小河行走。
@@ -679,7 +679,7 @@
 <li><a href="editor.html?type=strokes">筆順</a>：輸入「木」，第一格是範字，再依序描寫每格新增的一筆。首次使用時載入 9,574 字的筆順資料。缺字只顯示範字，離線使用請保留 <code>vendor</code> 目錄。</li>
 <li><a href="editor.html?type=names">姓名</a>：每行一個姓名，各練 1–10 行，描紅次數另設。預設不印拼音，開啟後請核對姓氏讀音。</li>
 <li><a href="editor.html?type=grades">詞表</a>：一至六年級各有 A、B 兩組自編詞語，可自行修改，並非依特定課本編排。</li>
-<li><a href="editor.html?type=poems">古詩</a>：從 12 首中選一首，先讀拼音，再改用格子看拼音寫漢字。各首詩與各組詞表的草稿彼此獨立，重新整理後清空。</li>
+<li><a href="editor.html?type=poems">古詩</a>：從 12 首中選一首，先讀拼音，再改用格子看拼音寫漢字。各首詩與各組詞表的草稿彼此獨立。</li>
 </ul>
 <h2>其他練習</h2>
 <ul>

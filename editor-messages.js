@@ -1,5 +1,8 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
+  '刷新后保留本页草稿':['重新整理後保留本頁草稿','Keep drafts on reload','再読み込み後も下書きを保持','새로 고친 후 초안 유지','Conservar borradores al recargar','Garder les brouillons au rechargement','Giữ bản nháp khi tải lại'],
+  '已暂存到当前标签页':['已暫存到目前分頁','Saved in this tab','このタブに保存済み','현재 탭에 저장됨','Guardado en esta pestaña','Enregistré dans cet onglet','Đã lưu trong thẻ này'],
+  '草稿存储异常，请先导出':['草稿儲存異常，請先匯出','Draft storage error. Export first.','保存エラー。先に出力してください','저장 오류입니다. 먼저 내보내세요','Error al guardar. Exporta primero.','Erreur de stockage. Exportez d’abord.','Lỗi lưu bản nháp. Hãy xuất trước.'],
   '逐行抄写':['逐行抄寫','Copywork','書き写し'], '课文抄写':['課文抄寫','Copywork','文章の書き写し'],
   '每行格数':['每行格數','Cells per row','一行のマス数'], '原文样式':['原文樣式','Source text','原文の表示'],
   '深色范字':['深色範字','Solid model','濃い見本'], '整篇描红':['整篇描紅','Trace all','全文をなぞる'], '开头描红':['開頭描紅','Trace the start','冒頭をなぞる'],

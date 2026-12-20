@@ -6,7 +6,7 @@
 
 Choisissez **Français** dans le menu des langues en haut de la page. Le changement de langue traduit les commandes et l’en-tête par défaut. Votre texte, votre titre personnalisé et vos corrections restent en place. Le mode clair est actif à la première visite. Cliquez sur **Sombre** pour changer de thème. Les impressions et les images exportées gardent un fond blanc.
 
-Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez `editor.html` dans votre navigateur. Le texte est traité sur votre appareil. **Exportez votre fiche avant de fermer ou de recharger la page.** Le navigateur mémorise la langue et le thème, mais pas les brouillons.
+Pour travailler hors ligne, téléchargez et décompressez le projet complet, puis ouvrez `editor.html` dans votre navigateur. Le texte est traité sur votre appareil. Par défaut, le rechargement efface les brouillons. Activez « Garder les brouillons au rechargement » pour conserver le texte (noms compris), les corrections, les questions et les réglages dans cet onglet. Désactivez cette option pour supprimer la copie de cette page.
 
 ## Un texte, quatre exercices
 
@@ -39,7 +39,7 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 - [Traits](https://moge.i-dz.com/editor.html?type=strokes) : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier `vendor` pour travailler hors ligne.
 - [Noms](https://moge.i-dz.com/editor.html?type=names) : saisissez un nom par ligne. Choisissez de 1 à 10 lignes par nom et réglez séparément les copies à repasser. Si vous activez le pinyin, vérifiez la lecture des noms de famille.
 - [Listes](https://moge.i-dz.com/editor.html?type=grades) : chaque niveau de 1 à 6 propose deux listes modifiables (A et B), créées indépendamment des manuels scolaires.
-- [Poèmes](https://moge.i-dz.com/editor.html?type=poems) : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon jusqu’au rechargement de la page.
+- [Poèmes](https://moge.i-dz.com/editor.html?type=poems) : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon.
 
 ## Autres exercices
 

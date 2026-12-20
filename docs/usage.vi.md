@@ -6,7 +6,7 @@
 
 Chọn **Tiếng Việt** trong trình đơn ngôn ngữ ở đầu trang. Khi đổi ngôn ngữ, các nút và đầu trang mặc định sẽ được dịch. Văn bản gốc, tiêu đề tự đặt và cách đọc đã sửa vẫn được giữ nguyên. Lần đầu mở trang, giao diện ở chế độ sáng. Nhấn **Tối** để đổi chế độ. Bản in và ảnh xuất ra luôn có nền trắng.
 
-Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở `editor.html` trong trình duyệt. Văn bản được xử lý trên thiết bị. **Hãy xuất phiếu trước khi đóng hoặc tải lại trang.** Trình duyệt ghi nhớ ngôn ngữ và giao diện nhưng không lưu bản nháp.
+Để dùng ngoại tuyến, tải toàn bộ dự án, giải nén rồi mở `editor.html` trong trình duyệt. Văn bản được xử lý trên thiết bị. Mặc định bản nháp mất khi tải lại. Bật “Giữ bản nháp khi tải lại” để lưu văn bản (kể cả tên), chỉnh sửa pinyin, câu hỏi và cài đặt trong thẻ này. Tắt để xóa bản lưu của trang này.
 
 ## Một bài đọc, bốn cách luyện
 
@@ -39,7 +39,7 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 - [Thứ tự nét](https://moge.i-dz.com/editor.html?type=strokes): Nhập 木. Xem chữ mẫu rồi tô nét mới trong từng ô của bốn ô tiếp theo. Lần đầu sử dụng, trình duyệt tải dữ liệu nét của 9.574 chữ. Chữ chưa có dữ liệu chỉ hiện chữ mẫu. Giữ thư mục `vendor` để dùng ngoại tuyến.
 - [Họ tên](https://moge.i-dz.com/editor.html?type=names): Nhập mỗi tên một dòng. Chọn 1–10 dòng cho mỗi tên và đặt riêng số lần tô. Khi bật pinyin, hãy kiểm tra cách đọc họ.
 - [Từ vựng](https://moge.i-dz.com/editor.html?type=grades): Mỗi lớp từ 1 đến 6 có hai danh sách A và B có thể chỉnh sửa. Các danh sách được biên soạn riêng, không theo sách giáo khoa cụ thể.
-- [Thơ cổ](https://moge.i-dz.com/editor.html?type=poems): Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng cho đến khi tải lại trang.
+- [Thơ cổ](https://moge.i-dz.com/editor.html?type=poems): Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng.
 
 ## Các bài tập khác
 
