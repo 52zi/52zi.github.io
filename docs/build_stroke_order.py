@@ -31,29 +31,41 @@ def fetch(name, digest):
 
 
 def build_components(codes, outlines, targets):
-    # 仅采用单层、无歧义或明确标有大陆字形的拆分，逐类比对整字与部件笔顺。
+    # 优先使用完整部件，最多向下拆三层；每层均需核对整字码。
     rev = '86b4d16159f0079437870408f0ca186e529015db'
     ids = fetch(f'https://raw.githubusercontent.com/cjkvi/cjkvi-ids/{rev}/ids.txt',
                 'bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6')
     license_text = fetch('https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-2.0-only.txt',
                          'aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3')
-    parts = {}
+    candidates = {}
     for line in ids.decode().splitlines():
         fields = line.split('\t')
         if len(fields) < 3 or fields[1] not in targets:
             continue
         c = fields[1]
         options = [s.split('[')[0] for s in fields[2:] if '[' not in s or 'G' in s.partition('[')[2]]
-        if len(options) != 1 or not re.fullmatch('⿰..|⿱..|⿴囗.', options[0]):
-            continue
-        op, a, b = options[0]
-        if any(p not in codes or outlines.get(p) != len(codes[p]) for p in (a,b)):
-            continue
-        sequence = codes[a] + codes[b]
+        if len(options) == 1 and re.fullmatch('[⿰⿱]..|[⿲⿳]...|⿴囗.|⿺冘水', options[0]):
+            candidates[c] = options[0]
+
+    def expand(c, depth):
+        if c not in codes:
+            return None
+        if outlines.get(c) == len(codes[c]):
+            return c
+        if not depth or c not in candidates:
+            return None
+        op, *children = candidates[c]
+        leaves = [expand(p, depth-1) for p in children]
+        if not all(leaves):
+            return None
+        sequence = ''.join(codes[p] for p in children)
         if op == '⿴':
-            sequence = '25' + codes[b] + '1'
+            sequence = '25' + codes[children[1]] + '1'
         if sequence == codes[c]:
-            parts[c] = options[0]
+            return op + ''.join(leaves)
+
+    parts = {c:s for c in candidates if (s := expand(c, 3))}
+    assert parts.get('沊') == '⿺冘水' and codes['沊'] == '45352534'
     notice = f'''/* Copyright (c) 2014-2017 CJKVI Database, based on CHISE IDS Database.
  * https://github.com/cjkvi/cjkvi-ids/tree/{rev}
  * GPL v2, see component-ids.LICENSE. No warranty. Modified 2026-12-20:
@@ -62,7 +74,7 @@ def build_components(codes, outlines, targets):
     data = json.dumps(parts, ensure_ascii=False, indent=1)
     (VENDOR / 'component-ids.LICENSE').write_bytes(license_text)
     (VENDOR / 'component-ids.js').write_bytes((notice + 'window.mogeComponents = ' + data + ';\n').encode())
-    for op in '⿰⿱⿴':
+    for op in '⿰⿱⿴⿲⿳⿺':
         group = [(c,s) for c,s in parts.items() if s.startswith(op)]
         print(op, len(group), group[:6])
 

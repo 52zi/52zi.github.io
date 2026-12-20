@@ -51,31 +51,51 @@ function createDictionary() {
   }
   // 部件按实际墨迹居中，限制放大倍数，避免把“一”等细笔画拉满半格。
   function compose(ids) {
-    const [op,a,b] = ids;
-    const group = p => `<g>${Practice.paths[p].map(d=>`<path d="${d}"/>`).join('')}</g>`;
-    $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${current}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)" fill="#183b34">${group(a)}${group(b)}</g></svg>`;
-    const [first,second] = $('glyph').querySelectorAll('svg > g > g');
+    $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${current}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)" fill="#183b34"></g></svg>`;
+    const tokens = [...ids];
     function fit(node,x,y,w,h) {
       const box = node.getBBox();
       const sx = Math.min(1.05,w/box.width), sy = Math.min(1.05,h/box.height);
       node.setAttribute('transform',`translate(${x} ${y}) scale(${sx} ${sy}) translate(${-box.x-box.width/2} ${-box.y-box.height/2})`);
     }
-    if (op === '⿴') {
-      // 原库囗的内空范围约 x=292..743, y=165..690；末横移到内件之后。
-      fit(second,517,427,406,474);
-      first.parentNode.append(first.lastElementChild);
-    } else {
-      const ratio = Math.max(.30,Math.min(.70,Math.sqrt(Practice.paths[a].length)/(Math.sqrt(Practice.paths[a].length)+Math.sqrt(Practice.paths[b].length))));
-      const size = 900*ratio;
-      if (op === '⿰') {
-        fit(first,46+size/2,388,size,900);
-        fit(second,528+size/2,388,900-size,900);
-      } else {
-        fit(first,512,854-size/2,900,size);
-        fit(second,512,372-size/2,900,900-size);
+    // IDS 为前缀表达式，先排子组再测量父组。DOM 顺序就是动画顺序。
+    function draw(node) {
+      const op = tokens.shift();
+      if (Practice.paths[op]) {
+        node.innerHTML = Practice.paths[op].map(d=>`<path d="${d}"/>`).join('');
+        return op;
       }
+      const count = '⿲⿳'.includes(op) ? 3 : 2;
+      const groups = Array.from({length:count},()=>node.appendChild(document.createElementNS(node.namespaceURI,'g')));
+      const names = groups.map(draw);
+      const [first,second] = groups;
+      if (op === '⿴') {
+        // 原库囗的内空范围约 x=292..743, y=165..690；末横移到内件之后。
+        fit(second,517,427,406,474);
+        node.append(first.lastElementChild);
+      } else if (op === '⿺') {
+        // 沊：冘的竖弯钩托住水，不能把整个冘等比例缩到左边。
+        for (const path of [...first.children].slice(0,3)) path.setAttribute('transform','scale(.58 1)');
+        first.lastElementChild.setAttribute('transform','translate(-310 0) scale(1.32 1)');
+        fit(second,674,450,422,614);
+      } else {
+        const horizontal = '⿰⿲'.includes(op);
+        const weights = groups.map(g=>Math.sqrt(g.querySelectorAll('path').length));
+        const sum = weights.reduce((a,b)=>a+b);
+        const ratio = Math.max(.30,Math.min(.70,weights[0]/sum));
+        let offset = 0;
+        groups.forEach((g,i)=>{
+          const size = count === 2 ? 900*(i ? 1-ratio : ratio) : 868*(.16+.52*weights[i]/sum);
+          const center = offset+size/2;
+          if (horizontal) fit(g,46+center,388,size,900);
+          else fit(g,512,854-center,900,size);
+          offset += size+32;
+        });
+      }
+      return names.join(' + ');
     }
-    $('orderHint').textContent = `${t('部件组合示意')} · ${current}：${a} + ${b}`;
+    const label = draw($('glyph').querySelector('svg > g'));
+    $('orderHint').textContent = `${t('部件组合示意')} · ${current}：${label}`;
   }
   async function lookup(c,record=true) {
     pause();

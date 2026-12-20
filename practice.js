@@ -107,14 +107,16 @@ const Practice = (() => {
       if (!code) return {part};
       try {
         if (!window.mogeComponents) {
-          await (componentsPending ||= scriptData('vendor/component-ids.js?v=1',() => {
+          await (componentsPending ||= scriptData('vendor/component-ids.js?v=2',() => {
             if (!window.mogeComponents) throw new Error('Missing component index');
           }).finally(() => { componentsPending = null; }));
         }
         const ids = window.mogeComponents[c];
         if (ids) {
-          await load(ids.slice(1));
-          if (paths[ids[1]]?.length + paths[ids[2]]?.length === code.length) return {code,ids};
+          // 多层拆分只加载叶子字形，重复部件仍逐次计入笔数。
+          const leaves = ids.replace(/[⿰⿱⿲⿳⿴⿺]/gu,'');
+          await load(leaves);
+          if ([...leaves].reduce((n,p)=>n+paths[p].length,0) === code.length) return {code,ids};
         }
       } catch {
         // 拆分表或部件缺失时保留五类码，下次查字可重新加载。

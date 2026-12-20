@@ -64,6 +64,24 @@ with sync_playwright() as pw:
         if i in (3,7):
             char, idx = ('水',0) if i == 3 else ('囗',2)
             assert check.locator('#glyph path[fill="#be462e"]').get_attribute('d') == check.evaluate(f'Practice.paths["{char}"][{idx}]')
+    # 沊先冘后水，播放时检查字形和标签同步，结束后能重新单步。
+    check.fill('#search input', '沊')
+    check.click('#search button')
+    check.wait_for_selector('#glyph svg[aria-label="沊"]')
+    assert check.evaluate('''() => [...document.querySelectorAll('#glyph path')].map(p=>p.getAttribute('d')).join() ===
+        [...Practice.paths.冘,...Practice.paths.水].join()''')
+    check.click('#play')
+    check.wait_for_function('''() => document.querySelector('#orderSteps span:nth-child(5)[aria-current=step]') &&
+        document.querySelector('#glyph path[fill="#be462e"]').getAttribute('d') === Practice.paths.水[0]''')
+    check.wait_for_selector('#progress:has-text("8 / 8 笔")')
+    check.click('#step')
+    assert check.inner_text('#progress') == '1 / 8 笔'
+    for c in '嫐亯徾':
+        check.fill('#search input', c)
+        check.click('#search button')
+        check.wait_for_selector(f'#glyph svg[aria-label="{c}"]')
+        assert check.locator('#glyph path').count() == check.evaluate('c=>Unihan[c][1]', c)
+        assert check.evaluate('document.body.scrollWidth <= innerWidth')
     check.fill('#search input', '丼')
     check.click('#search button')
     check.wait_for_selector('#orderSteps span')
