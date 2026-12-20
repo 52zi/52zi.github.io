@@ -39,7 +39,7 @@ def build():
     notice = f'''/* AnimCJK graphicsZhHans/Hant, https://github.com/parsimonhi/animCJK/tree/{REV}
  * Copyright (C) 1999 Arphic Technology Co., Ltd. Arphic Public License (../ARPHICPL.TXT).
  * Freely redistributable, no warranty. Modified 2026-12-20: subset, ordered outlines only,
- * gzip/base64 shards. Rebuild with docs/build_extra_strokes.py. */
+ * gzip/base64 shards. Rebuild with tools/build_extra_strokes.py. */
 '''
     for bucket in range(16):
         key = f'{bucket:x}'

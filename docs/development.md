@@ -1,6 +1,6 @@
 # 开发指南
 
-[返回文档中心](README.md) · [优化评审](review.md)
+[返回文档中心](README.md) · [开发规范与发布](workflow.md) · [优化评审](review.md)
 
 ## 运行与依赖
 
@@ -8,9 +8,9 @@
 
 首页 `index.html` 有独立样式和可选的[广告接入点](adsense.md)。`editor.html?type=article` 打开文章模板；`type` 只接受 `modes` 中已有的子类型，缺省或未知值回到汉字词组。链接中不包含用户输入的内容。
 
-各页先由 `preferences.js` 设置首屏语言和主题，再按顺序加载对应的词典（`site-messages.js` 或 `editor-messages.js`）及 `interface.js`。界面静态文案以简体中文为键，也可在纯文本元素上指定 `data-msg`。动态文案用 `t('文案 {n}',{n})`，原文、手工标题和拼音均不作为翻译键。深色界面样式在 `preferences.css` 的 `@media screen` 内。
+各页先由 `assets/shared/preferences.js` 设置首屏语言和主题，再按顺序加载对应的词典（`assets/i18n/site-messages.js` 或 `assets/i18n/editor-messages.js`）及 `assets/shared/interface.js`。界面静态文案以简体中文为键，也可在纯文本元素上指定 `data-msg`。动态文案用 `t('文案 {n}',{n})`，原文、手工标题和拼音均不作为翻译键。深色界面样式在 `assets/shared/preferences.css` 的 `@media screen` 内。
 
-编辑器 `editor.html` 随后用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`practice.js`、`layout.js`、`paper.js`、`app.js`。`Practice`、`Layout` 和 `Paper` 是普通脚本中的顶层常量；`app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#素材来源与许可证)。
+编辑器 `editor.html` 随后用 `defer` 顺序加载 `vendor/pinyin-pro.js`、`assets/shared/practice.js`、`assets/editor/layout.js`、`assets/editor/paper.js`、`assets/editor/app.js`。`Practice`、`Layout` 和 `Paper` 是普通脚本中的顶层常量；`assets/editor/app.js` 用立即执行函数封装界面状态。使用相对路径，兼容本地文件和 GitHub Pages 项目子路径。第三方版本及许可证见[依赖说明](../README.md#素材来源与许可证)。
 
 ## 一次编辑如何到达打印页
 
@@ -28,8 +28,8 @@
 
 | 状态 | 所在位置 | 更新规则 |
 |---|---|---|
-| `source`、`options`、`fixes` | `app.js` 的 `drafts`，以 `variant:preset` 为键 | 各子类型、各词表与诗作独立；原文变化清空 `fixes`；「恢复默认」替换当前 `options`。 |
-| `pageSettings` | `app.js` | 四边距和页眉、页码等开关共享。标题文字属于 `options.title`。 |
+| `source`、`options`、`fixes` | `assets/editor/app.js` 的 `drafts`，以 `variant:preset` 为键 | 各子类型、各词表与诗作独立；原文变化清空 `fixes`；「恢复默认」替换当前 `options`。 |
+| `pageSettings` | `assets/editor/app.js` | 四边距和页眉、页码等开关共享。标题文字属于 `options.title`。 |
 | `model` | `Layout.paginate()` 返回值 | 根据当前原文、设置快照和已确认的读音生成。临时的无效校音不会替换它。 |
 | `page`、`zoom`、`viewMode` | 页面状态及预览下拉框 | 页索引从 0 开始，显示时加 1。`zoom=0` 表示自动适宽。 |
 
@@ -60,7 +60,7 @@
 
 ## 核对 A4 分页
 
-`app.js` 中 `setPaper()` 将纸型与方向转换成毫米宽高，写入 `pageSettings.paper`、预览宽高比和打印 `@page`。`layout.js` 按该尺寸分页，`paper.js` 从同一快照生成 SVG，并按其 `viewBox` 换算 PNG 像素。文章字号用 `pt × 25.4 / 72` 换算。下面以默认 A4 纵向的词组模板为例：
+`assets/editor/app.js` 中 `setPaper()` 将纸型与方向转换成毫米宽高，写入 `pageSettings.paper`、预览宽高比和打印 `@page`。`assets/editor/layout.js` 按该尺寸分页，`assets/editor/paper.js` 从同一快照生成 SVG，并按其 `viewBox` 换算 PNG 像素。文章字号用 `pt × 25.4 / 72` 换算。下面以默认 A4 纵向的词组模板为例：
 
 ```text
 可用宽 = 210 − 左 15 − 右 15 = 180 mm
@@ -76,13 +76,13 @@
 
 ## 更新课堂工具
 
-`school.js` 生成题目和控笔曲线。口算题保存在当前草稿的 `options.problems` 中，改变运算、数值上限、题数或换题时更新。答案页复用题页的行数据。`import.js` 在弹窗内读取工作表，只在确认后用 `edit()` 更新原文。表格文件、预览和校音都不写入本地存储。
+`assets/editor/school.js` 生成题目和控笔曲线。口算题保存在当前草稿的 `options.problems` 中，改变运算、数值上限、题数或换题时更新。答案页复用题页的行数据。`assets/editor/import.js` 在弹窗内读取工作表，只在确认后用 `edit()` 更新原文。表格文件和导入预览不保存。开启本页草稿后，确认导入的原文、有效校音及题目可进入当前标签页的 `sessionStorage`。
 
-`excel.html`、`math.html`、`pinyin.html`、`pen.html`、`blank.html` 共用 `editor.html`。修改模板或 `docs/build_tools.py` 后执行 `python docs/build_tools.py` 并提交生成文件。`school-messages.js` 需在页面词典之后、`interface.js` 之前执行。
+`excel.html`、`math.html`、`pinyin.html`、`pen.html`、`blank.html` 共用 `editor.html`。修改模板或 `tools/build_tools.py` 后执行 `python tools/build_tools.py` 并提交生成文件。`assets/i18n/school-messages.js` 需在页面词典之后、`assets/shared/interface.js` 之前执行。
 
 ## 更新多语言使用指南
 
-修改 `docs/usage.md` 和 `docs/usage.<语言代码>.md`。第一段依次链接文档中心、文章示例和 PDF 样张。运行 `python -m pip install markdown-it-py` 后，在仓库根目录执行 `python docs/build_guide.py`，将生成的 `guide.html` 与 Markdown 一起提交。仅更新指南需要此步骤；网页本身不依赖 Python 或在线翻译服务。
+修改 `docs/usage.md` 和 `docs/usage.<语言代码>.md`。第一段依次链接文档中心、文章示例和 PDF 样张。运行 `python -m pip install markdown-it-py` 后，在仓库根目录执行 `python tools/build_guide.py`，将生成的 `guide.html` 与 Markdown 一起提交。仅更新指南需要此步骤；网页本身不依赖 Python 或在线翻译服务。
 
 ## 性能和页码约定
 
@@ -101,11 +101,12 @@
 - **改格线或字体**：验证预览、SVG、PNG、PDF 四种结果。PNG 回放路径、文字、行组平移和笔画填充矩阵；新增 SVG 图元时同步扩展 `Paper.png()`。替换 Andika 还要校准 `ruledRows()` 的 x 高比例。
 - **改滚动**：`.previewPage` 空框维持所选纸张比例；`pageStep()` 读取实际高度和容器的 `row-gap`。不要按已挂载的 SVG 数量推算总页数。
 
-从仓库根目录执行以下检查。Python 只用于测试，安装依赖和浏览器时需要联网。
+从仓库根目录执行以下检查。Python 用于生成、审计和测试，安装依赖和浏览器时需要联网。
 
 ```sh
-python -m pip install playwright pymupdf openpyxl
+python -m pip install -r tools/requirements.txt
 python -m playwright install chromium
+python tools/audit.py
 python tests/smoke.py
 ```
 

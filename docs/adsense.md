@@ -1,6 +1,6 @@
 # 首页 Google AdSense 接入方案
 
-[返回文档中心](README.md) · [首页](../index.html) · [配置文件](../home-sponsor.js) · [隐私说明](../privacy.html)
+[返回文档中心](README.md) · [首页](../index.html) · [配置文件](../assets/site/home-sponsor.js) · [隐私说明](../privacy.html)
 
 **当前状态：关闭。** 已指定站点主机名 `moge.i-dz.com`，尚未配置广告账号、广告单元或同意管理平台（CMP）。默认页面不向 Google 请求广告，也不展示空白广告框。上线分成网站审核、同意管理和广告投放三个步骤。
 
@@ -31,7 +31,7 @@
 
 ## 4. 启用与回退
 
-编辑 `home-sponsor.js` 顶部的 `config`：
+编辑 `assets/site/home-sponsor.js` 顶部的 `config`：
 
 | 字段 | 含义 |
 |---|---|
@@ -40,7 +40,7 @@
 | `slot` | 展示广告单元的数字字符串 `data-ad-slot`。 |
 | `enabled` | 其余配置及同意流程就绪后改为 `true`。 |
 
-让 CMP 的站点适配脚本在 `home-sponsor.js` 之后初始化，在首次读取和后续更新同意结果时，仅在确认允许请求广告的分支调用 `window.loadMogeAd?.()`。**只改 `enabled` 不会投放广告**。入口校验域名及 HTTPS，每次打开首页最多加载一次，不自动刷新广告。
+让 CMP 的站点适配脚本在 `assets/site/home-sponsor.js` 之后初始化，在首次读取和后续更新同意结果时，仅在确认允许请求广告的分支调用 `window.loadMogeAd?.()`。**只改 `enabled` 不会投放广告**。入口校验域名及 HTTPS，每次打开首页最多加载一次，不自动刷新广告。
 
 用浏览器网络面板核对：本地、测试域名和未授权状态不请求 AdSense；授权成功后只有首页初始化一个广告位；手机宽度下广告不遮挡正文。不要点击自己的广告。需要暂停时将 `enabled` 改回 `false` 并重新部署。
 

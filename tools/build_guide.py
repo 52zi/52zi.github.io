@@ -4,7 +4,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 
-DOCS = Path(__file__).resolve().parent
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
 markdown = MarkdownIt('commonmark', {'html': False}).enable('table')
 
 
@@ -20,7 +20,7 @@ def render_guide(path):
 
 
 template = '''<!doctype html>
-<!-- 由 docs/build_guide.py 生成，请编辑 docs/usage*.md。 -->
+<!-- 由 tools/build_guide.py 生成，请编辑 docs/usage*.md。 -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -29,9 +29,9 @@ template = '''<!doctype html>
   <meta name="description" content="学习如何用墨格字帖制作田字格描红、拼音默写、英文和数字练习纸，校正多音字，设置纸张尺寸，打印或导出 PDF、PNG 和 SVG。">
   <link rel="canonical" href="https://moge.i-dz.com/guide.html">
   <link rel="icon" href="mark.svg">
-  <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="home.css?v=8lang1">
-  <link rel="stylesheet" href="preferences.css?v=8lang1">
+  <script src="assets/shared/preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="assets/site/home.css?v=8lang1">
+  <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
   <style>
     .prose{max-width:800px;overflow-wrap:anywhere}
     .prose h1{font-size:clamp(28px,5vw,40px);margin-top:0}
@@ -54,10 +54,10 @@ template = '''<!doctype html>
     const requested = new URLSearchParams(location.search).get('lang');
     if (Object.hasOwn(Preferences.languages,requested)) document.documentElement.lang = requested;
   </script>
-  <link rel="stylesheet" href="navigation.css?v=menu2">
-  <script defer src="interface.js?v=tools1"></script>
-  <script defer src="navigation.js?v=menu2"></script>
-  <script defer src="analytics.js"></script>
+  <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
+  <script defer src="assets/shared/interface.js?v=tools1"></script>
+  <script defer src="assets/shared/navigation.js?v=menu2"></script>
+  <script defer src="assets/shared/analytics.js"></script>
 </head>
 <body>
   <header><div class="wrap top">

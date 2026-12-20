@@ -12,7 +12,7 @@
 
 开启「刷新后保留本页草稿」后，编辑器将本页各练习的原文、有效校音、标题、排版、纸张设置和口算题暂存到当前标签页的 `sessionStorage`。关闭开关会删除本页暂存副本，不清空正在编辑的内容。浏览器恢复标签页时可能一并恢复草稿。共享设备上请保持关闭；离线文件或隐私设置可能限制存储，重要内容请先导出。
 
-[五页打印样张](examples.pdf) · [文档中心](docs/README.md) · [开发指南](docs/development.md) · [优化评审](docs/review.md) · [参考项目分析](ANALYSIS.md) · [开发清单](TODO.md)
+[五页打印样张](examples.pdf) · [文档中心](docs/README.md) · [开发指南](docs/development.md) · [优化评审](docs/review.md) · [参考项目分析](docs/ANALYSIS.md) · [开发清单](docs/TODO.md)
 
 ## 课堂工具
 
@@ -26,9 +26,9 @@
 
 组合示意包括 12 个品字形字（如「龘」）和 8,465 个带五类码的字。后者使用 [CJKVI / CHISE 拆分表](https://github.com/cjkvi/cjkvi-ids) 的[筛选子集](vendor/component-ids.js)，按 [GPL v2](vendor/component-ids.LICENSE) 独立分发。左右、上下、左中右、上中下结构最多拆三层，逐层核对五类顺序。全包围限「囗」末横封口，半包围目前单独适配「沊」（先冘后水）。独体字作偏旁时笔形、比例可能变化，组合图仅供参考。部件加载失败仍可查看五类码。
 
-更新轮廓库后运行 `python docs/build_stroke_order.py`，从 [FeiJiang Ye 汉字码表](https://github.com/yefeijiang/Chinese-characters-code-table) 重新生成 [离线参考表（含 BSD-2-Clause 许可）](vendor/stroke-order.js)。脚本排除已有轮廓，校验码点、编码范围及 Unihan 总笔画，输出缺字清单。笔画数一致不代表逐笔次序经教材核验。上线更新码表时同步更新 `practice.js` 的资源版本。
+更新轮廓库后运行 `python tools/build_stroke_order.py`，从 [FeiJiang Ye 汉字码表](https://github.com/yefeijiang/Chinese-characters-code-table) 重新生成 [离线参考表（含 BSD-2-Clause 许可）](vendor/stroke-order.js)。脚本排除已有轮廓，校验码点、编码范围及 Unihan 总笔画，输出缺字清单。笔画数一致不代表逐笔次序经教材核验。上线更新码表时同步更新 `assets/shared/practice.js` 的资源版本。
 
-补充数据于 2026-12-20 从 `graphicsZhHans.txt`、`graphicsZhHant.txt` 提取与字典总笔画数一致的有序轮廓，按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。运行 `python docs/build_extra_strokes.py` 可重新生成 [字典补充包](vendor/extra-strokes)。
+补充数据于 2026-12-20 从 `graphicsZhHans.txt`、`graphicsZhHant.txt` 提取与字典总笔画数一致的有序轮廓，按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。运行 `python tools/build_extra_strokes.py` 可重新生成 [字典补充包](vendor/extra-strokes)。
 
 | 页面 | 用法 |
 |---|---|
@@ -104,7 +104,7 @@
 
 自行部署时，请更换或移除 `CNAME`，并同步更新页面规范网址、站点地图、统计与广告配置、仓库链接、联系邮箱和隐私说明。
 
-站点通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://moge.i-dz.com` 加载。访问量按各页规范路径归并，离线版不加载统计。
+站点通过 [analytics.js](assets/shared/analytics.js) 接入百度统计，仅在 `https://moge.i-dz.com` 加载。访问量按各页规范路径归并，离线版不加载统计。
 
 [robots.txt](robots.txt) 已声明 [XML 站点地图](sitemap.xml)。另外提供[纯文本地图](sitemap.txt)，方便站长在抓取异常时单独提交和排查。新增页面时同步更新两份地图和页面的规范网址。站长可在以下平台验证 `https://moge.i-dz.com/` 并提交 `https://moge.i-dz.com/sitemap.xml`：
 
@@ -112,7 +112,7 @@
 - [百度搜索资源平台](https://ziyuan.baidu.com/site/index)：添加并验证站点，在[普通收录](https://ziyuan.baidu.com/linksubmit/index)中按可用方式提交站点地图或页面地址。
 - 其他站长平台：[360 搜索](https://zhanzhang.so.com/) · [搜狗](https://zhanzhang.sogou.com/) · [神马](https://zhanzhang.sm.cn/) · [头条搜索](https://zhanzhang.toutiao.com/)。站点验证方式和提交权限以各平台后台为准。
 
-网页发布生效后可运行 `python docs/indexnow.py index.html editor.html guide.html privacy.html`，仅保留本次有更新的文件名。[IndexNow](https://www.indexnow.org/faq) 会将通知共享给参与方，包括 Bing、Yandex、Naver、Seznam.cz、Yep 和 Amazon。根目录中与验证值同名的 `.txt` 文件必须公开。HTTP 200 表示收到通知，202 表示等待验证；是否收录由各搜索引擎决定。
+网页发布生效后可运行 `python tools/indexnow.py index.html editor.html guide.html privacy.html`，仅保留本次有更新的文件名。[IndexNow](https://www.indexnow.org/faq) 会将通知共享给参与方，包括 Bing、Yandex、Naver、Seznam.cz、Yep 和 Amazon。根目录中与验证值同名的 `.txt` 文件必须公开。HTTP 200 表示收到通知，202 表示等待验证；是否收录由各搜索引擎决定。
 
 首页预留一个自适应广告位，默认关闭。[查看广告位预览](https://moge.i-dz.com/?ads=preview#sponsor)只显示本地示意框。启用前请阅读 [Google AdSense 接入方案](docs/adsense.md)。本站的[隐私说明](privacy.html)可从首页底部访问。
 
@@ -124,28 +124,31 @@
 
 墨格字帖的界面、排版和导出代码使用 [MIT 许可证](LICENSE)。首页样张节选自唐代孟浩然《春晓》。中英文编辑器中的纸船短文为本项目编写，示范如何在同一语境中练习“行走”和“银行”。
 
-[设计调研](ANALYSIS.md) 记录了参考的公开站点、开源项目和实现差异。随项目分发的拼音库和字体分别按下列原许可使用。古诗选自唐宋作品，题目和作者见 [practice.js](practice.js)。
+[设计调研](docs/ANALYSIS.md) 记录了参考的公开站点、开源项目和实现差异。随项目分发的拼音库和字体分别按下列原许可使用。古诗选自唐宋作品，题目和作者见 [practice.js](assets/shared/practice.js)。
 
-[笔顺数据](vendor/strokes.js) 来自 [hanzi-writer-data 2.0.1](https://github.com/chanind/hanzi-writer-data)，源自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 与文鼎字体（© 1999 Arphic Technology Co., Ltd.）。2026-12-19 仅提取有序笔画轮廓，默认八字独立加载，其余按码点拆为 [256 个压缩分片](vendor/strokes)，坐标与笔顺不变。该数据按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。再分发须保留原许可和修改声明。运行 `python docs/build_strokes.py` 可下载、校验并重新生成数据，也可在命令后指定本地 npm `.tgz` 包。发布及离线复制时须包含整个 `vendor/strokes/` 目录。
+[笔顺数据](vendor/strokes.js) 来自 [hanzi-writer-data 2.0.1](https://github.com/chanind/hanzi-writer-data)，源自 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 与文鼎字体（© 1999 Arphic Technology Co., Ltd.）。2026-12-19 仅提取有序笔画轮廓，默认八字独立加载，其余按码点拆为 [256 个压缩分片](vendor/strokes)，坐标与笔顺不变。该数据按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。再分发须保留原许可和修改声明。运行 `python tools/build_strokes.py` 可下载、校验并重新生成数据，也可在命令后指定本地 npm `.tgz` 包。发布及离线复制时须包含整个 `vendor/strokes/` 目录。
 
 ## 修改与检查
 
-- `docs/build_tools.py`：修改 `editor.html` 后运行 `python docs/build_tools.py`，同步更新五个独立工具页。每页直接加载对应练习，具有独立标题、说明和规范网址。
-- `school.js`、`school-messages.js`：口算出题、答案分页、控笔轨迹和课堂工具词典。
-- `import.js`：表格在本机解析。读取 `.xlsx` 时按需加载 [read-excel-file 9.3.29](https://www.npmjs.com/package/read-excel-file/v/9.3.29) 的浏览器包。请随包保留 [read-excel-file](vendor/read-excel-file.LICENSE)、[fflate](vendor/fflate.LICENSE) 和 [saxen](vendor/saxen.LICENSE) 的 MIT 许可。
-- `index.html`、`home.css`：站点首页、样张和使用指南。
-- `editor.html`、`style.css`：编辑区、预览区和打印样式。
-- `app.js`：示例、设置、按模式保存草稿、校音和导出事件。
-- `practice.js`：分年级词表、古诗、短语读音和笔顺数据加载。
-- `layout.js`：注音、分词、描红、英文测宽、毫米分页。
-- `paper.js`：生成每页 SVG，或把相同图元绘制到 Canvas 输出 PNG。
+先读[目录与开发规范](docs/workflow.md)和[项目审计](docs/audit.md)。复制离线版时同时保留 `assets/` 与 `vendor/`。
+
+- `tools/build_tools.py`：修改 `editor.html` 后运行 `python tools/build_tools.py`，同步更新五个独立工具页。每页直接加载对应练习，具有独立标题、说明和规范网址。
+- `assets/editor/school.js`、`assets/i18n/school-messages.js`：口算出题、答案分页、控笔轨迹和课堂工具词典。
+- `assets/editor/import.js`：表格在本机解析。读取 `.xlsx` 时按需加载 [read-excel-file 9.3.29](https://www.npmjs.com/package/read-excel-file/v/9.3.29) 的浏览器包。请随包保留 [read-excel-file](vendor/read-excel-file.LICENSE)、[fflate](vendor/fflate.LICENSE) 和 [saxen](vendor/saxen.LICENSE) 的 MIT 许可。
+- `index.html`、`assets/site/home.css`：站点首页、样张和使用指南。
+- `editor.html`、`assets/editor/style.css`：编辑区、预览区和打印样式。
+- `assets/editor/app.js`：示例、设置、按模式保存草稿、校音和导出事件。
+- `assets/shared/practice.js`：分年级词表、古诗、短语读音和笔顺数据加载。
+- `assets/editor/layout.js`：注音、分词、描红、英文测宽、毫米分页。
+- `assets/editor/paper.js`：生成每页 SVG，或把相同图元绘制到 Canvas 输出 PNG。
 - `vendor/`：来自 npm 的 [pinyin-pro 3.29.5](https://github.com/zh-lx/pinyin-pro)（[MIT](vendor/pinyin-pro.LICENSE)）和 [@fontsource/andika 5.3.1](https://fontsource.org/fonts/andika) 的 Latin、Latin Extended 400 字重（[OFL 1.1](vendor/andika.LICENSE)）。分发时保留许可证。
 
 运行自动化检查需要 Python：
 
 ```sh
-python -m pip install playwright pymupdf openpyxl
+python -m pip install -r tools/requirements.txt
 python -m playwright install chromium
+python tools/audit.py
 python tests/smoke.py
 python tests/lessons.py
 ```

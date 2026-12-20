@@ -1,4 +1,4 @@
-"""网页发布后运行 python docs/indexnow.py index.html guide.html 通知搜索引擎。"""
+"""网页发布后运行 python tools/indexnow.py index.html guide.html 通知搜索引擎。"""
 import argparse
 import json
 from pathlib import Path

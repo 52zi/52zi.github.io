@@ -41,7 +41,7 @@
 
 ## 4. 本地实现的关键
 
-**第一步：先注音，后分行。** 在 `layout.js` 中取结构化结果，而非把拼音字符串按空格拆开再和原文硬配对：
+**第一步：先注音，后分行。** 在 `assets/editor/layout.js` 中取结构化结果，而非把拼音字符串按空格拆开再和原文硬配对：
 
 ```js
 const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'});
@@ -50,11 +50,11 @@ const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'
 
 同一个「行」在两处读音不同。如果先逐字转换，或先把「银」「行」拆到两页，就丢失上下文。按结果中的 `origin` 保留标点、换行、非汉字，再分组；不需要用 `indexOf` 回查重复段落。人工改音以原文出现位置为键，描红副本共享该位置。
 
-**第二步：让拼音和字使用同一列中心。** 设格宽为 `s`，左边为 `x0`，则第 `i` 格的文字、拼音中心均为 `x0 + (i+0.5) × s`。在 `paper.js` 中上下两块共用一条边线；田字格为方框加虚线十字，米字格再加两条对角线。长音节用 `measureText` 缩小字号，不让拼音把格子撑宽。默写只改变要画的文字，格线坐标不变。
+**第二步：让拼音和字使用同一列中心。** 设格宽为 `s`，左边为 `x0`，则第 `i` 格的文字、拼音中心均为 `x0 + (i+0.5) × s`。在 `assets/editor/paper.js` 中上下两块共用一条边线；田字格为方框加虚线十字，米字格再加两条对角线。长音节用 `measureText` 缩小字号，不让拼音把格子撑宽。默写只改变要画的文字，格线坐标不变。
 
 **第三步：按毫米分页。** `viewBox="0 0 210 297"` 对应竖向 A4。默认边距 15 mm、格宽 18 mm，故每行 `floor((210−30)/18)=10` 格。拼音区高 `0.42 × 18=7.56` mm，间距 3 mm，扣除页眉 14 mm 和页码预留 6 mm 后，每页能排 8 行。四边可独立设置，隐藏页眉或页码会释放对应空间。插空行时按两行一组分页。连续滚动时按需渲染可视区域附近的页面，左右翻页时只渲染当前页，打印前渲染所有页，打印后释放。
 
-**逐笔 SVG：** [笔顺练习](https://moge.i-dz.com/editor.html?type=strokes) 使用 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) 的有序笔画轮廓。只在进入笔顺时加载完整数据，不按输入逐字请求。绘制第 n 步时突出第 n 笔，前 n−1 笔用深色。数据单独按 [Arphic Public License](vendor/ARPHICPL.TXT) 分发。实体打印校准见 [TODO](TODO.md)。
+**逐笔 SVG：** [笔顺练习](https://moge.i-dz.com/editor.html?type=strokes) 使用 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) 的有序笔画轮廓。当前按需加载分片。绘制第 n 步时突出第 n 笔，前 n−1 笔用深色。数据单独按 [Arphic Public License](../vendor/ARPHICPL.TXT) 分发。实体打印校准见 [TODO](TODO.md)。
 
 ## 5. 国内外字帖生成器对比
 

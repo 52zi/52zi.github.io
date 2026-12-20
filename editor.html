@@ -8,28 +8,28 @@
   <link rel="icon" href="mark.svg">
   <meta name="description" content="输入生字、姓名或整篇课文，自动注音，逐字校正多音字。生成中英文抄写纸、田字格笔顺描红、姓名字帖、小学词语练习和古诗默写卷。免登录，免费打印无水印 PDF。">
   <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印,笔顺描红,姓名字帖,小学词语练习,古诗默写">
-  <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=lessons1">
-  <link rel="stylesheet" href="preferences.css?v=8lang1">
+  <script src="assets/shared/preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="assets/editor/style.css?v=lessons1">
+  <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=book1"></script>
-  <script defer src="school-messages.js?v=school1"></script>
-  <script defer src="player-messages.js?v=1"></script>
-  <link rel="stylesheet" href="navigation.css?v=menu2">
-  <script defer src="interface.js?v=tools1"></script>
-  <script defer src="navigation.js?v=menu2"></script>
-  <script defer src="analytics.js"></script>
+  <script defer src="assets/i18n/editor-messages.js?v=book1"></script>
+  <script defer src="assets/i18n/school-messages.js?v=school1"></script>
+  <script defer src="assets/i18n/player-messages.js?v=1"></script>
+  <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
+  <script defer src="assets/shared/interface.js?v=tools1"></script>
+  <script defer src="assets/shared/navigation.js?v=menu2"></script>
+  <script defer src="assets/shared/analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
   <script defer src="vendor/pinyin-pro.js"></script>
-  <script defer src="practice.js?v=player1"></script>
-  <script defer src="stroke-player.js?v=1"></script>
-  <script defer src="import.js?v=school1"></script>
-  <script defer src="school.js?v=school1"></script>
-  <script defer src="schoolbook.js?v=book1"></script>
-  <script defer src="layout.js?v=book1"></script>
-  <script defer src="paper.js?v=book1"></script>
-  <script defer src="app.js?v=book1"></script>
+  <script defer src="assets/shared/practice.js?v=player1"></script>
+  <script defer src="assets/shared/stroke-player.js?v=1"></script>
+  <script defer src="assets/editor/import.js?v=school1"></script>
+  <script defer src="assets/editor/school.js?v=school1"></script>
+  <script defer src="assets/editor/schoolbook.js?v=book1"></script>
+  <script defer src="assets/editor/layout.js?v=book1"></script>
+  <script defer src="assets/editor/paper.js?v=book1"></script>
+  <script defer src="assets/editor/app.js?v=book1"></script>
 </head>
 <body class="editorPage">
   <header>

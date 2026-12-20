@@ -140,8 +140,16 @@ def check_behavior(page, resources):
 
 
 def benchmark_network(browser):
-    # 同一浏览器、同一 HTTP 服务、相同限速，比较修改前 HEAD 与当前版本。
-    baseline = {name: original(name) for name in ('editor.html', 'app.js', 'practice.js', 'vendor/strokes.js')}
+    # 旧页引用根目录的脚本和样式，不能混入当前版本或把 404 当成提速。
+    html = original('editor.html')
+    names = re.findall(r'(?:src|href)="([\w./-]+\.(?:js|css|svg))', html.decode())
+    names.append('vendor/strokes.js')  # 旧版在选择笔顺模式后动态加载。
+    baseline = {name: original(name) for name in names}
+    baseline['editor.html'] = html
+    for css in names:
+        if css.endswith('.css'):
+            for font in re.findall(r'url\((vendor/[^)]+)\)', baseline[css].decode()):
+                baseline[font] = original(font)
 
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
@@ -157,12 +165,13 @@ def benchmark_network(browser):
                 if name in baseline:
                     body = baseline[name]
                     self.send_response(200)
-                    self.send_header('Content-Type', 'text/html' if name.endswith('.html') else 'text/javascript')
+                    self.send_header('Content-Type', self.guess_type(name))
                     self.send_header('Content-Length', str(len(body)))
                     self.end_headers()
                     self.wfile.write(body)
                     return
-                self.path = self.path.replace('/baseline/', '/', 1)
+                self.send_error(404)
+                return
             super().do_GET()
 
     server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)

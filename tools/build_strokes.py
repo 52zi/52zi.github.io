@@ -21,7 +21,7 @@ def write_data(data):
     notice = '''/* Hanzi Writer Data 2.0.1 / Make Me a Hanzi. Copyright (C) 1999 Arphic Technology Co., Ltd.
  * Arphic Public License (../ARPHICPL.TXT), freely redistributable, no warranty.
  * Modified 2026-12-19: ordered stroke outlines, common subset and gzip/base64 shards.
- * Rebuild with docs/build_strokes.py. Original path coordinates are unchanged. */
+ * Rebuild with tools/build_strokes.py. Original path coordinates are unchanged. */
 '''
     common = {c: data[c] for c in '山水木火田日月人'}
     shards = {f'{i:02x}': {} for i in range(256)}

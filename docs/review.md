@@ -1,6 +1,6 @@
 # 优化评审与验证记录
 
-[文档中心](README.md) · [开发指南](development.md) · [任务清单](../TODO.md)
+[文档中心](README.md) · [开发指南](development.md) · [任务清单](TODO.md)
 
 以下五项已处理并通过离线 Chromium 回归检查。下文的复现步骤、行号及性能基线描述修复前的行为（`148c6b1` 加中文注释），当前代码请按函数名定位。
 
@@ -16,7 +16,7 @@
 
 ### 1. 一个汉字能接受多个声调或音节（高，已复现）
 
-位置：[layout.js](../layout.js) `syllable` / `parsePinyin`（23、70 行），[app.js](../app.js) 单字确认（339 行）。
+位置：[layout.js](../assets/editor/layout.js) `syllable` / `parsePinyin`（23、70 行），[app.js](../assets/editor/app.js) 单字确认（339 行）。
 
 - **复现**：原文只输入「行」。在生成拼音框写 `háng2`，预览显示 `háńg`；写 `nǐhǎo`，也提示已同步。两个错误都会进入练习纸。
 - **原因**：数字转调前没有检查现成声调；去调后的字母正则只能识别字符种类，无法判断单个音节是否成立。
@@ -25,7 +25,7 @@
 
 ### 2. 低缩放下点一次下一页可能导出另一页（中，已复现）
 
-位置：[app.js](../app.js) `goToPage`、`workspace.onscroll`、当前页导出（217、230、386 行）。
+位置：[app.js](../assets/editor/app.js) `goToPage`、`workspace.onscroll`、当前页导出（217、230、386 行）。
 
 - **复现**：Chromium 视口 1440 × 1100，默认词组模板输入 40 个以空格分开的「银行」，共 5 页。连续滚动，缩放至 30%，第 1 页点一次下一页。实测显示 `3 / 5`，下载名为 `词语练习-3.svg`。
 - **原因**：按钮按页顶定位，而滚动事件按视口中线判页。此时视口高 939 px，可同时显示两页以上，程序触发的滚动覆盖了刚选的页码。
@@ -36,13 +36,13 @@
 
 ### 3. 部分外文与汉字相邻时，自动拼音无法原样回填（中，已复现）
 
-位置：[layout.js](../layout.js) `plainPinyin` / `parsePinyin`（53、70 行）。
+位置：[layout.js](../assets/editor/layout.js) `plainPinyin` / `parsePinyin`（53、70 行）。
 
 原文 `行é好` 生成 `xíngéhǎo`，原样粘回会报音节数错误。生成侧只给 ASCII 拉丁字母加空格，而解析侧连续读取 Unicode 拉丁字符。建议共用边界判定并统一规范化。验收时应覆盖 `行é好`、`A行3`、表情、重复段落；自动文本原样提交后读音和原文都应保持一致。
 
 ### 4. 只改颜色也会重复全文注音（中，已测量）
 
-位置：[app.js](../app.js) `update` / `preview`（134、197 行），[layout.js](../layout.js) `paginate`（222 行）。
+位置：[app.js](../assets/editor/app.js) `update` / `preview`（134、197 行），[layout.js](../assets/editor/layout.js) `paginate`（222 行）。
 
 在 Windows 离线 Chromium 中，整篇注音输入 `春天来了。` 重复 2000 次。对拼音颜色连续触发 5 次 `input`，记录 `pinyinPro.pinyin` 调用次数和 `dispatchEvent` 前后时间差。结果为 **5 次全文注音**，同步耗时分别为 62、47、44、43、42 ms。这是本机单次观察，不含之后的浏览器绘制时间。
 
@@ -57,7 +57,7 @@
 
 ### 5. 超长文章打印可能一次生成大量节点（中，静态分析）
 
-位置：[app.js](../app.js) `beforeprint`（399 行），[paper.js](../paper.js) `render`（104 行）。
+位置：[app.js](../assets/editor/app.js) `beforeprint`（399 行），[paper.js](../assets/editor/paper.js) `render`（104 行）。
 
 屏幕按需生成 SVG；打印时所有页一起生成。大量换行或插空行可能让短内容占用很多物理页。尚未实测内存上限。建议先显示总页数、对大任务提供应用内页码范围，按选定范围构造 SVG。仅在系统打印对话框选页不能减少此前生成的 DOM。验收：选 3–5 页时只创建三张纸，显示原始页码，取消打印后释放节点，普通 Ctrl+P 仍可打印。
 

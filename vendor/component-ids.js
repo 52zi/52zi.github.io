@@ -1,7 +1,7 @@
 /* Copyright (c) 2014-2017 CJKVI Database, based on CHISE IDS Database.
  * https://github.com/cjkvi/cjkvi-ids/tree/86b4d16159f0079437870408f0ca186e529015db
  * GPL v2, see component-ids.LICENSE. No warranty. Modified 2026-12-20:
- * selected IDS records for offline diagrams, see docs/build_stroke_order.py. */
+ * selected IDS records for offline diagrams, see tools/build_stroke_order.py. */
 window.mogeComponents = {
  "丒": "⿱刃一",
  "丠": "⿱北一",

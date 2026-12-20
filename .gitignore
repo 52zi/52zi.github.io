@@ -9,3 +9,9 @@ Desktop.ini
 __pycache__/
 *.pyc
 node_modules/
+
+# 本地助手状态、会话记录和临时实验
+/.opencode/
+/.swarm/
+/conversations/
+/scratch/
