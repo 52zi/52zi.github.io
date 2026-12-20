@@ -18,7 +18,6 @@ const ToolNav = (() => {
       ['#schedule','班级课程表','课表'],['#plan','学习计划表'],['#check','每日打卡表'],['excel','Excel 批量导入','表格 名单 CSV XLSX']]]
   ];
   const standalone = {initials:'pinyin',math:'math',pen:'pen',blank:'blank',excel:'excel'};
-  const home = document.getElementById('types');
   const workshop = document.getElementById('work');
   const tools = groups.flatMap(g=>g[2]);
   function href(id) {
@@ -30,67 +29,117 @@ const ToolNav = (() => {
     a.href = href(id);
     if (Preferences.local && !a.getAttribute('href').startsWith('#')) a.href = Preferences.localUrl(a.href);
     a.dataset.tool = id;
-    if (!home && id === ToolNav.current?.()) a.setAttribute('aria-current','page');
+    if (id === ToolNav.current?.()) a.setAttribute('aria-current','page');
     a.textContent = t(name);
     a.dataset.terms = [name,t(name),keywords,id].join(' ').toLowerCase();
     return a;
   }
-  const directory = home || document.createElement('dialog');
-  directory.classList.add('directory');
-  directory.setAttribute('aria-labelledby','toolTitle');
   const trigger = document.querySelector('.allTools');
-  if (!home) {
-    document.body.append(directory);
-    trigger.setAttribute('aria-haspopup','dialog');
-    trigger.onclick = () => {
-      draw();
-      directory.showModal();
-      directory.scrollTop = 0;
-    };
-    directory.onclick = event => {
-      const a = event.target.closest('a');
-      if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      directory.close();
-      if (a.dataset.tool && ToolNav.openEditor && !a.dataset.tool.startsWith('#')) {
-        event.preventDefault();
-        ToolNav.openEditor(a.dataset.tool);
-      }
-    };
+  const directory = document.createElement('dialog');
+  const narrow = matchMedia('(max-width: 700px)');
+  directory.id = 'types';
+  directory.className = 'directory';
+  trigger.closest('header').after(directory);
+  trigger.setAttribute('aria-controls',directory.id);
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.setAttribute('aria-expanded','false');
+
+  // 使用非模态下拉层，页头其他入口仍可直接点击。
+  function position() {
+    const rect = trigger.getBoundingClientRect();
+    directory.style.top = `${scrollY + rect.bottom + 8}px`;
+    directory.style.setProperty('--left', `${rect.left}px`);
+    directory.style.setProperty('--offset', `${rect.bottom + 18}px`);
   }
+  function close() {
+    trigger.setAttribute('aria-expanded','false');
+    directory.close();
+  }
+  trigger.onclick = () => {
+    if (directory.open) return close();
+    draw();
+    position();
+    trigger.setAttribute('aria-expanded','true');
+    directory.show();
+    directory.scrollTop = 0;
+  };
+  function dismiss(event) {
+    if (directory.open && !directory.contains(event.target) && !trigger.contains(event.target)) close();
+  }
+  document.addEventListener('pointerdown',dismiss);
+  document.addEventListener('focusin',dismiss);
+  document.addEventListener('keydown',e => {
+    if (directory.open && e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      trigger.focus();
+    }
+  });
+  window.addEventListener('resize',() => { if (directory.open) position(); });
+  narrow.addEventListener('change',close);
+  directory.onclick = event => {
+    const a = event.target.closest('a');
+    if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    close();
+    if (a.dataset.tool && ToolNav.openEditor && !a.dataset.tool.startsWith('#')) {
+      event.preventDefault();
+      ToolNav.openEditor(a.dataset.tool);
+    }
+  };
   function draw() {
-    const heading = home ? 'h1':'h2';
-    directory.innerHTML = `<div class="finder"><${heading} id="toolTitle"></${heading}><input type="search" autocomplete="off"></div><div class="toolGroups"></div><p role="status"></p>`;
-    const title = directory.querySelector('#toolTitle');
-    title.textContent = t('全部工具');
+    directory.setAttribute('aria-label',t('全部工具'));
+    directory.innerHTML = `<div class="finder"><input type="search" autocomplete="off"><button type="button">×</button></div><div class="toolGroups"></div><p role="status"></p>`;
     const search = directory.querySelector('input');
     search.placeholder = t('搜索工具');
     search.setAttribute('aria-label',search.placeholder);
-    if (!home) {
-      const close = document.createElement('button');
-      close.textContent = '×';
-      close.title = t('关闭');
-      close.setAttribute('aria-label',close.title);
-      close.onclick = () => directory.close();
-      title.parentNode.append(close);
-    }
+    const exit = directory.querySelector('button');
+    exit.title = t('关闭');
+    exit.setAttribute('aria-label',exit.title);
+    exit.onclick = close;
+    // 手机上不自动唤起软键盘。
+    exit.autofocus = narrow.matches;
     const grid = directory.querySelector('.toolGroups');
+    function expand(selected) {
+      for (const group of grid.children) {
+        group.firstChild.setAttribute('aria-expanded',String(group === selected));
+        group.lastChild.hidden = group !== selected;
+      }
+    }
     for (const [name,glyph,items] of groups) {
       const group = document.createElement('div');
-      const h = document.createElement('h3');
+      const category = document.createElement('button');
+      const panel = document.createElement('div');
+      panel.className = 'toolItems';
+      panel.id = 'tools-'+grid.childElementCount;
+      panel.dataset.title = t(name);
+      panel.append(...items.map(link));
+      category.type = 'button';
+      category.setAttribute('aria-controls',panel.id);
       const mark = document.createElement('span');
       mark.setAttribute('aria-hidden','true');
       mark.textContent = glyph;
-      h.append(mark,t(name));
-      group.append(h,...items.map(link));
+      category.append(mark,t(name));
+      category.onclick = () => {
+        expand(narrow.matches && !panel.hidden ? null : group);
+        category.scrollIntoView({block:'nearest'});
+      };
+      group.append(category,panel);
       grid.append(group);
     }
+    const initial = grid.querySelector('[aria-current]')?.closest('.toolGroups>div') || (narrow.matches ? null : grid.firstChild);
+    expand(initial);
     search.oninput = () => {
       const query = search.value.trim().toLowerCase();
+      grid.classList.toggle('searching',!!query);
       for (const group of grid.children) {
-        const match = group.firstChild.textContent.slice(1).toLowerCase().includes(query);
+        const panel = group.lastChild;
+        const match = panel.dataset.title.toLowerCase().includes(query);
         for (const a of group.querySelectorAll('a')) a.hidden = !match && !a.dataset.terms.includes(query);
         group.hidden = !group.querySelector('a:not([hidden])');
+        panel.hidden = false;
       }
+      if (!query) expand(initial);
+      directory.scrollTop = 0;
       directory.querySelector('[role=status]').textContent = grid.querySelector('a:not([hidden])') ? '' : t('未找到工具');
     };
     search.onkeydown = e => {
@@ -98,7 +147,7 @@ const ToolNav = (() => {
       const hits = grid.querySelectorAll('a:not([hidden])');
       if (hits.length === 1) hits[0].click();
     };
-    if (!home) {
+    if (!document.querySelector('header .top nav')) {
       const links = document.createElement('div');
       links.className = 'toolFoot';
       for (const [url,label] of [['index.html','首页'],['guide.html','使用与打印指南'],['index.html#faq','常见问题']]) {
@@ -111,10 +160,9 @@ const ToolNav = (() => {
       directory.append(links);
     }
   }
-  if (home) {
-    draw();
-    document.addEventListener('moge-language',draw);
-    trigger.onclick = () => directory.querySelector('input').focus();
+  // 兼容旧版首页目录书签，普通访问保持折叠。
+  if (location.hash === '#types' && document.querySelector('.hero')) {
+    document.addEventListener('DOMContentLoaded',() => trigger.click());
   }
   return {groups,tools,link};
 })();

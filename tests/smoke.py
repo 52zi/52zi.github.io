@@ -80,8 +80,9 @@ def check_practice(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.on('request', lambda r: bundles.append(r.url) if '/vendor/strokes.js' in r.url else None)
     page.goto(Path('index.html').resolve().as_uri())
+    page.click('.allTools')
     for tool in ('copy','paragraph','strokes','names','grades','poems'):
-        assert page.is_visible(f'#types a[href*="type={tool}"]')
+        assert page.locator(f'#types a[href*="type={tool}"]').count() == 1
     page.click('#types a[href*="type=grades"]')
     page.wait_for_selector('#sheet svg')
     sheet = page.locator('#sheet')
@@ -190,6 +191,7 @@ def check_copywork(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.set_default_timeout(8000)
     page.goto(Path('index.html').resolve().as_uri())
+    page.click('.allTools')
     page.click('#types a[href*="type=copy"]')
     page.wait_for_selector('#sheet svg')
     page.evaluate('document.fonts.ready')
@@ -273,6 +275,7 @@ def check_school(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.set_default_timeout(8000)
     page.goto(Path('index.html').resolve().as_uri())
+    page.click('.allTools')
     urls = [page.locator(f'#types a[href*="/{slug}.html"]').evaluate('a=>a.href')
             for slug in ('excel','math','pinyin','pen','blank')]
     assert len(urls)==5
@@ -514,6 +517,7 @@ def check(page):
     page.wait_for_selector('#sheet svg')
     assert page.is_visible('#articleTools') and not page.locator('#sponsor').count()
     page.click('a.brand')
+    page.click('.allTools')
     page.click('#types a[href*="type=words"]')
     page.wait_for_selector('#sheet svg')
     page.evaluate('document.fonts.ready')

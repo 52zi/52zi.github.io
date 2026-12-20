@@ -25,14 +25,44 @@ with sync_playwright() as pw:
         })'''), (page.url,width)
 
     page.goto((root/'index.html').as_uri())
+    assert page.is_hidden('#types') and page.get_attribute('.allTools','aria-expanded') == 'false'
+    hero = page.locator('.hero').bounding_box()
+    assert hero['y'] == page.locator('header').bounding_box()['height']
+    shot('home')
+    page.click('.allTools')
     assert page.locator('.toolGroups>div').count() == 6
     tools = page.locator('[data-tool]').evaluate_all('links=>links.map(a=>a.dataset.tool)')
     assert len(set(tools)) == len(tools) == 36
-    shot('home')
+    assert page.locator('.hero').bounding_box() == hero
+    assert page.locator('.toolItems:visible').count() == 1
+    page.click('.toolGroups button:has-text("数学练习")')
+    assert page.is_visible('[data-tool=math]') and page.is_hidden('[data-tool=words]')
+    assert page.locator('[data-tool=math]').bounding_box()['x'] > page.locator('.toolGroups button').first.bounding_box()['x']
+    shot('desktop-menu')
+    page.keyboard.press('Escape')
+    assert page.is_hidden('#types') and page.is_visible('.allTools:focus')
+    page.click('.allTools')
+    page.mouse.click(2,2)
+    assert page.is_hidden('#types')
     viewport(320)
+    assert page.locator('.allTools').bounding_box()['height'] <= 40
     shot('small')
+    page.click('.allTools')
+    assert not page.locator('.toolItems:visible').count()
+    page.click('.toolGroups button:has-text("数学练习")')
+    assert page.is_visible('[data-tool=math]')
+    shot('mobile-menu')
+    page.click('.toolGroups button:has-text("数学练习")')
+    assert page.is_hidden('[data-tool=math]')
+    page.click('.allTools')
+    assert page.is_hidden('#types')
+    page.click('.allTools')
     page.fill('.finder input','不存在的工具')
     assert page.is_visible('#types [role=status]') and not page.locator('[data-tool]:visible').count()
+    page.fill('.finder input','拼音')
+    assert page.is_visible('[data-tool=article]') and page.is_visible('[data-tool=syllables]')
+    page.fill('.finder input','')
+    assert not page.locator('.toolItems:visible').count()
     page.fill('.finder input','课文抄写')
     page.press('.finder input','Enter')
     page.wait_for_selector('[data-format=copy][aria-pressed=true]')
@@ -40,9 +70,11 @@ with sync_playwright() as pw:
     page.click('.allTools')
     page.wait_for_selector('dialog[open] [data-tool=copy][aria-current]')
     shot('dialog')
+    page.click('.toolGroups button:has-text("数学练习")')
     page.click('[data-tool=math]')
     page.wait_for_selector('[data-variant=math][aria-pressed=true]')
     page.click('.allTools')
+    page.click('.toolGroups button:has-text("课堂与计划")')
     page.click('[data-tool=excel]')
     page.wait_for_selector('#importDialog[open]')
     page.keyboard.press('Escape')
@@ -55,6 +87,7 @@ with sync_playwright() as pw:
     page.go_forward()
     page.wait_for_selector('[data-variant=math][aria-pressed=true]')
     page.click('.allTools')
+    page.click('.toolGroups button:has-text("汉字练写")')
     page.click('[data-tool=article]')
     page.click('[data-format=grid]')
     page.click('[data-mode=tools]')
@@ -69,6 +102,7 @@ with sync_playwright() as pw:
     page.click('#themeToggle')
     page.select_option('#language','en')
     page.click('.allTools')
+    assert page.is_visible('.toolGroups button:has-text("Math practice")[aria-expanded=true]')
     page.click('[data-tool="#vertical"]')
     page.wait_for_selector('.sum')
     assert page.inner_text('#kind') == 'Column math'
@@ -88,6 +122,8 @@ with sync_playwright() as pw:
         page.click('.allTools')
         assert page.locator('dialog[open] [data-tool]').count() == len(tools)
         page.keyboard.press('Escape')
+    page.goto((root/'index.html').as_uri()+'#types')
+    page.wait_for_selector('#types[open]')
     assert not errors, errors
     browser.close()
     print('PASS: tool directory, mobile navigation, draft history, preferences and lazy data')

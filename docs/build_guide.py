@@ -54,9 +54,9 @@ template = '''<!doctype html>
     const requested = new URLSearchParams(location.search).get('lang');
     if (Object.hasOwn(Preferences.languages,requested)) document.documentElement.lang = requested;
   </script>
-  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="navigation.css?v=menu1">
   <script defer src="interface.js?v=tools1"></script>
-  <script defer src="navigation.js"></script>
+  <script defer src="navigation.js?v=menu1"></script>
   <script defer src="analytics.js"></script>
 </head>
 <body>
