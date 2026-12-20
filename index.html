@@ -23,7 +23,9 @@
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <script defer src="site-messages.js?v=school1"></script>
   <script defer src="school-messages.js?v=school1"></script>
-  <script defer src="interface.js?v=feedback1"></script>
+  <link rel="stylesheet" href="navigation.css">
+  <script defer src="interface.js?v=tools1"></script>
+  <script defer src="navigation.js"></script>
   <script defer src="analytics.js"></script>
   <!-- 广告默认关闭，接入步骤见 docs/adsense.md。 -->
   <script defer src="home-sponsor.js?v=8lang1"></script>
@@ -31,11 +33,15 @@
 <body>
   <header><div class="wrap top">
     <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
-    <nav aria-label="首页导航"><a href="#types">字帖类型</a><a href="learn.html">学习工坊</a><a href="#guide">使用指南</a><a href="#faq">常见问题</a></nav>
+    <nav aria-label="首页导航"><a href="#types" class="allTools" aria-current="page">全部工具</a><a href="learn.html">学习工坊</a><a href="guide.html">使用指南</a><a href="#faq">常见问题</a></nav>
     <div class="preferences"></div>
     <a class="btn compact" href="editor.html">进入编辑器 <span aria-hidden="true">↗</span></a>
   </div></header>
   <main>
+    <section id="types" class="wrap"></section>
+    <noscript>
+      <p class="wrap">请启用 JavaScript 使用工具。<a href="guide.html">使用与打印指南</a></p>
+    </noscript>
     <section class="hero">
       <div class="wrap intro">
         <div class="lead">
@@ -95,7 +101,7 @@
         </div>
       </div>
     </section>
-    <section id="types" class="wrap block">
+    <noscript><section class="wrap block">
       <h2>选择字帖类型</h2>
       <div class="types">
         <a class="type" href="editor.html?type=words"><span class="glyph grid" aria-hidden="true">永</span><h3>汉字字帖</h3><p>单字、词组与文章注音，支持田字格、米字格和方格。</p></a>
@@ -132,7 +138,7 @@
         <a href="learn.html#essay">作文纸</a><a href="learn.html#poem">古诗竖排</a><a href="learn.html#brush">书法字帖</a>
         <a href="learn.html#schedule">班级课程表</a><a href="learn.html#plan">学习计划表</a><a href="learn.html#check">每日打卡表</a>
       </div>
-    </section>
+    </section></noscript>
     <section class="wrap guide" id="guide">
       <div><p class="kicker">使用指南</p><h2>同一篇课文，<br>从跟读练到默写</h2><a href="editor.html?type=article">用《雨后的纸船》试一试 →</a><p><a href="guide.html">使用与打印指南</a></p></div>
       <ol>

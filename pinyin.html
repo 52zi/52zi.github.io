@@ -15,7 +15,9 @@
   <style id="pageRule"></style>
   <script defer src="editor-messages.js?v=copy1"></script>
   <script defer src="school-messages.js?v=school1"></script>
-  <script defer src="interface.js?v=practice1"></script>
+  <link rel="stylesheet" href="navigation.css">
+  <script defer src="interface.js?v=tools1"></script>
+  <script defer src="navigation.js"></script>
   <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
@@ -25,13 +27,14 @@
   <script defer src="school.js?v=school1"></script>
   <script defer src="layout.js?v=school1"></script>
   <script defer src="paper.js?v=school1"></script>
-  <script defer src="app.js?v=strokes2"></script>
+  <script defer src="app.js?v=tools1"></script>
 </head>
 <body class="editorPage">
   <header>
     <div class="identity">
       <a class="brand" href="index.html" title="返回首页" aria-label="墨格字帖"><img src="mark.svg" alt=""><span>墨格字帖</span></a>
-      <a class="homeLink" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>首页</a>
+      <button type="button" class="allTools" title="全部工具">全部工具</button>
+      <a class="workshopLink" href="learn.html">学习工坊</a>
     </div>
     <nav aria-label="字帖类型">
       <button data-mode="han" aria-pressed="true">汉字字帖</button>

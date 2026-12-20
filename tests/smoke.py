@@ -25,19 +25,20 @@ def check_preferences(page):
     page.click('#themeToggle')
     page.select_option('#language', 'en')
     page.click('.lead a[href*="type=article"]')
+    page.wait_for_selector('#sheet svg')
     assert page.get_attribute('html', 'data-theme') == 'dark'
-    assert page.inner_text('.homeLink') == 'Home'
+    assert page.get_attribute('.brand','title') == 'Home'
     page.fill('#source', '银行')
     page.fill('#title', '标题')
     page.fill('#plainText', 'yin2 xing2')
     page.set_viewport_size({'width':320,'height':800})
     for lang,home in [('ko','홈'),('es','Inicio'),('fr','Accueil'),('vi','Trang chủ')]:
         page.select_option('#language',lang)
-        assert page.inner_text('.homeLink') == home
+        assert page.get_attribute('.brand','title') == home
         assert page.evaluate('document.body.scrollWidth <= innerWidth')
         assert page.locator('[data-read]').last.text_content() == 'xíng'
     page.select_option('#language', 'ja')
-    assert page.inner_text('.homeLink') == 'ホーム'
+    assert page.get_attribute('.brand','title') == 'ホーム'
     assert page.input_value('#source') == '银行' and page.input_value('#title') == '标题'
     assert page.locator('[data-read]').all_text_contents() == ['yín','xíng']
     page.fill('#plainText','yin2 xyz')
@@ -61,11 +62,12 @@ def check_preferences(page):
     page.select_option('#language','zh-TW')
     page.click('#themeToggle')
     page.reload()
-    assert page.inner_text('.homeLink') == '首頁' and page.is_visible('#articleTools')
+    assert page.get_attribute('.brand','title') == '返回首頁' and page.is_visible('#articleTools')
     assert page.get_attribute('html','data-theme') == 'light'
-    page.click('.homeLink')
-    assert page.inner_text('.compact').startswith('進入編輯器')
+    page.click('.brand')
+    page.wait_for_selector('.compact:has-text("進入編輯器")')
     page.click('footer a[href*="privacy.html"]')
+    page.wait_for_selector('#language')
     assert page.inner_text('h1') == '隱私說明'
     assert not requests, requests
     assert not errors, errors
@@ -78,8 +80,10 @@ def check_practice(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.on('request', lambda r: bundles.append(r.url) if '/vendor/strokes.js' in r.url else None)
     page.goto(Path('index.html').resolve().as_uri())
-    assert page.locator('.practiceLinks').first.locator('a').count() == 6
-    page.click('.practiceLinks a[href*="type=grades"]')
+    for tool in ('copy','paragraph','strokes','names','grades','poems'):
+        assert page.is_visible(f'#types a[href*="type={tool}"]')
+    page.click('#types a[href*="type=grades"]')
+    page.wait_for_selector('#sheet svg')
     sheet = page.locator('#sheet')
     source = page.locator('#source')
     assert page.locator('#preset option').count() == 12 and '1年级' in page.input_value('#title')
@@ -186,7 +190,8 @@ def check_copywork(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.set_default_timeout(8000)
     page.goto(Path('index.html').resolve().as_uri())
-    page.click('.practiceLinks a[href*="type=copy"]')
+    page.click('#types a[href*="type=copy"]')
+    page.wait_for_selector('#sheet svg')
     page.evaluate('document.fonts.ready')
     rows = page.locator('#sheet g')
     assert page.input_value('#title') == '课文抄写'
@@ -268,7 +273,8 @@ def check_school(page):
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
     page.set_default_timeout(8000)
     page.goto(Path('index.html').resolve().as_uri())
-    urls = page.locator('.schoolLinks a').evaluate_all('a=>a.map(x=>x.href)')
+    urls = [page.locator(f'#types a[href*="/{slug}.html"]').evaluate('a=>a.href')
+            for slug in ('excel','math','pinyin','pen','blank')]
     assert len(urls)==5
     for url,slug in zip(urls,['excel','math','pinyin','pen','blank']):
         page.goto(url)
@@ -505,9 +511,11 @@ def check(page):
     assert page.is_hidden('#sponsor')
     assert page.locator('script[src*="googlesyndication"]').count() == 0
     page.click('.lead a[href*="type=article"]')
+    page.wait_for_selector('#sheet svg')
     assert page.is_visible('#articleTools') and not page.locator('#sponsor').count()
     page.click('a.brand')
-    page.click('.type[href*="type=words"]')
+    page.click('#types a[href*="type=words"]')
+    page.wait_for_selector('#sheet svg')
     page.evaluate('document.fonts.ready')
     assert '练习内容' in page.locator('body').aria_snapshot()
     source = page.locator('#source')

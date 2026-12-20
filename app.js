@@ -128,7 +128,7 @@
       title:titleFor({mode,variant,preset:presets[variant]})};
   }
   /** 首次进入时才创建草稿，切回旧类型会恢复原文、排版选项及校音表。 */
-  function switchTo(nextMode, nextVariant, format) {
+  function switchTo(nextMode, nextVariant, format, remember=true) {
     // 有的浏览器选取素材时不会转移焦点，不能把上一份拼音留在新稿里。
     $('plainText').blur();
     mode = nextMode;
@@ -146,6 +146,7 @@
     page = 0;
     alignScroll(0);
     sync();
+    if (remember) rememberTool();
   }
   $('preset').onchange = e => {
     presets[variant] = e.target.selectedIndex;
@@ -439,6 +440,7 @@
   });
   document.querySelectorAll('[data-format]').forEach(b => b.onclick = () => {
     o.format = b.dataset.format;
+    rememberTool();
     page = 0;
     alignScroll(0);
     sync();
@@ -682,11 +684,37 @@
   });
   // 先渲染默认页；等 Andika 的基础和扩展字符子集都可用后，按实际字宽再次排版。
   // 首页只传预设类型。只从已知选项中匹配，不将练习原文附在网址上。
-  const requested = new URLSearchParams(location.search).get('type') || $('toolIntro')?.dataset.start;
-  const initialMode = Object.keys(modes).find(key => Object.hasOwn(modes[key],requested));
-  if (requested === 'copy') switchTo('han','article','copy');
-  else if (initialMode) switchTo(initialMode,requested);
-  else switchTo('han');
+  ToolNav.current = () => variant === 'article' && o.format === 'copy' ? 'copy' : variant;
+  // 文章的不同版式共用原文。历史条目只记录入口和版式，不包含草稿内容。
+  const toolState = () => ({tool:ToolNav.current(),format:variant === 'article' ? o.format : undefined});
+  function rememberTool() {
+    const state = toolState();
+    if (history.state?.tool === state.tool) {
+      if (state.format !== history.state.format) history.replaceState(state,'');
+      return;
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('type',state.tool);
+    url.searchParams.delete('import');
+    try { history.pushState(state,'',url); }
+    catch { history.pushState(state,'','#type='+state.tool); }
+  }
+  function openTool(type,remember=true,savedFormat) {
+    if (type === 'excel') {
+      if (mode === 'tools') switchTo('han','words');
+      $('importBtn').click();
+      return;
+    }
+    const key = type === 'copy' ? 'article' : type;
+    const target = Object.keys(modes).find(k => Object.hasOwn(modes[k],key));
+    const format = type === 'copy' ? 'copy' : type === 'article' ? (savedFormat || 'reading') : undefined;
+    switchTo(target || 'han',target ? key : 'words',format,remember);
+  }
+  ToolNav.openEditor = openTool;
+  const requested = new URLSearchParams(location.hash.slice(1)).get('type') || new URLSearchParams(location.search).get('type') || $('toolIntro')?.dataset.start;
+  openTool(requested === 'excel' ? 'words' : requested,false);
+  history.replaceState(toolState(),'');
+  window.addEventListener('popstate',e => { if (e.state?.tool) openTool(e.state.tool,false,e.state.format); });
   if (new URLSearchParams(location.search).get('import') === '1' && mode !== 'tools') $('importBtn').click();
   Promise.all([document.fonts.load('16px Andika','a'),document.fonts.load('16px Andika','ǜ')]).then(() => update());
 })();

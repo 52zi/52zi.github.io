@@ -1,5 +1,5 @@
 // 查询内容只在本页流转，网址和资源请求不携带生字。
-const Dictionary = (() => {
+function createDictionary() {
   const $ = id => document.getElementById(id);
   const names = {mistakes:'错字本',stars:'本地收藏',recent:'历史记录'};
   const books = {};
@@ -19,7 +19,7 @@ const Dictionary = (() => {
   function pause() {
     clearInterval(timer);
     timer = null;
-    $('play').textContent = '播放笔顺';
+    $('play').textContent = t('播放笔顺');
   }
   function frame(n) {
     position = n;
@@ -31,13 +31,13 @@ const Dictionary = (() => {
   $('play').onclick = () => {
     if (timer) return pause();
     if (position === paths.length) frame(0);
-    $('play').textContent = '暂停';
+    $('play').textContent = t('暂停');
     timer = setInterval(() => frame(position+1),550);
   };
   function toggles() {
     for (const key of ['mistakes','stars']) {
       const chosen = books[key].includes(current);
-      $(key).textContent = key === 'stars' ? (chosen ? '取消收藏' : '收藏') : (chosen ? '移出错字本' : '加入错字本');
+      $(key).textContent = t(key === 'stars' ? (chosen ? '取消收藏' : '收藏') : (chosen ? '移出错字本' : '加入错字本'));
       $(key).setAttribute('aria-pressed',chosen);
       $(key).onclick = () => {
         save(key,chosen ? books[key].filter(c => c !== current) : [current,...books[key]]);
@@ -125,16 +125,27 @@ const Dictionary = (() => {
       const row = document.createElement('div'), title = document.createElement('h2'), group = document.createElement('div');
       row.className = 'actions';
       group.className = 'characters';
-      title.textContent = `${names[key]} · ${values.length}`;
+      title.textContent = `${t(names[key])} · ${values.length}`;
       row.append(title);
       if (values.length) {
-        row.append(button('识字卡',()=>sheetsFrom('cards',values)),button('书法字帖',()=>sheetsFrom('brush',values)),button('清空',()=>{
-          if (confirm(`清空${names[key]}？`)) { save(key,[]); review(); }
+        row.append(button(t('识字卡'),()=>sheetsFrom('cards',values)),button(t('书法字帖'),()=>sheetsFrom('brush',values)),button(t('清空'),()=>{
+          if (confirm(t('清空{book}？',{book:t(names[key])}))) { save(key,[]); review(); }
         }));
-        group.append(...values.map(character));
-      } else group.textContent = '暂无记录';
+        group.append(...values.map(c=>{
+          const item = document.createElement('span');
+          const remove = button('×',()=>{
+            save(key,values.filter(value=>value !== c));
+            review();
+          });
+          remove.className = 'remove';
+          remove.title = t('从{book}移除{char}',{book:t(names[key]),char:c});
+          remove.setAttribute('aria-label',remove.title);
+          item.append(character(c),remove);
+          return item;
+        }));
+      } else group.textContent = t('暂无记录');
       $('lists').append(row,group);
     }
   }
   return {pause,review,show:()=>lookup(current,false)};
-})();
+}

@@ -37,13 +37,20 @@ with sync_playwright() as pw:
     page.click('#mistakes')
     page.click('nav a[href="#review"]')
     page.reload()
-    assert page.locator('#lists .characters button').all_text_contents() == ['海']*3
+    page.wait_for_selector('#lists .characters button')
+    assert page.locator('#lists .characters button:not(.remove)').all_text_contents() == ['海']*3
+    page.get_by_role('button', name='从历史记录移除海').click()
+    page.reload()
+    page.wait_for_selector('#lists .characters button')
+    assert page.locator('#lists .characters button:not(.remove)').all_text_contents() == ['海']*2
     page.get_by_role('button', name='识字卡').first.click()
     assert page.inner_text('.cards b') == '海'
     page.fill('#text', '海'*13)
-    for kind in page.locator('#kind option').evaluate_all('els=>els.map(e=>e.value)'):
-        page.select_option('#kind',kind)
+    for kind in ('vertical','ten','times','cards','pairs','essay','poem','brush','schedule','plan','check'):
+        page.click('.allTools')
+        page.click(f'dialog a[href="#{kind}"]')
         page.wait_for_selector(f'article .{kind}')
+        assert page.is_visible(f'#templates [aria-current][href="#{kind}"]')
         if kind == 'vertical':
             before = page.locator('.sum').all_text_contents()
             page.check('#answers')
@@ -51,6 +58,19 @@ with sync_playwright() as pw:
                 op = '−' if '−' in expr else '+'
                 a, b = map(int,expr.split(op))
                 assert (a-b if op == '−' else a+b) == int(result)
+            page.select_option('#op','除法')
+            assert page.locator('.division').count() == 16
+            assert page.locator('.division').evaluate_all('els=>els.every(e=>Number(e.children[1].textContent)*Number(e.children[0].textContent)===Number(e.children[2].textContent))')
+            sums = page.locator('.sum').all_text_contents()
+            page.click('#templates a[href="#times"]')
+            page.wait_for_selector('.times')
+            page.go_back()
+            page.wait_for_selector('.division')
+            assert sums == page.locator('.sum').all_text_contents()
+        if kind == 'schedule':
+            page.fill('#text','数学 - 语文\n\n- - 体育')
+            assert page.locator('tbody tr').first.locator('td').all_text_contents() == ['1','数学','','语文','','']
+            assert page.locator('tbody tr:nth-child(3) td:nth-child(4)').inner_text() == '体育'
         if kind == 'ten':
             assert page.locator('.ten>div').count() == 12
             assert page.evaluate('drafts.get(kind).items.every(([a,,b,v])=>a<10 && b<10 && v===a+b && v>10)')
@@ -61,7 +81,7 @@ with sync_playwright() as pw:
             assert page.is_disabled('#print')
             page.fill('#text','小树 sapling')
             assert 'sapling' in page.inner_text('.pairs')
-        for width in (375,1280):
+        for width in (320,375,1280):
             page.set_viewport_size({'width':width,'height':850})
             page.wait_for_function('document.documentElement.scrollWidth<=innerWidth+1')
             if os.getenv('LEARN_SHOTS') and kind in ('poem','ten','brush'):

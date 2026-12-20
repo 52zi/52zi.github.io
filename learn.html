@@ -5,25 +5,37 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>学习工坊 · 墨格字帖</title>
   <link rel="icon" href="mark.svg">
+  <script src="preferences.js?v=8lang1"></script>
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="learn.css">
+  <link rel="stylesheet" href="preferences.css?v=8lang1">
+  <link rel="stylesheet" href="learn.css?v=tools1">
+  <link rel="stylesheet" href="navigation.css">
+  <script defer src="learn-messages.js"></script>
+  <script defer src="interface.js?v=tools1"></script>
+  <script defer src="navigation.js"></script>
   <script defer src="vendor/pinyin-pro.js"></script>
   <script defer src="practice.js?v=strokes2"></script>
   <script defer src="school.js"></script>
-  <script defer src="vendor/unihan.js"></script>
-  <script defer src="dictionary.js"></script>
-  <script defer src="learn.js"></script>
+  <script defer src="dictionary.js?v=tools1"></script>
+  <script defer src="learn-math.js"></script>
+  <script defer src="learn-cards.js"></script>
+  <script defer src="learn-writing.js"></script>
+  <script defer src="learn-plans.js"></script>
+  <script defer src="learn.js?v=tools1"></script>
 </head>
 <body>
   <header><div class="wrap top">
     <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
-    <a href="editor.html">字帖编辑器 ↗</a>
+    <button type="button" class="allTools" title="全部工具">全部工具</button>
+    <div class="preferences" role="group" aria-label="语言与外观"></div>
+    <a class="btn compact" href="editor.html">字帖编辑器</a>
   </div></header>
   <main class="wrap">
     <nav aria-label="学习工坊">
-      <a href="#dictionary">汉字字典</a><a href="#review">复习本</a><a href="#vertical">小学数学</a>
-      <a href="#cards">识字卡片</a><a href="#essay">写作与书法</a><a href="#schedule">学习表格</a>
+      <a href="#dictionary">汉字字典</a><a href="#review">复习本</a><a href="#vertical">数学练习</a>
+      <a href="#cards">识字卡片</a><a href="#essay">诗文与书法</a><a href="#schedule">课堂与计划</a>
     </nav>
+    <div id="loading" role="status" hidden></div>
     <p id="warning" role="status"></p>
     <section id="lookupView" hidden>
       <form id="search"><input aria-label="查询汉字" placeholder="输入一个汉字" maxlength="2" required><button class="primary">查字</button></form>
@@ -45,7 +57,8 @@
     </section>
     <section id="work" hidden>
       <aside>
-        <h1>学习工坊</h1><label>练习类型<select id="kind"></select></label>
+        <nav id="templates" aria-label="练习类型"></nav>
+        <h1 id="kind"></h1>
         <div id="settings"></div>
         <div class="actions"><button class="primary" id="print">打印 / PDF</button><span id="pages" role="status"></span></div>
         <p id="issue" role="alert"></p>

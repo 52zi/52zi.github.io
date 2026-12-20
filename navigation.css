@@ -1,0 +1,58 @@
+/* 首页目录与原生对话框复用同一组工具，屏幕窄时仍保留快捷入口。 */
+.allTools{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;height:37px;flex:none;font:600 14px/1.3 system-ui,sans-serif;color:var(--green);background:var(--soft,#edf5ef);border:0;border-radius:6px;cursor:pointer;white-space:nowrap}
+.allTools:before{content:'';width:6px;height:6px;border-radius:1px;background:currentColor;box-shadow:8px 0,0 8px,8px 8px;margin:0 8px 8px 0}
+.allTools:hover,.allTools:focus-visible{outline:1px solid var(--green)}
+.directory{font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif;color:var(--ink);letter-spacing:0}
+dialog.directory{padding:0 28px 18px;border:0;border-radius:8px;width:min(94vw,1000px);max-height:90dvh;background:var(--panel);overscroll-behavior:contain}
+dialog.directory::backdrop{background:#0f281f73}
+body:has(dialog.directory[open]){overflow:hidden}
+#types{padding:28px 0 48px}
+.finder,.toolGroups h3,.toolFoot{display:flex;align-items:center;gap:14px}
+dialog .finder{position:sticky;top:0;background:var(--panel);padding-block:18px;z-index:1}
+#toolTitle{font:700 26px/1.3 var(--serif,SimSun,serif);letter-spacing:0;margin:0 auto 0 0}
+.finder input{font:16px/1.4 system-ui,sans-serif;padding:10px 14px;border-radius:6px;width:min(350px,50%);min-width:0;color:inherit;border:1px solid var(--line);background:var(--control)}
+.finder button{font:26px/1 system-ui;color:inherit;background:none;width:38px;height:38px;padding:0;border:0;cursor:pointer}
+.toolGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 38px}
+#types .toolGroups{margin-top:18px}
+.toolGroups>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;border-top:1px solid var(--line);padding-top:16px;column-gap:10px}
+.directory [hidden]{display:none}
+.toolGroups h3{grid-column:1/-1;font-size:18px;margin:0 0 8px;gap:10px;color:var(--green)}
+.toolGroups h3 span{font:22px/32px var(--kai,KaiTi,serif);width:32px;text-align:center;color:#ae4935;background:#faede7;border-radius:4px}
+.toolGroups>div:nth-child(3n+2) span{background:#e3eff1;color:#236775}
+.toolGroups>div:nth-child(3n) span{background:#fcf1d8;color:#926625}
+.directory a{color:var(--ink);padding:9px 0;overflow-wrap:anywhere;text-decoration:none}
+.directory a:is(:hover,:focus-visible,[aria-current]){color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.toolFoot{border-top:1px solid var(--line);margin-top:18px;padding-top:6px;flex-wrap:wrap}
+.directory [role=status]:not(:empty){padding:28px 0;text-align:center}
+.top .brand,.identity .brand{letter-spacing:0}
+.workshopLink{color:var(--ink);text-decoration:none;font-size:14px;line-height:1.25;max-width:105px}
+.workshopLink:hover{color:var(--green);text-decoration:underline}
+header .top nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.top .compact{flex-shrink:0}
+.editorPage .identity{gap:10px}
+@media(max-width:1450px){.editorPage .identity .brand span{display:none}.editorPage header nav{gap:10px}}
+@media(max-width:1150px){
+  header .top:has(nav){flex-wrap:wrap;height:auto;padding:12px 0 6px;gap:10px}
+  header .top nav{order:1;width:100%;gap:4px;font-size:14px}
+  header .top nav+.preferences{margin-left:auto}
+  header .top nav a{padding:9px 4px;line-height:1.3;text-align:center;flex:1}
+}
+@media(max-width:1000px){.toolGroups{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}}
+@media(max-width:700px){
+  .toolGroups{grid-template-columns:1fr;gap:14px}
+  .toolGroups a{padding:11px 0}
+  .finder{gap:6px}#toolTitle{font-size:20px}
+  dialog.directory{padding:0 14px 14px}
+  .allTools{height:35px;padding:0 8px;font-size:13px}
+  .top .brand{font-size:0!important;gap:0!important}
+  .identity .brand span{display:none}
+  .editorPage #themeLabel{display:none}
+  .editorPage #themeToggle{padding:0;width:35px}
+  .editorPage #themeToggle svg{display:block}
+  .editorPage .languagePicker{width:36px;justify-content:center}
+  .editorPage .languagePicker:after{display:none}
+  .editorPage .languagePicker svg{display:block;position:static}
+  .editorPage #language{position:absolute;inset:0;opacity:0;width:100%;padding:0}
+}
+@media(max-width:450px){.top .compact{max-width:105px;overflow-wrap:anywhere}.top button.allTools,.identity .allTools{font-size:0;gap:0;width:35px}.directory .finder{flex-wrap:wrap}.finder input{width:100%;order:3}.top .brand img{width:30px;height:30px}header .top nav{font-size:13px;align-items:stretch}header .top nav a{min-height:38px;height:auto;display:flex;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;padding:6px 2px}.top nav .allTools:before{display:none}.editorPage .identity{gap:6px}.editorPage header nav{gap:2px}}
+@media print{.directory{display:none!important}}
