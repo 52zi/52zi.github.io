@@ -107,7 +107,7 @@ const Practice = (() => {
       if (!code) return {part};
       try {
         if (!window.mogeComponents) {
-          await (componentsPending ||= scriptData('vendor/component-ids.js?v=2',() => {
+          await (componentsPending ||= scriptData('vendor/component-ids.js?v=8ab230b',() => {
             if (!window.mogeComponents) throw new Error('Missing component index');
           }).finally(() => { componentsPending = null; }));
         }
