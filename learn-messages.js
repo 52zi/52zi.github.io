@@ -30,6 +30,8 @@ const pageMessages = {
   '输入一个汉字':['輸入一個漢字','Enter a Chinese character','漢字一文字','한자 한 글자','Un carácter chino','Un caractère chinois','Nhập một chữ Hán'],
   '查字':['查字','Look up','検索','검색','Buscar','Chercher','Tra'],
   '播放笔顺':['播放筆順','Play strokes','筆順再生','획순 재생','Ver trazos','Voir les traits','Xem nét'],
+  '五类笔顺参考（非字形动画）':['五類筆順參考（非字形動畫）','Stroke categories only (no glyph animation)','五分類の筆順参考（字形アニメなし）','5종 획순 참고 (글자 애니메이션 없음)','Orden por categorías, sin animación del carácter','Ordre par catégories, sans animation du caractère','Thứ tự 5 nhóm nét, không có hoạt hình chữ'],
+  '部件组合示意':['部件組合示意','Component diagram','部品の組み合わせ例','구성 요소 예시','Esquema de componentes','Schéma des composants','Minh họa ghép bộ phận'],
   '正在加载笔顺…':['正在載入筆順…','Loading strokes…','筆順を読み込み中…','획순 불러오는 중…','Cargando trazos…','Chargement des traits…','Đang tải thứ tự nét…'],
   '笔顺加载失败，点击重试':['筆順載入失敗，點擊重試','Stroke loading failed. Retry','筆順の読み込みに失敗。再試行','획순 로드 실패. 다시 시도','Error al cargar. Reintentar','Échec du chargement. Réessayer','Không tải được nét. Thử lại'],
   '暂未收录此字笔顺':['暫未收錄此字筆順','Stroke order not available','この字の筆順は未収録です','이 글자의 획순은 미수록입니다','Trazos no disponibles','Tracé non disponible','Chưa có thứ tự nét cho chữ này'],

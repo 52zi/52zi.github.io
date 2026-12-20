@@ -26,6 +26,9 @@ button:disabled{opacity:.55;cursor:default}
 #glyph,.brush i{background-color:white;background-image:linear-gradient(45deg,transparent 49.8%,#edd8d4 50%,transparent 50.2%),linear-gradient(-45deg,transparent 49.8%,#edd8d4 50%,transparent 50.2%),linear-gradient(90deg,transparent 49.8%,#d78e83 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#d78e83 50%,transparent 50.2%);border:1px solid #c76752;text-align:center}
 #glyph{width:232px;height:232px;flex:none;font:176px/230px var(--kai);color:#183b34}
 #glyph svg.sample{width:100%;height:100%;display:block;transform:none}
+#orderSteps{display:flex;flex-wrap:wrap;gap:5px;line-height:1.8}
+#orderSteps span{border-bottom:2px solid var(--line);padding:0 5px}
+#orderSteps [aria-current]{background:var(--button);color:white;border-color:currentColor}
 #sound{font:32px/1.3 Andika,serif;color:var(--green)}
 .characters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .characters button{font:24px/1.2 var(--kai);padding:7px;width:46px}

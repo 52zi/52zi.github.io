@@ -23,7 +23,11 @@ function createDictionary() {
   }
   function frame(n) {
     position = n;
-    paths.forEach((path,i) => path.setAttribute('fill',i >= n ? '#eeeae2' : i === n-1 ? '#be462e' : '#183b34'));
+    paths.forEach((path,i) => {
+      if (path.localName === 'path') path.setAttribute('fill',i >= n ? '#eeeae2' : i === n-1 ? '#be462e' : '#183b34');
+      else if (i === n-1) path.setAttribute('aria-current','step');
+      else path.removeAttribute('aria-current');
+    });
     $('progress').textContent = `${n} / ${paths.length} 笔`;
     if (n === paths.length) pause();
   }
@@ -63,22 +67,38 @@ function createDictionary() {
     toggles();
     $('practice').onclick = () => sheetsFrom('brush',[c]);
     $('glyph').textContent = c;
+    $('orderHint').textContent = '';
+    $('orderSteps').replaceChildren();
     $('play').disabled = $('step').disabled = true;
     $('progress').textContent = t('正在加载笔顺…');
+    let fallback;
     try {
-      if (!Practice.paths?.[c]) await Practice.loadDictionaryChar(c);
+      fallback = await Practice.loadDictionaryChar(c);
     } catch {
       if (c === current) $('progress').replaceChildren(button(t('笔顺加载失败，点击重试'),()=>lookup(c,false)));
       return;
     }
     if (c !== current) return;
-    const strokes = Practice.paths[c];
-    if (!strokes) { $('progress').textContent = t('暂未收录此字笔顺'); return; }
-    // 仅渲染本地字形包中的路径，逐笔标红，未写部分保留浅色轮廓。
-    $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${c}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)">${strokes.map(d=>`<path d="${d}"/>`).join('')}</g></svg>`;
-    paths = [...$('glyph').querySelectorAll('path')];
+    const {part,code} = fallback || {};
+    const strokes = Practice.paths[part || c];
+    if (strokes) {
+      // 品字形示意按上、左下、右下排列，不用部件替换字典中的本字。
+      const outline = strokes.map(d=>`<path d="${d}"/>`).join('');
+      const body = part ? [[256,450],[0,-62],[512,-62]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.5)">${outline}</g>`).join('') : outline;
+      if (part) $('orderHint').textContent = `${t('部件组合示意')} · ${part} × 3`;
+      $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${c}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)" fill="#183b34">${body}</g></svg>`;
+      paths = [...$('glyph').querySelectorAll('path')];
+    } else if (code && code.length === n) {
+      $('orderHint').textContent = t('五类笔顺参考（非字形动画）');
+      const labels = ['', '横/提','竖','撇','点/捺','折'];
+      paths = [...code].map(d => {
+        const step = document.createElement('span');
+        step.textContent = labels[d];
+        return step;
+      });
+      $('orderSteps').append(...paths);
+    } else { $('progress').textContent = t('暂未收录此字笔顺'); return; }
     position = paths.length;
-    paths.forEach(p => p.setAttribute('fill','#183b34'));
     $('progress').textContent = `${position} 笔`;
     $('play').disabled = $('step').disabled = false;
   }

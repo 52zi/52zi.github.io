@@ -34,7 +34,7 @@ const Practice = (() => {
   }
 
   // 默认范字直接加载；其余字按码点分片。URL 只含固定十六进制编号，支持 file://。
-  let paths = null, commonPending = null, indexPending = null;
+  let paths = null, commonPending = null, indexPending = null, orderPending = null;
   const loaded = new Set(), pending = new Map();
   const shard = char => (char.codePointAt(0) & 255).toString(16).padStart(2,'0');
   const chars = text => [...new Set([...text].filter(c => /\p{Script=Han}/u.test(c)))];
@@ -94,7 +94,17 @@ const Practice = (() => {
         if (!window.mogeExtraChars) throw new Error('Missing stroke index');
       }).finally(() => { indexPending = null; }));
     }
-    if (!window.mogeExtraChars.includes(c)) return;
+    if (!window.mogeExtraChars.includes(c)) {
+      // 五类码只表示顺序，不能混入字帖使用的 SVG 轮廓库。
+      if (!window.mogeOrder) {
+        await (orderPending ||= scriptData('vendor/stroke-order.js?v=1',() => {
+          if (!window.mogeOrder?.codes || !window.mogeOrder.triples) throw new Error('Missing stroke order');
+        }).finally(() => { orderPending = null; }));
+      }
+      const part = window.mogeOrder.triples[c];
+      if (part) await load(part);
+      return {part, code:window.mogeOrder.codes[c]};
+    }
     const key = 'extra-'+(c.codePointAt(0) & 15).toString(16);
     if (!pending.has(key)) pending.set(key,loadShard(key));
     await pending.get(key);

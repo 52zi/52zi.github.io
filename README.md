@@ -20,7 +20,9 @@
 
 字典收录 Unicode 基本区 20,992 字，部首按康熙部首归类，英文释义仅部分字可用。数据来自 [Unihan 17.0](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip)（[Unicode License v3](vendor/unihan.LICENSE)），可用 `python tools/build_unihan.py` 联网重新生成。离线使用时请保留整个 `vendor` 目录。
 
-[汉字字典](https://moge.i-dz.com/learn.html#dictionary) 可播放 9,935 字的笔顺：原库覆盖基本区 9,534 字，另从 [AnimCJK](https://github.com/parsimonhi/animCJK) 中文简繁字形中补充 401 字，包括「汙」。补充包仅在原库缺字时按需加载。加载失败可点击重试；提示「暂未收录此字笔顺」表示两库均未提供可用轮廓。
+[汉字字典](https://moge.i-dz.com/learn.html#dictionary) 有 9,935 字的本字笔顺动画：原库覆盖基本区 9,534 字，另从 [AnimCJK](https://github.com/parsimonhi/animCJK) 中文简繁字形中补充 401 字，包括「汙」。缺少轮廓时按需加载参考数据：12 个品字形字提供部件组合示意（如「龘」），10,883 字按横提、竖、撇、点捺、折五类逐笔高亮（如「丼」）。五类码不能区分具体折法或笔画位置。仍有 162 字暂未收录。加载失败可点击重试。
+
+更新轮廓库后运行 `python docs/build_stroke_order.py`，从 [FeiJiang Ye 汉字码表](https://github.com/yefeijiang/Chinese-characters-code-table) 重新生成 [离线参考表（含 BSD-2-Clause 许可）](vendor/stroke-order.js)。脚本排除已有轮廓，校验码点、编码范围及 Unihan 总笔画，输出缺字清单。笔画数一致不代表逐笔次序经教材核验。上线更新码表时同步更新 `practice.js` 的资源版本。
 
 补充数据于 2026-12-20 从 `graphicsZhHans.txt`、`graphicsZhHant.txt` 提取与字典总笔画数一致的有序轮廓，按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。运行 `python docs/build_extra_strokes.py` 可重新生成 [字典补充包](vendor/extra-strokes)。
 
