@@ -39,6 +39,10 @@ python tools/audit.py
 
 ## 验收与发布
 
+推送到 `main`、发起或更新 PR 时，[Site audit](../.github/workflows/audit.yml) 在 Ubuntu 上运行 `python tools/audit.py` 和 `python tests/unihan.py`。也可在 GitHub Actions 手动运行。工作流只读，不发布站点。若本地通过但远端失败，先核查漏提交的文件、路径大小写和生成页。浏览器回归仍需按改动选跑。
+
+Unihan 重建出现 `SHA-256 mismatch` 时按错误中的 URL 区分压缩包与许可证。核对 Unicode 官方版本和许可变化，审查新旧数据差异后才更新 `tools/build_unihan.py` 中对应摘要。不要直接采用异常响应的摘要。`tests/unihan.py` 使用模拟响应，不访问网络。
+
 先运行 `python tools/audit.py`。按改动选择单个脚本，例如 `python tests/navigation.py`，逐项执行并记录结果：
 
 - `navigation.py`：菜单、搜索、跨页及按需加载。`learn.py`：字典、工坊和 A4 PDF。
