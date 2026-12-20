@@ -35,40 +35,75 @@ const ToolNav = (() => {
     return a;
   }
   const trigger = document.querySelector('.allTools');
+  const finder = document.querySelector('.finder');
+  const search = finder.querySelector('input');
   const directory = document.createElement('dialog');
-  const narrow = matchMedia('(max-width: 700px)');
+  const controls = [trigger,finder,directory];
+  let closeTimer;
   directory.id = 'types';
   directory.className = 'directory';
   trigger.closest('header').after(directory);
   trigger.setAttribute('aria-controls',directory.id);
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-expanded','false');
+  search.setAttribute('aria-controls',directory.id);
 
   // 使用非模态下拉层，页头其他入口仍可直接点击。
   function position() {
-    const rect = trigger.getBoundingClientRect();
-    directory.style.top = `${scrollY + rect.bottom + 8}px`;
-    directory.style.setProperty('--left', `${rect.left}px`);
-    directory.style.setProperty('--offset', `${rect.bottom + 18}px`);
+    const bottom = Math.max(trigger.getBoundingClientRect().bottom,finder.getBoundingClientRect().bottom);
+    directory.style.top = `${scrollY + bottom + 8}px`;
+    directory.style.setProperty('--offset', `${bottom + 18}px`);
   }
-  function close() {
+  function close(keepQuery=false) {
+    clearTimeout(closeTimer);
     trigger.setAttribute('aria-expanded','false');
-    directory.close();
+    directory.open = false;
+    if (!keepQuery) search.value = '';
   }
-  trigger.onclick = () => {
-    if (directory.open) return close();
-    draw();
-    position();
-    trigger.setAttribute('aria-expanded','true');
-    directory.show();
-    directory.scrollTop = 0;
+  function open() {
+    if (!directory.open) {
+      draw();
+      position();
+      trigger.setAttribute('aria-expanded','true');
+      // show() 会自动移动焦点，鼠标路过时应保留编辑器的光标。
+      directory.open = true;
+    }
+    filter();
+  }
+  function showAll() {
+    search.value = '';
+    open();
+  }
+  // 三处共用一个倒计时，跨过按钮和面板之间的空隙时不闪退。
+  for (const el of controls) {
+    el.onpointerenter = e => {
+      clearTimeout(closeTimer);
+      if (e.pointerType === 'mouse' && el === trigger) showAll();
+    };
+    el.onpointerleave = e => {
+      if (e.pointerType !== 'mouse' || !directory.open) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => close(document.activeElement === search),5000);
+    };
+  }
+  trigger.onclick = e => {
+    if (directory.open && e.pointerType !== 'mouse' && !search.value) return close();
+    showAll();
+    if (!e.detail) directory.querySelector('a').focus();
   };
+  search.onfocus = search.onclick = search.oninput = open;
   function dismiss(event) {
-    if (directory.open && !directory.contains(event.target) && !trigger.contains(event.target)) close();
+    if (directory.open && !controls.some(el => el.contains(event.target))) close();
   }
   document.addEventListener('pointerdown',dismiss);
   document.addEventListener('focusin',dismiss);
   document.addEventListener('keydown',e => {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' && (e.target === trigger || e.target === search)) {
+      e.preventDefault();
+      open();
+      directory.querySelector('[data-tool]:not([hidden])')?.focus();
+    }
     if (directory.open && e.key === 'Escape') {
       e.preventDefault();
       close();
@@ -76,7 +111,7 @@ const ToolNav = (() => {
     }
   });
   window.addEventListener('resize',() => { if (directory.open) position(); });
-  narrow.addEventListener('change',close);
+  document.addEventListener('moge-language',() => close());
   directory.onclick = event => {
     const a = event.target.closest('a');
     if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -86,67 +121,44 @@ const ToolNav = (() => {
       ToolNav.openEditor(a.dataset.tool);
     }
   };
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    for (const group of directory.querySelectorAll('.toolGroups>div')) {
+      const match = group.dataset.title.includes(query);
+      for (const a of group.querySelectorAll('a')) a.hidden = !match && !a.dataset.terms.includes(query);
+      group.hidden = !group.querySelector('a:not([hidden])');
+    }
+    directory.scrollTop = 0;
+    directory.querySelector('[role=status]').textContent = directory.querySelector('[data-tool]:not([hidden])') ? '' : t('未找到工具');
+  }
+  search.onkeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    open();
+    const hits = directory.querySelectorAll('[data-tool]:not([hidden])');
+    if (hits.length === 1) hits[0].click();
+  };
   function draw() {
     directory.setAttribute('aria-label',t('全部工具'));
-    directory.innerHTML = `<div class="finder"><input type="search" autocomplete="off"><button type="button">×</button></div><div class="toolGroups"></div><p role="status"></p>`;
-    const search = directory.querySelector('input');
-    search.placeholder = t('搜索工具');
-    search.setAttribute('aria-label',search.placeholder);
+    directory.innerHTML = `<button type="button">×</button><div class="toolGroups"></div><p role="status"></p>`;
     const exit = directory.querySelector('button');
     exit.title = t('关闭');
     exit.setAttribute('aria-label',exit.title);
-    exit.onclick = close;
-    // 手机上不自动唤起软键盘。
-    exit.autofocus = narrow.matches;
+    exit.onclick = () => close();
     const grid = directory.querySelector('.toolGroups');
-    function expand(selected) {
-      for (const group of grid.children) {
-        group.firstChild.setAttribute('aria-expanded',String(group === selected));
-        group.lastChild.hidden = group !== selected;
-      }
-    }
     for (const [name,glyph,items] of groups) {
       const group = document.createElement('div');
-      const category = document.createElement('button');
+      group.dataset.title = t(name).toLowerCase();
+      const category = document.createElement('h3');
       const panel = document.createElement('div');
       panel.className = 'toolItems';
-      panel.id = 'tools-'+grid.childElementCount;
-      panel.dataset.title = t(name);
       panel.append(...items.map(link));
-      category.type = 'button';
-      category.setAttribute('aria-controls',panel.id);
       const mark = document.createElement('span');
       mark.setAttribute('aria-hidden','true');
       mark.textContent = glyph;
       category.append(mark,t(name));
-      category.onclick = () => {
-        expand(narrow.matches && !panel.hidden ? null : group);
-        category.scrollIntoView({block:'nearest'});
-      };
       group.append(category,panel);
       grid.append(group);
     }
-    const initial = grid.querySelector('[aria-current]')?.closest('.toolGroups>div') || (narrow.matches ? null : grid.firstChild);
-    expand(initial);
-    search.oninput = () => {
-      const query = search.value.trim().toLowerCase();
-      grid.classList.toggle('searching',!!query);
-      for (const group of grid.children) {
-        const panel = group.lastChild;
-        const match = panel.dataset.title.toLowerCase().includes(query);
-        for (const a of group.querySelectorAll('a')) a.hidden = !match && !a.dataset.terms.includes(query);
-        group.hidden = !group.querySelector('a:not([hidden])');
-        panel.hidden = false;
-      }
-      if (!query) expand(initial);
-      directory.scrollTop = 0;
-      directory.querySelector('[role=status]').textContent = grid.querySelector('a:not([hidden])') ? '' : t('未找到工具');
-    };
-    search.onkeydown = e => {
-      if (e.key !== 'Enter' || e.isComposing) return;
-      const hits = grid.querySelectorAll('a:not([hidden])');
-      if (hits.length === 1) hits[0].click();
-    };
     if (!document.querySelector('header .top nav')) {
       const links = document.createElement('div');
       links.className = 'toolFoot';
@@ -162,7 +174,7 @@ const ToolNav = (() => {
   }
   // 兼容旧版首页目录书签，普通访问保持折叠。
   if (location.hash === '#types' && document.querySelector('.hero')) {
-    document.addEventListener('DOMContentLoaded',() => trigger.click());
+    document.addEventListener('DOMContentLoaded',showAll);
   }
   return {groups,tools,link};
 })();

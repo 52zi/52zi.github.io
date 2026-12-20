@@ -1,69 +1,73 @@
-/* 全部工具 → 分类 → 工具。下拉层脱离文档流，不占首页正文高度。 */
+/* 分类只作标题。下拉层脱离文档流，不占首页正文高度。 */
 .allTools{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;height:37px;flex:none;font:600 14px/1.3 system-ui,sans-serif;color:var(--green);background:var(--soft,#edf5ef);border:0;border-radius:6px;cursor:pointer;white-space:nowrap}
 .allTools:before{content:'';width:6px;height:6px;border-radius:1px;background:currentColor;box-shadow:8px 0,0 8px,8px 8px;margin:0 8px 8px 0}
 .allTools:is(:hover,:focus-visible,[aria-expanded=true]){outline:1px solid var(--green)}
-.top nav .allTools:after,.toolGroups button:after{content:'';width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px}
+.top nav .allTools:after{content:'';width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px}
 .top nav .allTools[aria-expanded=true]:after{transform:rotate(225deg);margin-block:3px 0}
-dialog.directory{position:absolute;z-index:100;inset:auto;left:clamp(10px,var(--left),100% - 650px);margin:0;width:min(640px,100% - 20px);max-height:calc(100dvh - var(--offset));overflow:auto;overscroll-behavior:contain;scroll-padding-top:64px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 12px 32px #153d3026;font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif;color:var(--ink);letter-spacing:0}
-.finder,.toolFoot{display:flex;align-items:center;gap:10px;padding:10px 14px}
-.finder{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
-.finder input{font:16px/1.4 system-ui,sans-serif;padding:8px 12px;border-radius:6px;flex:1;min-width:0;color:inherit;border:1px solid var(--line);background:var(--control)}
-.finder button{font:26px/1 system-ui;color:inherit;background:none;width:38px;height:38px;padding:0;border:0;cursor:pointer}
-.toolGroups{padding:8px}
-.toolGroups>div>button{display:flex;align-items:center;gap:10px;justify-content:start;width:100%;padding:9px 12px;border:0;border-radius:5px;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer;font:inherit;color:inherit;background:none}
-.toolGroups button:after{transform:rotate(-45deg);margin:0 2px 0 auto}
-.toolGroups button[aria-expanded=true],.toolGroups button:hover,.toolItems a:is(:hover,:focus-visible,[aria-current]){color:var(--green);background:var(--soft,#edf5ef)}
-.toolGroups button[aria-expanded=true],.toolItems a[aria-current]{font-weight:650}
-.toolGroups button span{font:20px/28px var(--kai,KaiTi,serif);width:28px;flex:none;text-align:center;color:#ae4935;background:#faede7;border-radius:4px}
+.finder{position:relative;display:flex;align-items:center;flex:1 1 190px;min-width:100px;max-width:260px;color:var(--green)}
+.finder:before,.finder:after{content:'';position:absolute;pointer-events:none}
+.finder:before{left:12px;top:10px;width:10px;height:10px;border:1.6px solid;border-radius:50%}
+.finder:after{left:22px;top:23px;width:7px;border-top:2px solid;transform:rotate(45deg)}
+header .finder input{width:100%;min-width:0;height:37px;font:14px/1.4 system-ui,sans-serif;padding:0 8px 0 36px;border-radius:7px;color:var(--ink);border:1px solid var(--line);background:var(--control);cursor:text}
+.finder input:focus{outline:2px solid var(--focus);outline-offset:1px}
+dialog.directory{position:absolute;z-index:100;inset:auto 0;margin:0 auto;width:min(1000px,100% - 20px);max-height:calc(100dvh - var(--offset));overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 12px 32px #153d3026;font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif;color:var(--ink);letter-spacing:0}
+.directory>button{position:absolute;right:6px;top:6px;font:26px/1 system-ui;color:inherit;background:none;width:38px;height:38px;padding:0;border:0;cursor:pointer}
+.toolGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;padding:16px 22px}
+.toolGroups h3{display:flex;align-items:center;gap:9px;margin:0 0 5px;padding:0 24px 8px 6px;border-bottom:1px solid var(--line);font:650 16px/1.4 system-ui,sans-serif;letter-spacing:0;color:var(--green);overflow-wrap:anywhere}
+.toolItems a:is(:hover,:focus-visible,[aria-current]){color:var(--green);background:var(--soft,#edf5ef)}
+.toolItems a[aria-current]{font-weight:650}
+.toolGroups h3 span{font:20px/28px var(--kai,KaiTi,serif);width:28px;flex:none;text-align:center;color:#ae4935;background:#faede7;border-radius:4px}
 .toolGroups>div:nth-child(3n+2) span{background:#e3eff1;color:#236775}
 .toolGroups>div:nth-child(3n) span{background:#fcf1d8;color:#926625}
-.toolItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:2px 6px;padding:0 8px}
-.toolItems:before{content:attr(data-title);grid-column:1/-1;padding:10px 8px;font:700 18px/1.5 var(--serif,SimSun,serif);color:var(--green)}
-.directory a{display:flex;align-items:center;color:var(--ink);min-height:44px;padding:8px;border-radius:5px;overflow-wrap:anywhere;text-decoration:none}
+.toolItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+.directory a{display:flex;align-items:center;color:var(--ink);min-height:38px;padding:6px;border-radius:5px;overflow-wrap:anywhere;text-decoration:none}
 .directory :focus-visible{outline:2px solid var(--green);outline-offset:-2px}
-.toolFoot{border-top:1px solid var(--line);flex-wrap:wrap;padding:4px 10px;gap:0 8px;font-size:14px}
+.toolFoot{display:flex;border-top:1px solid var(--line);flex-wrap:wrap;padding:4px 16px;gap:0 8px;font-size:14px}
 .toolFoot a:hover{color:var(--green);text-decoration:underline}
 .directory [role=status]{margin:0;text-align:center}
 .directory [role=status]:not(:empty){padding:12px 0 28px}
-.directory [hidden],.toolGroups.searching button{display:none}
-@media(min-width:701px){
-  .toolGroups:not(.searching){display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:repeat(6,auto);column-gap:10px}
-  .toolGroups:not(.searching)>div{display:contents}
-  .toolGroups:not(.searching) .toolItems{grid-area:1/2/-1/3;border-left:1px solid var(--line)}
-}
+.directory [hidden]{display:none}
+@media(max-width:900px){.toolGroups{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:14px}}
+@media(max-width:600px){.toolGroups{grid-template-columns:1fr;padding:12px}.directory a{min-height:44px}header .finder input{font-size:16px}}
 .top .brand,.identity .brand{letter-spacing:0}
 .workshopLink{color:var(--ink);text-decoration:none;font-size:14px;line-height:1.25;max-width:105px}
 .workshopLink:hover{color:var(--green);text-decoration:underline}
-header .top nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+header .top nav{display:flex;gap:20px;flex:none;justify-content:space-between}
 .top .compact{flex-shrink:0}
-.editorPage .identity{gap:10px}
-@media(max-width:1450px){.editorPage .identity .brand span{display:none}.editorPage header nav{gap:10px}}
+.editorPage .identity{gap:10px;min-width:0;flex-shrink:1}
+.identity .finder{flex-basis:160px}
+.identity .workshopLink{flex:none;overflow-wrap:anywhere}
+header .top:has(nav){gap:12px}
+@media(max-width:1550px){.editorPage .identity .brand span{display:none}.editorPage header nav{gap:10px}}
+@media(max-width:1270px){.editorPage header nav{order:3}}
 @media(max-width:1150px){
   header .top:has(nav){flex-wrap:wrap;height:auto;padding:12px 0 6px;gap:10px}
+  .top:has(nav) .finder{flex-basis:0}
   header .top nav{order:1;width:100%;gap:4px;font-size:14px}
   header .top nav+.preferences{margin-left:auto}
   header .top nav :is(a,.allTools){padding:9px 4px;line-height:1.3;text-align:center;flex:1;white-space:normal;overflow-wrap:anywhere;height:auto}
 }
-@media(max-width:700px){
-  dialog.directory{left:10px;width:calc(100% - 20px)}
-  .toolGroups button:after{transform:rotate(45deg)}
-  .toolGroups button[aria-expanded=true]:after{transform:rotate(225deg)}
-  .toolGroups:not(.searching) .toolItems:before{display:none}
-  .toolItems{padding:4px}
-  .allTools{height:35px;padding:0 8px;font-size:13px}
-  .top .brand{font-size:0!important;gap:0!important}
-  .identity .brand span{display:none}
+@media(max-width:950px){
   .editorPage #themeLabel{display:none}
   .editorPage #themeToggle{padding:0;width:35px}
   .editorPage #themeToggle svg{display:block}
+}
+@media(max-width:850px){
+  .top .brand{font-size:0!important;gap:0!important}
   .editorPage .languagePicker{width:36px;justify-content:center}
   .editorPage .languagePicker:after{display:none}
   .editorPage .languagePicker svg{display:block;position:static}
   .editorPage #language{position:absolute;inset:0;opacity:0;width:100%;padding:0}
 }
+@media(max-width:700px){.allTools{height:35px;padding:0 8px;font-size:13px}}
+@media(max-width:620px){.top>button.allTools{font-size:0;gap:0;width:35px}}
 @media(max-width:450px){
+  header .top:has(nav){gap:6px}
+  .finder{min-width:0}
+  .finder:before,.finder:after{display:none}
+  header .finder input{padding-inline:6px}
   .top .compact{max-width:105px;overflow-wrap:anywhere}
-  .top>button.allTools,.identity .allTools{font-size:0;gap:0;width:35px}
+  .identity .allTools{font-size:0;gap:0;width:35px}
   .top .brand img{width:30px;height:30px}
   header .top nav{font-size:13px;align-items:stretch}
   header .top nav :is(a,.allTools){min-height:38px;display:flex;align-items:center;justify-content:center;padding:6px 2px;gap:4px}
@@ -71,4 +75,12 @@ header .top nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-betwe
   .top nav .allTools:before{display:none}
   .editorPage .identity{gap:6px}.editorPage header nav{gap:2px}
 }
-@media print{.directory{display:none!important}}
+@media(max-width:365px){
+  .editorPage .identity{gap:4px}
+  .identity .workshopLink{max-width:52px;font-size:12px}
+  header .top,header .top:has(nav){width:96%;gap:4px}
+  .top .preferences{gap:3px}
+  .top:not(:has(nav)) .compact,.top .homeLink{max-width:66px;white-space:normal;line-height:1.25;text-align:center}
+  header .finder input::placeholder{font-size:13px}
+}
+@media print{.directory,.finder{display:none!important}}

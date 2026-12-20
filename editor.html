@@ -14,9 +14,9 @@
   <style id="pageRule"></style>
   <script defer src="editor-messages.js?v=copy1"></script>
   <script defer src="school-messages.js?v=school1"></script>
-  <link rel="stylesheet" href="navigation.css?v=menu1">
+  <link rel="stylesheet" href="navigation.css?v=menu2">
   <script defer src="interface.js?v=tools1"></script>
-  <script defer src="navigation.js?v=menu1"></script>
+  <script defer src="navigation.js?v=menu2"></script>
   <script defer src="analytics.js"></script>
   <!-- 普通 defer 脚本按声明顺序执行，也支持双击 editor.html 离线运行。
        注音库 → 排版 → 绘图 → 页面事件；改成 async 会打乱依赖顺序。 -->
@@ -33,6 +33,7 @@
     <div class="identity">
       <a class="brand" href="index.html" title="返回首页" aria-label="墨格字帖"><img src="mark.svg" alt=""><span>墨格字帖</span></a>
       <button type="button" class="allTools" title="全部工具">全部工具</button>
+      <label class="finder"><input type="search" placeholder="搜索工具" aria-label="搜索工具" autocomplete="off"></label>
       <a class="workshopLink" href="learn.html">学习工坊</a>
     </div>
     <nav aria-label="字帖类型">

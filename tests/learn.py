@@ -14,7 +14,6 @@ with sync_playwright() as pw:
     page.set_default_timeout(6000)
     page.goto((root / 'index.html').as_uri())
     page.click('.allTools')
-    page.click('.toolGroups button:has-text("查字与识记")')
     page.locator('a[href$="#dictionary"]').first.click()
     page.wait_for_selector('#glyph svg[aria-label="春"]')
     assert page.locator('header').bounding_box()['y'] == 0
@@ -50,8 +49,6 @@ with sync_playwright() as pw:
     page.fill('#text', '海'*13)
     for kind in ('vertical','ten','times','cards','pairs','essay','poem','brush','schedule','plan','check'):
         page.click('.allTools')
-        if page.is_hidden(f'dialog a[href="#{kind}"]'):
-            page.click(f'.toolGroups>div:has(a[href="#{kind}"])>button')
         page.click(f'dialog a[href="#{kind}"]')
         page.wait_for_selector(f'article .{kind}')
         assert page.is_visible(f'#templates [aria-current][href="#{kind}"]')

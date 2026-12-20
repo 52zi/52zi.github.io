@@ -33,15 +33,16 @@
     const requested = new URLSearchParams(location.search).get('lang');
     if (Object.hasOwn(Preferences.languages,requested)) document.documentElement.lang = requested;
   </script>
-  <link rel="stylesheet" href="navigation.css?v=menu1">
+  <link rel="stylesheet" href="navigation.css?v=menu2">
   <script defer src="interface.js?v=tools1"></script>
-  <script defer src="navigation.js?v=menu1"></script>
+  <script defer src="navigation.js?v=menu2"></script>
   <script defer src="analytics.js"></script>
 </head>
 <body>
   <header><div class="wrap top">
     <a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt="">墨格字帖</a>
     <button type="button" class="allTools" title="全部工具">全部工具</button>
+    <label class="finder"><input type="search" placeholder="搜索工具" aria-label="搜索工具" autocomplete="off"></label>
     <div class="preferences"></div>
     <a class="homeLink" href="index.html">返回首页</a>
   </div></header>
