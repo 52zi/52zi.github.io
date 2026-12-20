@@ -34,7 +34,7 @@ const Practice = (() => {
   }
 
   // 默认范字直接加载；其余字按码点分片。URL 只含固定十六进制编号，支持 file://。
-  let paths = null, commonPending = null;
+  let paths = null, commonPending = null, indexPending = null;
   const loaded = new Set(), pending = new Map();
   const shard = char => (char.codePointAt(0) & 255).toString(16).padStart(2,'0');
   const chars = text => [...new Set([...text].filter(c => /\p{Script=Han}/u.test(c)))];
@@ -57,7 +57,8 @@ const Practice = (() => {
   }
   async function loadShard(key) {
     try {
-      await scriptData(`vendor/strokes/${key}.js?v=2.0.1-split1`,async () => {
+      const src = key.startsWith('extra-') ? `vendor/extra-strokes/${key.slice(6)}.js?v=1` : `vendor/strokes/${key}.js?v=2.0.1-split1`;
+      await scriptData(src,async () => {
         const binary = atob(window.mogeStrokeChunks[key]);
         const bytes = Uint8Array.from(binary,c => c.charCodeAt(0));
         const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -84,5 +85,20 @@ const Practice = (() => {
         return pending.get(key);
       }));
   }
-  return {choices, get paths() {return paths;}, load, ready};
+  async function loadDictionaryChar(c) {
+    // 仅在原库未收录时加载补充索引，补充包故障不影响常用字和字帖编辑器。
+    await load(c);
+    if (paths[c]) return;
+    if (!window.mogeExtraChars) {
+      await (indexPending ||= scriptData('vendor/extra-strokes/index.js?v=1',() => {
+        if (!window.mogeExtraChars) throw new Error('Missing stroke index');
+      }).finally(() => { indexPending = null; }));
+    }
+    if (!window.mogeExtraChars.includes(c)) return;
+    const key = 'extra-'+(c.codePointAt(0) & 15).toString(16);
+    if (!pending.has(key)) pending.set(key,loadShard(key));
+    await pending.get(key);
+    if (!paths[c]?.length) throw new Error('Missing indexed character');
+  }
+  return {choices, get paths() {return paths;}, load, ready, loadDictionaryChar};
 })();

@@ -18,7 +18,11 @@
 
 工坊提供 11 个 A4 打印模板：加减乘竖式、凑十法、九九乘法表、识字卡片、汉英对照卡片、作文纸、古诗竖排、书法字帖、班级课程表、学习计划表和每日打卡表。汉英卡片每行输入一组，如 `月亮 moon`。打印选 A4、无边距、100% 缩放，关闭浏览器页眉页脚。
 
-字典收录 Unicode 基本区 20,992 字，部首按康熙部首归类，笔顺与英文释义仅部分字可用。数据来自 [Unihan 17.0](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip)（[Unicode License v3](vendor/unihan.LICENSE)），可用 `python tools/build_unihan.py` 联网重新生成。离线使用时请保留整个 `vendor` 目录。
+字典收录 Unicode 基本区 20,992 字，部首按康熙部首归类，英文释义仅部分字可用。数据来自 [Unihan 17.0](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip)（[Unicode License v3](vendor/unihan.LICENSE)），可用 `python tools/build_unihan.py` 联网重新生成。离线使用时请保留整个 `vendor` 目录。
+
+[汉字字典](https://moge.i-dz.com/learn.html#dictionary) 可播放 9,935 字的笔顺：原库覆盖基本区 9,534 字，另从 [AnimCJK](https://github.com/parsimonhi/animCJK) 中文简繁字形中补充 401 字，包括「汙」。补充包仅在原库缺字时按需加载。加载失败可点击重试；提示「暂未收录此字笔顺」表示两库均未提供可用轮廓。
+
+补充数据于 2026-12-20 从 `graphicsZhHans.txt`、`graphicsZhHant.txt` 提取与字典总笔画数一致的有序轮廓，按 [Arphic Public License](vendor/ARPHICPL.TXT) 单独分发，不提供担保。运行 `python docs/build_extra_strokes.py` 可重新生成 [字典补充包](vendor/extra-strokes)。
 
 | 页面 | 用法 |
 |---|---|

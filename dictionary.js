@@ -64,16 +64,16 @@ function createDictionary() {
     $('practice').onclick = () => sheetsFrom('brush',[c]);
     $('glyph').textContent = c;
     $('play').disabled = $('step').disabled = true;
-    $('progress').textContent = '正在加载笔顺…';
+    $('progress').textContent = t('正在加载笔顺…');
     try {
-      if (!Practice.paths?.[c]) await Practice.load(c);
+      if (!Practice.paths?.[c]) await Practice.loadDictionaryChar(c);
     } catch {
-      if (c === current) $('progress').textContent = '笔顺加载失败，请重新查字。';
+      if (c === current) $('progress').replaceChildren(button(t('笔顺加载失败，点击重试'),()=>lookup(c,false)));
       return;
     }
     if (c !== current) return;
     const strokes = Practice.paths[c];
-    if (!strokes) { $('progress').textContent = '暂无笔顺'; return; }
+    if (!strokes) { $('progress').textContent = t('暂未收录此字笔顺'); return; }
     // 仅渲染本地字形包中的路径，逐笔标红，未写部分保留浅色轮廓。
     $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${c}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)">${strokes.map(d=>`<path d="${d}"/>`).join('')}</g></svg>`;
     paths = [...$('glyph').querySelectorAll('path')];

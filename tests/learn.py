@@ -16,6 +16,36 @@ with sync_playwright() as pw:
     page.click('.allTools')
     page.locator('a[href$="#dictionary"]').first.click()
     page.wait_for_selector('#glyph svg[aria-label="春"]')
+    # 独立页面模拟补充分片失败与重试，不改变后续复习本的历史记录。
+    check = browser.new_page(offline=True)
+    check.set_default_timeout(6000)
+    check.goto((root / 'learn.html').as_uri() + '#dictionary')
+    check.wait_for_selector('#glyph svg')
+    check.evaluate('''() => {
+        const append = document.head.append.bind(document.head);
+        document.head.append = script => {
+            if (!script.src.includes('/extra-strokes/9.js')) return append(script);
+            document.head.append = append;
+            window.failShard = () => script.onerror(new Event('error'));
+        };
+    }''')
+    check.fill('#search input', '汙')
+    check.click('#search button')
+    check.wait_for_function('!!window.failShard')
+    assert '正在加载' in check.inner_text('#progress') and check.is_disabled('#play')
+    check.evaluate('failShard()')
+    check.click('#progress button')
+    check.wait_for_selector('#glyph svg[aria-label="汙"]')
+    assert check.locator('#glyph path').count() == 6
+    check.click('#step')
+    assert check.inner_text('#progress') == '1 / 6 笔'
+    check.click('#play')
+    check.wait_for_function("document.querySelector('#progress').textContent === '6 / 6 笔'")
+    check.fill('#search input', '龘')
+    check.click('#search button')
+    check.wait_for_selector('#progress:has-text("暂未收录")')
+    assert check.is_disabled('#play') and check.is_disabled('#step')
+    check.close()
     assert page.locator('header').bounding_box()['y'] == 0
     if os.getenv('LEARN_SHOTS'):
         page.screenshot(path=Path(os.environ['LEARN_SHOTS']) / 'learn-lookup.png')
