@@ -48,6 +48,22 @@ with sync_playwright() as pw:
     check.click('#step')
     assert check.inner_text('#progress') == '1 / 48 笔'
     check.set_viewport_size({'width':320, 'height':800})
+    for c, ids in [('沝','⿰水水'),('烎','⿱开火'),('囦','⿴囗水')]:
+        check.fill('#search input', c)
+        check.click('#search button')
+        check.wait_for_selector(f'#glyph svg[aria-label="{c}"]')
+        assert f'{c}：{ids[1]} + {ids[2]}' in check.inner_text('#orderHint')
+        assert check.evaluate('''() => {
+            const [a,b] = [...document.querySelectorAll('#glyph svg > g > g')].map(g=>g.getBoundingClientRect());
+            const op = mogeComponents[document.querySelector('#search input').value][0];
+            return document.body.scrollWidth <= 320 && (op==='⿰' ? a.right<b.left : op==='⿱' ? a.bottom<b.top : a.left<b.left && a.right>b.right);
+        }''')
+    for i in range(1,8):
+        check.click('#step')
+        assert check.locator(f'#orderSteps span:nth-child({i})[aria-current=step]').count() == 1
+        if i in (3,7):
+            char, idx = ('水',0) if i == 3 else ('囗',2)
+            assert check.locator('#glyph path[fill="#be462e"]').get_attribute('d') == check.evaluate(f'Practice.paths["{char}"][{idx}]')
     check.fill('#search input', '丼')
     check.click('#search button')
     check.wait_for_selector('#orderSteps span')

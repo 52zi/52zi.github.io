@@ -16,11 +16,55 @@ TRIPLES = dict(zip('龘靐麤飝馫灥雥譶犇驫刕舙', '龍雷鹿飛香泉�
 
 
 def fetch(name, digest):
-    url = f'https://raw.githubusercontent.com/{SOURCE}/{REV}/{quote(name)}'
-    data = urlopen(url, timeout=45).read()
+    url = name if name.startswith('https://') else f'https://raw.githubusercontent.com/{SOURCE}/{REV}/{quote(name)}'
+    for attempt in range(4):
+        try:
+            with urlopen(url, timeout=20) as response:
+                data = response.read()
+            break
+        except OSError:
+            if attempt == 3:
+                raise
     if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(url)
     return data
+
+
+def build_components(codes, outlines, targets):
+    # 仅采用单层、无歧义或明确标有大陆字形的拆分，逐类比对整字与部件笔顺。
+    rev = '86b4d16159f0079437870408f0ca186e529015db'
+    ids = fetch(f'https://raw.githubusercontent.com/cjkvi/cjkvi-ids/{rev}/ids.txt',
+                'bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6')
+    license_text = fetch('https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-2.0-only.txt',
+                         'aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3')
+    parts = {}
+    for line in ids.decode().splitlines():
+        fields = line.split('\t')
+        if len(fields) < 3 or fields[1] not in targets:
+            continue
+        c = fields[1]
+        options = [s.split('[')[0] for s in fields[2:] if '[' not in s or 'G' in s.partition('[')[2]]
+        if len(options) != 1 or not re.fullmatch('⿰..|⿱..|⿴囗.', options[0]):
+            continue
+        op, a, b = options[0]
+        if any(p not in codes or outlines.get(p) != len(codes[p]) for p in (a,b)):
+            continue
+        sequence = codes[a] + codes[b]
+        if op == '⿴':
+            sequence = '25' + codes[b] + '1'
+        if sequence == codes[c]:
+            parts[c] = options[0]
+    notice = f'''/* Copyright (c) 2014-2017 CJKVI Database, based on CHISE IDS Database.
+ * https://github.com/cjkvi/cjkvi-ids/tree/{rev}
+ * GPL v2, see component-ids.LICENSE. No warranty. Modified 2026-12-20:
+ * selected IDS records for offline diagrams, see docs/build_stroke_order.py. */
+'''
+    data = json.dumps(parts, ensure_ascii=False, indent=1)
+    (VENDOR / 'component-ids.LICENSE').write_bytes(license_text)
+    (VENDOR / 'component-ids.js').write_bytes((notice + 'window.mogeComponents = ' + data + ';\n').encode())
+    for op in '⿰⿱⿴':
+        group = [(c,s) for c,s in parts.items() if s.startswith(op)]
+        print(op, len(group), group[:6])
 
 
 def build():
@@ -36,11 +80,16 @@ def build():
     license_text = fetch('LICENSE', 'b14a26387776b035c5be779661f0fa4cd8851b7577bf81a5f1c608f44903f979').decode()
     codes = {}
     for line in table.decode('gb18030').splitlines():
-        if not line or line[0] not in missing or line[0] in triples:
+        if not line or line[0] not in dictionary:
             continue
         c, code = line[0], line.split()[-1]
         if re.fullmatch('[1-5]+', code) and len(code) == dictionary[c][1] and f'{ord(c):04X}' in line.split():
             codes[c] = code
+    targets = {c: code for c,code in codes.items() if c in missing and c not in triples}
+    outlines = {c:len(paths) for c,paths in original.items()}
+    outlines.update({c:dictionary[c][1] for c in '山水木火田日月人'})
+    build_components(codes, outlines, targets)
+    codes = targets
     data = json.dumps(dict(triples=triples, codes=codes), ensure_ascii=False, separators=(',', ':'))
     notice = f'/* https://github.com/{SOURCE}/tree/{REV} (subset: five stroke categories)\n{license_text}*/\n'
     (VENDOR / 'stroke-order.js').write_bytes((notice + 'window.mogeOrder = ' + data + ';\n').encode())

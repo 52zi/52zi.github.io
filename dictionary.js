@@ -15,7 +15,7 @@ function createDictionary() {
     books[key] = values;
     try { localStorage.setItem('moge.learn.'+key,JSON.stringify(values)); } catch { unavailable(); }
   }
-  let current = '春', timer, position = 0, paths = [];
+  let current = '春', timer, position = 0, total = 0, paths = [], steps = [];
   function pause() {
     clearInterval(timer);
     timer = null;
@@ -23,18 +23,18 @@ function createDictionary() {
   }
   function frame(n) {
     position = n;
-    paths.forEach((path,i) => {
-      if (path.localName === 'path') path.setAttribute('fill',i >= n ? '#eeeae2' : i === n-1 ? '#be462e' : '#183b34');
-      else if (i === n-1) path.setAttribute('aria-current','step');
-      else path.removeAttribute('aria-current');
+    paths.forEach((path,i) => path.setAttribute('fill',i >= n ? '#eeeae2' : i === n-1 ? '#be462e' : '#183b34'));
+    steps.forEach((step,i) => {
+      if (i === n-1) step.setAttribute('aria-current','step');
+      else step.removeAttribute('aria-current');
     });
-    $('progress').textContent = `${n} / ${paths.length} 笔`;
-    if (n === paths.length) pause();
+    $('progress').textContent = `${n} / ${total} 笔`;
+    if (n === total) pause();
   }
-  $('step').onclick = () => { pause(); frame(position % paths.length + 1); };
+  $('step').onclick = () => { pause(); frame(position % total + 1); };
   $('play').onclick = () => {
     if (timer) return pause();
-    if (position === paths.length) frame(0);
+    if (position === total) frame(0);
     $('play').textContent = t('暂停');
     timer = setInterval(() => frame(position+1),550);
   };
@@ -48,6 +48,34 @@ function createDictionary() {
         toggles();
       };
     }
+  }
+  // 部件按实际墨迹居中，限制放大倍数，避免把“一”等细笔画拉满半格。
+  function compose(ids) {
+    const [op,a,b] = ids;
+    const group = p => `<g>${Practice.paths[p].map(d=>`<path d="${d}"/>`).join('')}</g>`;
+    $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${current}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)" fill="#183b34">${group(a)}${group(b)}</g></svg>`;
+    const [first,second] = $('glyph').querySelectorAll('svg > g > g');
+    function fit(node,x,y,w,h) {
+      const box = node.getBBox();
+      const sx = Math.min(1.05,w/box.width), sy = Math.min(1.05,h/box.height);
+      node.setAttribute('transform',`translate(${x} ${y}) scale(${sx} ${sy}) translate(${-box.x-box.width/2} ${-box.y-box.height/2})`);
+    }
+    if (op === '⿴') {
+      // 原库囗的内空范围约 x=292..743, y=165..690；末横移到内件之后。
+      fit(second,517,427,406,474);
+      first.parentNode.append(first.lastElementChild);
+    } else {
+      const ratio = Math.max(.30,Math.min(.70,Math.sqrt(Practice.paths[a].length)/(Math.sqrt(Practice.paths[a].length)+Math.sqrt(Practice.paths[b].length))));
+      const size = 900*ratio;
+      if (op === '⿰') {
+        fit(first,46+size/2,388,size,900);
+        fit(second,528+size/2,388,900-size,900);
+      } else {
+        fit(first,512,854-size/2,900,size);
+        fit(second,512,372-size/2,900,900-size);
+      }
+    }
+    $('orderHint').textContent = `${t('部件组合示意')} · ${current}：${a} + ${b}`;
   }
   async function lookup(c,record=true) {
     pause();
@@ -79,7 +107,9 @@ function createDictionary() {
       return;
     }
     if (c !== current) return;
-    const {part,code} = fallback || {};
+    const {part,code,ids} = fallback || {};
+    paths = [];
+    steps = [];
     const strokes = Practice.paths[part || c];
     if (strokes) {
       // 品字形示意按上、左下、右下排列，不用部件替换字典中的本字。
@@ -87,18 +117,20 @@ function createDictionary() {
       const body = part ? [[256,450],[0,-62],[512,-62]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.5)">${outline}</g>`).join('') : outline;
       if (part) $('orderHint').textContent = `${t('部件组合示意')} · ${part} × 3`;
       $('glyph').innerHTML = `<svg class="sample" role="img" aria-label="${c}" viewBox="-80 -80 1184 1184"><g transform="translate(0 900) scale(1 -1)" fill="#183b34">${body}</g></svg>`;
-      paths = [...$('glyph').querySelectorAll('path')];
     } else if (code && code.length === n) {
-      $('orderHint').textContent = t('五类笔顺参考（非字形动画）');
+      if (ids) compose(ids);
+      else $('orderHint').textContent = t('五类笔顺参考（非字形动画）');
       const labels = ['', '横/提','竖','撇','点/捺','折'];
-      paths = [...code].map(d => {
+      steps = [...code].map(d => {
         const step = document.createElement('span');
         step.textContent = labels[d];
         return step;
       });
-      $('orderSteps').append(...paths);
+      $('orderSteps').append(...steps);
     } else { $('progress').textContent = t('暂未收录此字笔顺'); return; }
-    position = paths.length;
+    paths = [...$('glyph').querySelectorAll('path')];
+    total = paths.length || steps.length;
+    position = total;
     $('progress').textContent = `${position} 笔`;
     $('play').disabled = $('step').disabled = false;
   }

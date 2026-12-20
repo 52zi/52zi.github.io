@@ -34,7 +34,7 @@ const Practice = (() => {
   }
 
   // 默认范字直接加载；其余字按码点分片。URL 只含固定十六进制编号，支持 file://。
-  let paths = null, commonPending = null, indexPending = null, orderPending = null;
+  let paths = null, commonPending = null, indexPending = null, orderPending = null, componentsPending = null;
   const loaded = new Set(), pending = new Map();
   const shard = char => (char.codePointAt(0) & 255).toString(16).padStart(2,'0');
   const chars = text => [...new Set([...text].filter(c => /\p{Script=Han}/u.test(c)))];
@@ -103,7 +103,23 @@ const Practice = (() => {
       }
       const part = window.mogeOrder.triples[c];
       if (part) await load(part);
-      return {part, code:window.mogeOrder.codes[c]};
+      const code = window.mogeOrder.codes[c];
+      if (!code) return {part};
+      try {
+        if (!window.mogeComponents) {
+          await (componentsPending ||= scriptData('vendor/component-ids.js?v=1',() => {
+            if (!window.mogeComponents) throw new Error('Missing component index');
+          }).finally(() => { componentsPending = null; }));
+        }
+        const ids = window.mogeComponents[c];
+        if (ids) {
+          await load(ids.slice(1));
+          if (paths[ids[1]]?.length + paths[ids[2]]?.length === code.length) return {code,ids};
+        }
+      } catch {
+        // 拆分表或部件缺失时保留五类码，下次查字可重新加载。
+      }
+      return {code};
     }
     const key = 'extra-'+(c.codePointAt(0) & 15).toString(16);
     if (!pending.has(key)) pending.set(key,loadShard(key));

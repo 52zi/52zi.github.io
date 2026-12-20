@@ -20,7 +20,9 @@
 
 字典收录 Unicode 基本区 20,992 字，部首按康熙部首归类，英文释义仅部分字可用。数据来自 [Unihan 17.0](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip)（[Unicode License v3](vendor/unihan.LICENSE)），可用 `python tools/build_unihan.py` 联网重新生成。离线使用时请保留整个 `vendor` 目录。
 
-[汉字字典](https://moge.i-dz.com/learn.html#dictionary) 有 9,935 字的本字笔顺动画：原库覆盖基本区 9,534 字，另从 [AnimCJK](https://github.com/parsimonhi/animCJK) 中文简繁字形中补充 401 字，包括「汙」。缺少轮廓时按需加载参考数据：12 个品字形字提供部件组合示意（如「龘」），10,883 字按横提、竖、撇、点捺、折五类逐笔高亮（如「丼」）。五类码不能区分具体折法或笔画位置。仍有 162 字暂未收录。加载失败可点击重试。
+[汉字字典](https://moge.i-dz.com/learn.html#dictionary) 有 9,935 字的本字笔顺动画：原库覆盖基本区 9,534 字，另从 [AnimCJK](https://github.com/parsimonhi/animCJK) 中文简繁字形中补充 401 字，包括「汙」。缺少轮廓时按需加载参考数据：8,298 字提供部件组合示意，2,597 字仅按横提、竖、撇、点捺、折五类逐笔高亮（如「丼」）。仍有 162 字暂未收录。
+
+组合示意包括 12 个品字形字（如「龘」）和 8,286 个带五类码的字（左右「沝」、上下「烎」、全包围「囦」等）。后者使用 [CJKVI / CHISE 拆分表](https://github.com/cjkvi/cjkvi-ids) 的[筛选子集](vendor/component-ids.js)，按 [GPL v2](vendor/component-ids.LICENSE) 独立分发。生成时比对部件与整字的五类顺序，全包围限「囗」末横封口。独体字作偏旁时笔形、比例可能变化，组合图仅供参考。部件加载失败仍可查看五类码。
 
 更新轮廓库后运行 `python docs/build_stroke_order.py`，从 [FeiJiang Ye 汉字码表](https://github.com/yefeijiang/Chinese-characters-code-table) 重新生成 [离线参考表（含 BSD-2-Clause 许可）](vendor/stroke-order.js)。脚本排除已有轮廓，校验码点、编码范围及 Unihan 总笔画，输出缺字清单。笔画数一致不代表逐笔次序经教材核验。上线更新码表时同步更新 `practice.js` 的资源版本。
 
