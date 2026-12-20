@@ -27,7 +27,7 @@ def build():
     template = (ROOT / 'editor.html').read_text(encoding='utf-8')
     for slug, (start, heading, title, lead, tip) in TOOLS.items():
         page = template.replace('<!doctype html>', '<!doctype html>\n<!-- 由 docs/build_tools.py 从 editor.html 生成。 -->')
-        page = page.replace('https://52zi.github.io/editor.html', f'https://52zi.github.io/{slug}.html')
+        page = page.replace('https://moge.i-dz.com/editor.html', f'https://moge.i-dz.com/{slug}.html')
         page = re.sub(r'<title>.*?</title>', f'<title>{escape(title)} · 墨格字帖</title>', page)
         page = re.sub(r'<meta name="description" .*?>', f'<meta name="description" content="{escape(lead+tip)} 免费打印，无水印。">', page)
         page = re.sub(r'<meta name="keywords" .*?>', f'<meta name="keywords" content="{escape(title)},免费字帖生成器,练习纸打印">', page)

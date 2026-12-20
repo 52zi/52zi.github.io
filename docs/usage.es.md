@@ -1,6 +1,6 @@
 # Cómo crear e imprimir fichas
 
-[Todos los idiomas](README.md) · [Abrir el texto de ejemplo](https://52zi.github.io/editor.html?type=article) · [Ver fichas de muestra](../examples.pdf)
+[Todos los idiomas](README.md) · [Abrir el texto de ejemplo](https://moge.i-dz.com/editor.html?type=article) · [Ver fichas de muestra](../examples.pdf)
 
 ## Primeros pasos
 
@@ -22,7 +22,7 @@ Elige **Chino → Texto** para abrir «El barco de papel» o pega tu propio text
 | Leer en voz alta | Lectura | El pinyin acompaña a cada carácter incluso al cambiar de línea. Puedes ajustar el tamaño, el color del pinyin y los tonos. |
 | Practicar la pronunciación | Solo pinyin | Se sustituyen los caracteres que tienen lectura y se conservan las cifras y los signos de puntuación. |
 | Hacer un dictado | Cuadrícula → Cruz → Escribir hanzi | Escribe los caracteres debajo del pinyin. Con **Escribir pinyin** quedan líneas vacías encima de los caracteres. |
-| [Copiar un texto](https://52zi.github.io/editor.html?type=copy) | Copiar | Añade de 0 a 3 filas para repasar y de 0 a 3 en blanco bajo cada línea. Repasa el inicio o todo el texto, también en poemas. |
+| [Copiar un texto](https://moge.i-dz.com/editor.html?type=copy) | Copiar | Añade de 0 a 3 filas para repasar y de 0 a 3 en blanco bajo cada línea. Repasa el inicio o todo el texto, también en poemas. |
 
 Puedes alternar entre estos diseños sin perder las correcciones. Para repasar un carácter o una palabra por fila, selecciona **Caracteres** o **Palabras** e introduce el contenido. Cada ejercicio tiene un borrador temporal propio.
 
@@ -36,23 +36,23 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 
 ## Práctica de chino
 
-- [Trazos](https://52zi.github.io/editor.html?type=strokes): Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta `vendor` para trabajar sin conexión.
-- [Nombres](https://52zi.github.io/editor.html?type=names): Escribe un nombre por línea. Elige de 1 a 10 filas por nombre y ajusta aparte las copias para repasar. Si activas el pinyin, revisa los apellidos.
-- [Listas](https://52zi.github.io/editor.html?type=grades): Cada curso de 1.º a 6.º tiene dos listas editables (A y B), creadas para practicar sin seguir un libro concreto.
-- [Poemas](https://52zi.github.io/editor.html?type=poems): Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador hasta que recargues la página.
+- [Trazos](https://moge.i-dz.com/editor.html?type=strokes): Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta `vendor` para trabajar sin conexión.
+- [Nombres](https://moge.i-dz.com/editor.html?type=names): Escribe un nombre por línea. Elige de 1 a 10 filas por nombre y ajusta aparte las copias para repasar. Si activas el pinyin, revisa los apellidos.
+- [Listas](https://moge.i-dz.com/editor.html?type=grades): Cada curso de 1.º a 6.º tiene dos listas editables (A y B), creadas para practicar sin seguir un libro concreto.
+- [Poemas](https://moge.i-dz.com/editor.html?type=poems): Elige uno de los 12 poemas. Lee con pinyin y luego escribe los caracteres en la cuadrícula a partir del pinyin. Cada poema y lista conserva su borrador hasta que recargues la página.
 
 ## Otros ejercicios
 
 - **Cuadrícula vacía:** elige **Chino → Palabras**, pulsa **Borrar**, selecciona **Cruz** y desactiva **Mostrar pinyin**.
 - **Pinyin:** escribe `ni3 hao3 lv4` para obtener `nǐ hǎo lǜ` o elige **Desde chino** para convertir caracteres.
-- **Inglés:** escribe `ABC` y activa **Mayúsculas y minúsculas** para practicar `Aa Bb Cc`. En [Párrafo](https://52zi.github.io/editor.html?type=paragraph), ajusta las filas para repasar y las filas en blanco por separado.
+- **Inglés:** escribe `ABC` y activa **Mayúsculas y minúsculas** para practicar `Aa Bb Cc`. En [Párrafo](https://moge.i-dz.com/editor.html?type=paragraph), ajusta las filas para repasar y las filas en blanco por separado.
 - **Números:** en **Grupos**, separa los números con espacios, por ejemplo `12 34 56`. **Secuencia** respeta el orden y los saltos de línea.
 
 ## En el aula
 
-- [Importar Excel](https://52zi.github.io/excel.html): elige nombres o palabras y abre un `.xlsx` o CSV/TSV UTF-8 de hasta 2 MB. Selecciona hoja y columna. Puedes omitir el encabezado, quitar duplicados o añadir al texto. Al confirmar se recalcula el pinyin.
-- [Cálculo mental](https://52zi.github.io/math.html): elige operaciones y límite para 10–200 ejercicios. Las multiplicaciones y divisiones exactas usan las tablas del 1 al 9. Oculta las respuestas para los alumnos.
-- [Pinyin](https://52zi.github.io/pinyin.html), [trazos](https://52zi.github.io/pen.html) y [papel de práctica](https://52zi.github.io/blank.html): elige sonidos, trazos o cuadrículas y ajusta el espaciado.
+- [Importar Excel](https://moge.i-dz.com/excel.html): elige nombres o palabras y abre un `.xlsx` o CSV/TSV UTF-8 de hasta 2 MB. Selecciona hoja y columna. Puedes omitir el encabezado, quitar duplicados o añadir al texto. Al confirmar se recalcula el pinyin.
+- [Cálculo mental](https://moge.i-dz.com/math.html): elige operaciones y límite para 10–200 ejercicios. Las multiplicaciones y divisiones exactas usan las tablas del 1 al 9. Oculta las respuestas para los alumnos.
+- [Pinyin](https://moge.i-dz.com/pinyin.html), [trazos](https://moge.i-dz.com/pen.html) y [papel de práctica](https://moge.i-dz.com/blank.html): elige sonidos, trazos o cuadrículas y ajusta el espaciado.
 
 ## Imprimir o guardar en PDF
 

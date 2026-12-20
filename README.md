@@ -1,8 +1,8 @@
 # 墨格字帖 · Moge Zitie
 
-[网站首页](https://52zi.github.io/) · [在线制作字帖](https://52zi.github.io/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [意见反馈](https://github.com/52zi/52zi.github.io/issues/new) · [联系邮箱](mailto:brave.yhm@gmail.com)
+[网站首页](https://moge.i-dz.com/) · [在线制作字帖](https://moge.i-dz.com/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [意见反馈](https://github.com/52zi/52zi.github.io/issues/new) · [联系邮箱](mailto:brave.yhm@gmail.com)
 
-**[使用指南 · User guide](https://52zi.github.io/guide.html)**
+**[使用指南 · User guide](https://moge.i-dz.com/guide.html)**
 
 [简体中文](docs/usage.md) · [繁體中文](docs/usage.zh-TW.md) · [English](docs/usage.en.md) · [日本語](docs/usage.ja.md) · [한국어](docs/usage.ko.md) · [Español](docs/usage.es.md) · [Français](docs/usage.fr.md) · [Tiếng Việt](docs/usage.vi.md)
 
@@ -22,11 +22,11 @@
 
 | 页面 | 用法 |
 |---|---|
-| [Excel 批量导入](https://52zi.github.io/excel.html) | 选择「姓名」「词组」等练习后导入 `.xlsx`、UTF-8 CSV 或 TSV（≤ 2 MB）。可选表、选列、跳过首行、去重、追加并预览。每条占一行。超出当前输入上限请分批处理，旧版 `.xls` 请先另存为 `.xlsx`。 |
-| [口算练习](https://52zi.github.io/math.html) | 10、20、50、100 以内，每份 10–200 题。加减乘除可单选或混合。乘除法使用九九表，无负数和余数。附答案页可关闭，换纸和打印不重新出题。 |
-| [拼音专项](https://52zi.github.io/pinyin.html) | 23 个声母、24 个韵母和 16 个整体认读音节，可分别修改和打印。 |
-| [控笔训练](https://52zi.github.io/pen.html) | 横线、竖线、折线、波浪线、连环线及综合练习。 |
-| [空白练习纸](https://52zi.github.io/blank.html) | 田字格、米字格、方格、拼音田字格、四线三格及横线纸。关闭页眉、页码可只印格线。 |
+| [Excel 批量导入](https://moge.i-dz.com/excel.html) | 选择「姓名」「词组」等练习后导入 `.xlsx`、UTF-8 CSV 或 TSV（≤ 2 MB）。可选表、选列、跳过首行、去重、追加并预览。每条占一行。超出当前输入上限请分批处理，旧版 `.xls` 请先另存为 `.xlsx`。 |
+| [口算练习](https://moge.i-dz.com/math.html) | 10、20、50、100 以内，每份 10–200 题。加减乘除可单选或混合。乘除法使用九九表，无负数和余数。附答案页可关闭，换纸和打印不重新出题。 |
+| [拼音专项](https://moge.i-dz.com/pinyin.html) | 23 个声母、24 个韵母和 16 个整体认读音节，可分别修改和打印。 |
+| [控笔训练](https://moge.i-dz.com/pen.html) | 横线、竖线、折线、波浪线、连环线及综合练习。 |
+| [空白练习纸](https://moge.i-dz.com/blank.html) | 田字格、米字格、方格、拼音田字格、四线三格及横线纸。关闭页眉、页码可只印格线。 |
 
 ## 文章生成拼音
 
@@ -34,7 +34,7 @@
 
 ## 逐行抄写
 
-[课文抄写](https://52zi.github.io/editor.html?type=copy)和「古诗 → 逐行抄写」默认每行范字后加一行浅色描红、一行空白。两项分别可设 0–3 行。分页时整组排列，纸张放不下一整组会提示减少了跟写行。[英文段落](https://52zi.github.io/editor.html?type=paragraph)也能调整两种行数，默认只加一行空白。
+[课文抄写](https://moge.i-dz.com/editor.html?type=copy)和「古诗 → 逐行抄写」默认每行范字后加一行浅色描红、一行空白。两项分别可设 0–3 行。分页时整组排列，纸张放不下一整组会提示减少了跟写行。[英文段落](https://moge.i-dz.com/editor.html?type=paragraph)也能调整两种行数，默认只加一行空白。
 
 - 调「每行格数」自动换算格宽；调「格子大小」则按 8–24 mm 排整格。最后调整的选项决定换纸后的排版。
 - 「开头描红」按全文开头的字母、汉字及数字计数，跳过标点。选择「整篇描红」并将两个追加行数设为 0，只印浅色稿。范字颜色与描红不透明度在「字帖设置」里调整。
@@ -51,10 +51,10 @@
 
 | 工具 | 用法 |
 |---|---|
-| [笔顺描红](https://52zi.github.io/editor.html?type=strokes) | 先印完整范字，后面每格突出新添的一笔，换行时重新显示范字。支持 9,574 字，数据中缺少的字显示普通范字。 |
-| [姓名字帖](https://52zi.github.io/editor.html?type=names) | 每行一个姓名，分别设置描红次数和每个姓名的行数（1–10）。开启拼音后请核对姓氏读音。 |
-| [分年级词表](https://52zi.github.io/editor.html?type=grades) | 小学一至六年级各两组，共 96 个自编练习词，可编辑，不对应特定教材。 |
-| [古诗注音和默写](https://52zi.github.io/editor.html?type=poems) | 12 首古诗可切换整篇注音、纯拼音、格子练写和逐行抄写。每首诗、每组词表各自暂存修改和校音。 |
+| [笔顺描红](https://moge.i-dz.com/editor.html?type=strokes) | 先印完整范字，后面每格突出新添的一笔，换行时重新显示范字。支持 9,574 字，数据中缺少的字显示普通范字。 |
+| [姓名字帖](https://moge.i-dz.com/editor.html?type=names) | 每行一个姓名，分别设置描红次数和每个姓名的行数（1–10）。开启拼音后请核对姓氏读音。 |
+| [分年级词表](https://moge.i-dz.com/editor.html?type=grades) | 小学一至六年级各两组，共 96 个自编练习词，可编辑，不对应特定教材。 |
+| [古诗注音和默写](https://moge.i-dz.com/editor.html?type=poems) | 12 首古诗可切换整篇注音、纯拼音、格子练写和逐行抄写。每首诗、每组词表各自暂存修改和校音。 |
 
 默认八字的笔顺数据约 7 KB，其他字按需加载分片，使用浏览器的 `DecompressionStream` 解压。请保留完整的 `vendor` 目录。加载失败时可重试或使用普通范字。字形和笔顺可能与当地教材不同，请按教学需要核对。
 
@@ -88,11 +88,13 @@
 
 在 GitHub 仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`，保存后等待部署完成。项目使用相对路径，根目录的 `.nojekyll` 让 Pages 直接发布静态文件，无需构建。
 
-本站使用组织仓库 `52zi/52zi.github.io`，对应根站点 [52zi.github.io](https://52zi.github.io/)。推送到 `main` 即可触发更新。自行部署时请同步修改首页的规范网址、仓库链接、联系邮箱和隐私说明。
+墨格字帖官网为 [https://moge.i-dz.com/](https://moge.i-dz.com/)。向 `52zi/52zi.github.io` 仓库的 `main` 分支推送即可更新网站。GitHub Pages 的 **Custom domain** 和根目录的 [CNAME](CNAME) 均应为 `moge.i-dz.com`。Cloudflare 中的 `moge` 记录应使用 CNAME 类型，目标为组织的 GitHub Pages 默认主机名。
 
-站点通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://52zi.github.io` 加载。访问量按各页规范路径归并，离线版不加载统计。
+自行部署时，请更换或移除 `CNAME`，并同步更新页面规范网址、站点地图、统计与广告配置、仓库链接、联系邮箱和隐私说明。
 
-[robots.txt](robots.txt) 已声明 [XML 站点地图](sitemap.xml)。另外提供[纯文本地图](sitemap.txt)，方便站长在抓取异常时单独提交和排查。新增页面时同步更新两份地图和页面的规范网址。站长可在以下平台验证 `https://52zi.github.io/` 并提交 `https://52zi.github.io/sitemap.xml`：
+站点通过 [analytics.js](analytics.js) 接入百度统计，仅在 `https://moge.i-dz.com` 加载。访问量按各页规范路径归并，离线版不加载统计。
+
+[robots.txt](robots.txt) 已声明 [XML 站点地图](sitemap.xml)。另外提供[纯文本地图](sitemap.txt)，方便站长在抓取异常时单独提交和排查。新增页面时同步更新两份地图和页面的规范网址。站长可在以下平台验证 `https://moge.i-dz.com/` 并提交 `https://moge.i-dz.com/sitemap.xml`：
 
 - [Google Search Console](https://search.google.com/search-console/welcome)：选择「网址前缀」，通过 HTML 标记或验证文件验证所有权，进入「站点地图」提交。
 - [百度搜索资源平台](https://ziyuan.baidu.com/site/index)：添加并验证站点，在[普通收录](https://ziyuan.baidu.com/linksubmit/index)中按可用方式提交站点地图或页面地址。
@@ -100,7 +102,7 @@
 
 网页发布生效后可运行 `python docs/indexnow.py index.html editor.html guide.html privacy.html`，仅保留本次有更新的文件名。[IndexNow](https://www.indexnow.org/faq) 会将通知共享给参与方，包括 Bing、Yandex、Naver、Seznam.cz、Yep 和 Amazon。根目录中与验证值同名的 `.txt` 文件必须公开。HTTP 200 表示收到通知，202 表示等待验证；是否收录由各搜索引擎决定。
 
-首页预留一个自适应广告位，默认关闭。[查看广告位预览](https://52zi.github.io/?ads=preview#sponsor)只显示本地示意框。启用前请阅读 [Google AdSense 接入方案](docs/adsense.md)。本站的[隐私说明](privacy.html)可从首页底部访问。
+首页预留一个自适应广告位，默认关闭。[查看广告位预览](https://moge.i-dz.com/?ads=preview#sponsor)只显示本地示意框。启用前请阅读 [Google AdSense 接入方案](docs/adsense.md)。本站的[隐私说明](privacy.html)可从首页底部访问。
 
 ## 问题与建议
 

@@ -12,8 +12,8 @@ def render_guide(path):
     lang = 'zh-CN' if path.name == 'usage.md' else path.stem.split('.')[1]
     title, links, content = path.read_text(encoding='utf-8').split('\n\n', 2)
     # 网页版自带语言选择器，改用站内相对链接，以便直接从磁盘打开。
-    actions = links.split(' · ', 1)[1].replace('https://52zi.github.io/', '').replace('../examples.pdf', 'examples.pdf')
-    content = content.replace('](https://52zi.github.io/', '](')
+    actions = links.split(' · ', 1)[1].replace('https://moge.i-dz.com/', '').replace('../examples.pdf', 'examples.pdf')
+    content = content.replace('](https://moge.i-dz.com/', '](')
     body = markdown.render(f'{title}\n\n{actions}\n\n{content}')
     hidden = '' if lang == 'zh-CN' else ' hidden'
     return f'<article lang="{lang}"{hidden}>\n{body}</article>'
@@ -27,7 +27,7 @@ template = '''<!doctype html>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>使用与打印 · 墨格字帖</title>
   <meta name="description" content="学习如何用墨格字帖制作田字格描红、拼音默写、英文和数字练习纸，校正多音字，设置纸张尺寸，打印或导出 PDF、PNG 和 SVG。">
-  <link rel="canonical" href="https://52zi.github.io/guide.html">
+  <link rel="canonical" href="https://moge.i-dz.com/guide.html">
   <link rel="icon" href="mark.svg">
   <script src="preferences.js?v=8lang1"></script>
   <link rel="stylesheet" href="home.css?v=8lang1">

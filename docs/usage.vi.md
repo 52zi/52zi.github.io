@@ -1,6 +1,6 @@
 # Tạo và in phiếu luyện viết
 
-[Tất cả ngôn ngữ](README.md) · [Mở bài đọc mẫu](https://52zi.github.io/editor.html?type=article) · [Xem mẫu in](../examples.pdf)
+[Tất cả ngôn ngữ](README.md) · [Mở bài đọc mẫu](https://moge.i-dz.com/editor.html?type=article) · [Xem mẫu in](../examples.pdf)
 
 ## Bắt đầu
 
@@ -22,7 +22,7 @@ Chọn **Chữ Hán → Bài đọc** để mở bài mẫu “Thuyền giấy s
 | Đọc thành tiếng | Kèm pinyin | Pinyin luôn đi cùng chữ Hán khi xuống dòng. Có thể chỉnh cỡ chữ, màu pinyin và dấu thanh. |
 | Luyện phát âm | Chỉ pinyin | Chữ Hán có cách đọc được thay bằng pinyin. Chữ số và dấu câu được giữ lại. |
 | Viết chính tả | Luyện ô → Ô chữ 田 → Viết chữ Hán | Viết chữ Hán vào ô dưới pinyin. Chọn **Viết pinyin** nếu muốn điền cách đọc phía trên chữ Hán. |
-| [Chép bài đọc](https://52zi.github.io/editor.html?type=copy) | Chép bài | Thêm 0–3 dòng tô và 0–3 dòng trống dưới mỗi dòng mẫu. Có thể tô vài chữ đầu hoặc toàn bộ bài đọc hay bài thơ. |
+| [Chép bài đọc](https://moge.i-dz.com/editor.html?type=copy) | Chép bài | Thêm 0–3 dòng tô và 0–3 dòng trống dưới mỗi dòng mẫu. Có thể tô vài chữ đầu hoặc toàn bộ bài đọc hay bài thơ. |
 
 Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp lại một chữ hoặc một từ trên mỗi hàng, chọn **Từng chữ** hoặc **Từ** rồi nhập nội dung. Mỗi kiểu bài có một bản nháp tạm thời riêng.
 
@@ -36,23 +36,23 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 
 ## Luyện tiếng Trung
 
-- [Thứ tự nét](https://52zi.github.io/editor.html?type=strokes): Nhập 木. Xem chữ mẫu rồi tô nét mới trong từng ô của bốn ô tiếp theo. Lần đầu sử dụng, trình duyệt tải dữ liệu nét của 9.574 chữ. Chữ chưa có dữ liệu chỉ hiện chữ mẫu. Giữ thư mục `vendor` để dùng ngoại tuyến.
-- [Họ tên](https://52zi.github.io/editor.html?type=names): Nhập mỗi tên một dòng. Chọn 1–10 dòng cho mỗi tên và đặt riêng số lần tô. Khi bật pinyin, hãy kiểm tra cách đọc họ.
-- [Từ vựng](https://52zi.github.io/editor.html?type=grades): Mỗi lớp từ 1 đến 6 có hai danh sách A và B có thể chỉnh sửa. Các danh sách được biên soạn riêng, không theo sách giáo khoa cụ thể.
-- [Thơ cổ](https://52zi.github.io/editor.html?type=poems): Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng cho đến khi tải lại trang.
+- [Thứ tự nét](https://moge.i-dz.com/editor.html?type=strokes): Nhập 木. Xem chữ mẫu rồi tô nét mới trong từng ô của bốn ô tiếp theo. Lần đầu sử dụng, trình duyệt tải dữ liệu nét của 9.574 chữ. Chữ chưa có dữ liệu chỉ hiện chữ mẫu. Giữ thư mục `vendor` để dùng ngoại tuyến.
+- [Họ tên](https://moge.i-dz.com/editor.html?type=names): Nhập mỗi tên một dòng. Chọn 1–10 dòng cho mỗi tên và đặt riêng số lần tô. Khi bật pinyin, hãy kiểm tra cách đọc họ.
+- [Từ vựng](https://moge.i-dz.com/editor.html?type=grades): Mỗi lớp từ 1 đến 6 có hai danh sách A và B có thể chỉnh sửa. Các danh sách được biên soạn riêng, không theo sách giáo khoa cụ thể.
+- [Thơ cổ](https://moge.i-dz.com/editor.html?type=poems): Chọn một trong 12 bài thơ. Đọc với pinyin rồi chuyển sang ô luyện viết để nhìn pinyin viết chữ Hán. Mỗi bài thơ và danh sách có bản nháp riêng cho đến khi tải lại trang.
 
 ## Các bài tập khác
 
 - **Ô chữ 田 trống:** chọn **Chữ Hán → Từ**, nhấn **Xóa**, chọn **Ô chữ 田** rồi tắt **Hiện pinyin**.
 - **Pinyin:** nhập `ni3 hao3 lv4` để có `nǐ hǎo lǜ`, hoặc chọn **Từ chữ Hán** để chuyển đổi.
-- **Tiếng Anh:** nhập `ABC` và bật **Ghép chữ hoa và thường** để luyện `Aa Bb Cc`. Trong [Đoạn văn](https://52zi.github.io/editor.html?type=paragraph), đặt riêng số dòng tô và dòng trống.
+- **Tiếng Anh:** nhập `ABC` và bật **Ghép chữ hoa và thường** để luyện `Aa Bb Cc`. Trong [Đoạn văn](https://moge.i-dz.com/editor.html?type=paragraph), đặt riêng số dòng tô và dòng trống.
 - **Chữ số:** trong **Nhóm số**, dùng dấu cách để tách nhóm, ví dụ `12 34 56`. **Dãy số** giữ thứ tự nhập và chỗ xuống dòng.
 
 ## Công cụ lớp học
 
-- [Nhập Excel](https://52zi.github.io/excel.html): chọn tên hoặc từ, rồi mở `.xlsx` hay CSV/TSV UTF-8 tối đa 2 MB. Chọn trang tính và cột. Có thể bỏ tiêu đề, xóa mục trùng hoặc thêm vào văn bản. Xác nhận sẽ tạo lại pinyin.
-- [Tính nhẩm](https://52zi.github.io/math.html): chọn phép tính và giới hạn cho 10–200 câu. Nhân chia dùng bảng 1–9, chia hết. Tắt đáp án khi in cho học sinh.
-- [Pinyin](https://52zi.github.io/pinyin.html), [luyện nét](https://52zi.github.io/pen.html) và [giấy luyện viết](https://52zi.github.io/blank.html): chọn âm, nét hoặc ô rồi chỉnh khoảng cách.
+- [Nhập Excel](https://moge.i-dz.com/excel.html): chọn tên hoặc từ, rồi mở `.xlsx` hay CSV/TSV UTF-8 tối đa 2 MB. Chọn trang tính và cột. Có thể bỏ tiêu đề, xóa mục trùng hoặc thêm vào văn bản. Xác nhận sẽ tạo lại pinyin.
+- [Tính nhẩm](https://moge.i-dz.com/math.html): chọn phép tính và giới hạn cho 10–200 câu. Nhân chia dùng bảng 1–9, chia hết. Tắt đáp án khi in cho học sinh.
+- [Pinyin](https://moge.i-dz.com/pinyin.html), [luyện nét](https://moge.i-dz.com/pen.html) và [giấy luyện viết](https://moge.i-dz.com/blank.html): chọn âm, nét hoặc ô rồi chỉnh khoảng cách.
 
 ## In hoặc lưu PDF
 

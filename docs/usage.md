@@ -1,6 +1,6 @@
 # 使用与打印
 
-[所有语言](README.md) · [打开文章示例](https://52zi.github.io/editor.html?type=article) · [查看打印样张](../examples.pdf)
+[所有语言](README.md) · [打开文章示例](https://moge.i-dz.com/editor.html?type=article) · [查看打印样张](../examples.pdf)
 
 ## 开始使用
 
@@ -22,7 +22,7 @@
 | 带读 | 整篇注音 | 拼音随对应汉字换行。可调字号、拼音颜色和声调。 |
 | 练拼读 | 纯拼音 | 有读音的汉字只显示拼音，保留标点、数字等其他内容。 |
 | 默写 | 格子练写 → 田字格 → 看拼音写汉字 | 拼音在上，下面留空格。改选「看汉字写拼音」则上方留空。 |
-| [抄写](https://52zi.github.io/editor.html?type=copy) | 逐行抄写 | 每行范字后加 0–3 行描红、0–3 行空白。也可将原文设为开头描红或整篇描红。 |
+| [抄写](https://moge.i-dz.com/editor.html?type=copy) | 逐行抄写 | 每行范字后加 0–3 行描红、0–3 行空白。也可将原文设为开头描红或整篇描红。 |
 
 同一篇文章切换排版会保留校音。古诗也可逐行抄写。调「每行格数」会自动换算格宽，直接调「格子大小」则按毫米排满整格，以最后调整的选项为准。想只印浅色原文，选「整篇描红」，把两个追加行数都设为 0。
 
@@ -38,24 +38,24 @@
 
 ## 语文专项练习
 
-- [笔顺](https://52zi.github.io/editor.html?type=strokes)：输入「木」，第一格是范字，后面四格依次描新添的一笔。首次打开按需加载 9,574 字的笔顺数据。缺字只显示范字，离线使用请保留 `vendor` 目录。
-- [姓名](https://52zi.github.io/editor.html?type=names)：每行一个姓名。每个姓名可练 1–10 行，描红次数另设。默认不印拼音，开启后请核对姓氏读音。
-- [词表](https://52zi.github.io/editor.html?type=grades)：一至六年级各有 A、B 两组自编词语，可改成老师布置的词语，不对应特定教材。
-- [古诗](https://52zi.github.io/editor.html?type=poems)：任选 12 首中的一首，先读注音，再选「格子练写 → 看拼音写汉字」默写。每首诗和每组词表各有一份临时草稿，刷新后清空。
+- [笔顺](https://moge.i-dz.com/editor.html?type=strokes)：输入「木」，第一格是范字，后面四格依次描新添的一笔。首次打开按需加载 9,574 字的笔顺数据。缺字只显示范字，离线使用请保留 `vendor` 目录。
+- [姓名](https://moge.i-dz.com/editor.html?type=names)：每行一个姓名。每个姓名可练 1–10 行，描红次数另设。默认不印拼音，开启后请核对姓氏读音。
+- [词表](https://moge.i-dz.com/editor.html?type=grades)：一至六年级各有 A、B 两组自编词语，可改成老师布置的词语，不对应特定教材。
+- [古诗](https://moge.i-dz.com/editor.html?type=poems)：任选 12 首中的一首，先读注音，再选「格子练写 → 看拼音写汉字」默写。每首诗和每组词表各有一份临时草稿，刷新后清空。
 
 ## 其他练习
 
 - **空白田字格**：选「汉字字帖 → 词组」，点「清空」，选「田字格」，关闭「显示拼音」。
 - **拼音字帖**：直接输入 `ni3 hao3 lv4`，会得到 `nǐ hǎo lǜ`。选「汉字转拼音」可从汉字生成音节。
-- **英文字帖**：输入 `ABC`，打开「大小写成对」练习 `Aa Bb Cc`。选[段落](https://52zi.github.io/editor.html?type=paragraph)可在四线格中逐行抄写，分别调整描红行和空行。
+- **英文字帖**：输入 `ABC`，打开「大小写成对」练习 `Aa Bb Cc`。选[段落](https://moge.i-dz.com/editor.html?type=paragraph)可在四线格中逐行抄写，分别调整描红行和空行。
 - **数字字帖**：「数字组合」用空格分开，如 `12 34 56`；「连续书写」按输入顺序填格并保留换行。
 
 ## 课堂工具
 
-- [Excel 批量导入](https://52zi.github.io/excel.html)：先选「姓名」或「词组」，点「导入表格」。选取 2 MB 以内的 `.xlsx` 或 UTF-8 CSV、TSV，指定工作表和列。选择跳过表头、去重或追加，确认预览后才修改原文并重新注音。超长请分批导入。
-- [小学口算](https://52zi.github.io/math.html)：选择运算、数值上限和题数。可打印 10–200 道题，乘除法限九九表，除法整除。答案排在试题后，打印学生版可关闭「附答案页」。
-- [拼音专项](https://52zi.github.io/pinyin.html)：按声母、韵母、整体认读音节练习，可删去已经掌握的内容。
-- [控笔训练](https://52zi.github.io/pen.html)和[空白练习纸](https://52zi.github.io/blank.html)：选线条或格子，调行高和间距。关闭页眉、页码即可只印格线。
+- [Excel 批量导入](https://moge.i-dz.com/excel.html)：先选「姓名」或「词组」，点「导入表格」。选取 2 MB 以内的 `.xlsx` 或 UTF-8 CSV、TSV，指定工作表和列。选择跳过表头、去重或追加，确认预览后才修改原文并重新注音。超长请分批导入。
+- [小学口算](https://moge.i-dz.com/math.html)：选择运算、数值上限和题数。可打印 10–200 道题，乘除法限九九表，除法整除。答案排在试题后，打印学生版可关闭「附答案页」。
+- [拼音专项](https://moge.i-dz.com/pinyin.html)：按声母、韵母、整体认读音节练习，可删去已经掌握的内容。
+- [控笔训练](https://moge.i-dz.com/pen.html)和[空白练习纸](https://moge.i-dz.com/blank.html)：选线条或格子，调行高和间距。关闭页眉、页码即可只印格线。
 
 ## 打印前检查
 

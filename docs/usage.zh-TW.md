@@ -1,6 +1,6 @@
 # 使用與列印
 
-[所有語言](README.md) · [開啟文章範例](https://52zi.github.io/editor.html?type=article) · [查看列印樣張](../examples.pdf)
+[所有語言](README.md) · [開啟文章範例](https://moge.i-dz.com/editor.html?type=article) · [查看列印樣張](../examples.pdf)
 
 ## 開始使用
 
@@ -22,7 +22,7 @@
 | 跟讀 | 整篇標音 | 拼音跟著漢字換行。可調整字級、拼音顏色和聲調。 |
 | 拼讀 | 純拼音 | 有讀音的漢字只顯示拼音，保留標點和數字。 |
 | 默寫 | 格子練寫 → 田字格 → 看拼音寫漢字 | 在拼音下方寫漢字。改選「看漢字寫拼音」則在上方填寫拼音。 |
-| [抄寫](https://52zi.github.io/editor.html?type=copy) | 逐行抄寫 | 每行範字後加 0–3 行描紅及 0–3 行空白。也可選開頭或整篇描紅。 |
+| [抄寫](https://moge.i-dz.com/editor.html?type=copy) | 逐行抄寫 | 每行範字後加 0–3 行描紅及 0–3 行空白。也可選開頭或整篇描紅。 |
 
 切換排版會保留校音。古詩也能逐行抄寫。每行格數與格子大小會連動，以最後調整的項目為準。要讓每個字或詞獨佔一行並重複描紅，請選「單字」或「詞組」再輸入內容。每種練習都有自己的暫存草稿。
 
@@ -36,23 +36,23 @@
 
 ## 國語專項練習
 
-- [筆順](https://52zi.github.io/editor.html?type=strokes)：輸入「木」，第一格是範字，再依序描寫每格新增的一筆。首次使用時載入 9,574 字的筆順資料。缺字只顯示範字，離線使用請保留 `vendor` 目錄。
-- [姓名](https://52zi.github.io/editor.html?type=names)：每行一個姓名，各練 1–10 行，描紅次數另設。預設不印拼音，開啟後請核對姓氏讀音。
-- [詞表](https://52zi.github.io/editor.html?type=grades)：一至六年級各有 A、B 兩組自編詞語，可自行修改，並非依特定課本編排。
-- [古詩](https://52zi.github.io/editor.html?type=poems)：從 12 首中選一首，先讀拼音，再改用格子看拼音寫漢字。各首詩與各組詞表的草稿彼此獨立，重新整理後清空。
+- [筆順](https://moge.i-dz.com/editor.html?type=strokes)：輸入「木」，第一格是範字，再依序描寫每格新增的一筆。首次使用時載入 9,574 字的筆順資料。缺字只顯示範字，離線使用請保留 `vendor` 目錄。
+- [姓名](https://moge.i-dz.com/editor.html?type=names)：每行一個姓名，各練 1–10 行，描紅次數另設。預設不印拼音，開啟後請核對姓氏讀音。
+- [詞表](https://moge.i-dz.com/editor.html?type=grades)：一至六年級各有 A、B 兩組自編詞語，可自行修改，並非依特定課本編排。
+- [古詩](https://moge.i-dz.com/editor.html?type=poems)：從 12 首中選一首，先讀拼音，再改用格子看拼音寫漢字。各首詩與各組詞表的草稿彼此獨立，重新整理後清空。
 
 ## 其他練習
 
 - **空白田字格**：選「漢字字帖 → 詞組」，按「清空」，選「田字格」並關閉「顯示拼音」。
 - **拼音字帖**：直接輸入 `ni3 hao3 lv4` 可得到 `nǐ hǎo lǜ`，也可選「漢字轉拼音」。
-- **英文字帖**：輸入 `ABC`，開啟「大小寫成對」即可練習 `Aa Bb Cc`。選[段落](https://52zi.github.io/editor.html?type=paragraph)可調整描紅及空白行數。
+- **英文字帖**：輸入 `ABC`，開啟「大小寫成對」即可練習 `Aa Bb Cc`。選[段落](https://moge.i-dz.com/editor.html?type=paragraph)可調整描紅及空白行數。
 - **數字字帖**：「數字組合」用空格分隔，如 `12 34 56`；「連續書寫」保留輸入順序和換行。
 
 ## 課堂工具
 
-- [Excel 批次匯入](https://52zi.github.io/excel.html)：先選姓名或詞組，匯入 2 MB 內的 `.xlsx` 或 UTF-8 CSV、TSV。選取工作表及欄位，可略過標題列、移除重複項目或附加至原文。預覽後確認，拼音會重新計算。
-- [口算](https://52zi.github.io/math.html)：選擇運算和上限，每份 10–200 題。乘除法使用九九表。列印給學生時可關閉答案頁。
-- [拼音練習](https://52zi.github.io/pinyin.html)、[控筆](https://52zi.github.io/pen.html)與[空白練習紙](https://52zi.github.io/blank.html)：選擇音節、線條或格子，調整行距。關閉頁首與頁碼即可只印格線。
+- [Excel 批次匯入](https://moge.i-dz.com/excel.html)：先選姓名或詞組，匯入 2 MB 內的 `.xlsx` 或 UTF-8 CSV、TSV。選取工作表及欄位，可略過標題列、移除重複項目或附加至原文。預覽後確認，拼音會重新計算。
+- [口算](https://moge.i-dz.com/math.html)：選擇運算和上限，每份 10–200 題。乘除法使用九九表。列印給學生時可關閉答案頁。
+- [拼音練習](https://moge.i-dz.com/pinyin.html)、[控筆](https://moge.i-dz.com/pen.html)與[空白練習紙](https://moge.i-dz.com/blank.html)：選擇音節、線條或格子，調整行距。關閉頁首與頁碼即可只印格線。
 
 ## 列印前檢查
 

@@ -1,6 +1,6 @@
 # 墨格字帖文档
 
-## [使用与打印 · User guide](https://52zi.github.io/guide.html)
+## [使用与打印 · User guide](https://moge.i-dz.com/guide.html)
 
 [简体中文](usage.md) · [繁體中文](usage.zh-TW.md) · [English](usage.en.md) · [日本語](usage.ja.md) · [한국어](usage.ko.md) · [Español](usage.es.md) · [Français](usage.fr.md) · [Tiếng Việt](usage.vi.md)
 

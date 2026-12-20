@@ -1,6 +1,6 @@
 # Using and printing worksheets
 
-[All languages](README.md) · [Open the sample passage](https://52zi.github.io/editor.html?type=article) · [View sample sheets](../examples.pdf)
+[All languages](README.md) · [Open the sample passage](https://moge.i-dz.com/editor.html?type=article) · [View sample sheets](../examples.pdf)
 
 ## Get started
 
@@ -22,7 +22,7 @@ Choose **Chinese → Passage** to open “A Paper Boat After Rain,” or paste y
 | Read aloud | Read along | Pinyin stays with each character across line breaks. Adjust text size, pinyin color and tone marks. |
 | Practice pronunciation | Pinyin only | Pinyin replaces characters with known readings. Numbers and punctuation stay in place. |
 | Take dictation | Grid → Cross → Write characters | Write characters in the cells under the pinyin. Choose **Write pinyin** instead to fill in the lines above the characters. |
-| [Copy a passage](https://52zi.github.io/editor.html?type=copy) | Copywork | Add 0–3 tracing rows and 0–3 blank rows after each line. Trace the first few characters or the entire passage. Poems work too. |
+| [Copy a passage](https://moge.i-dz.com/editor.html?type=copy) | Copywork | Add 0–3 tracing rows and 0–3 blank rows after each line. Trace the first few characters or the entire passage. Poems work too. |
 
 Switching between these layouts keeps your corrections. For one character or word per row with repeated tracing, choose **Characters** or **Words** and enter your text there. Each exercise has its own temporary draft.
 
@@ -36,23 +36,23 @@ Switching between these layouts keeps your corrections. For one character or wor
 
 ## Chinese practice
 
-- [Strokes](https://52zi.github.io/editor.html?type=strokes): Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the `vendor` folder for offline use.
-- [Names](https://52zi.github.io/editor.html?type=names): Enter one name per line. Choose 1–10 rows per name and set tracing copies separately. Pinyin is off by default. Check surnames if you enable it.
-- [Word lists](https://52zi.github.io/editor.html?type=grades): Each grade from 1 to 6 has two editable lists, A and B. These are original practice sets, independent of any textbook.
-- [Poems](https://52zi.github.io/editor.html?type=poems): Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft until you reload.
+- [Strokes](https://moge.i-dz.com/editor.html?type=strokes): Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the `vendor` folder for offline use.
+- [Names](https://moge.i-dz.com/editor.html?type=names): Enter one name per line. Choose 1–10 rows per name and set tracing copies separately. Pinyin is off by default. Check surnames if you enable it.
+- [Word lists](https://moge.i-dz.com/editor.html?type=grades): Each grade from 1 to 6 has two editable lists, A and B. These are original practice sets, independent of any textbook.
+- [Poems](https://moge.i-dz.com/editor.html?type=poems): Pick one of 12 poems. Read with pinyin, then switch to grid practice and write characters from pinyin. Each poem and list keeps its own draft until you reload.
 
 ## Other exercises
 
 - **Blank grid:** Choose **Chinese → Words**, click **Clear**, select **Cross** and turn off **Show pinyin**.
 - **Pinyin:** Type `ni3 hao3 lv4` to get `nǐ hǎo lǜ`, or choose **From Chinese** to convert characters.
-- **English:** Enter `ABC` and enable **Pair upper/lowercase** to practice `Aa Bb Cc`. In [Paragraph](https://52zi.github.io/editor.html?type=paragraph), set tracing and blank rows separately.
+- **English:** Enter `ABC` and enable **Pair upper/lowercase** to practice `Aa Bb Cc`. In [Paragraph](https://moge.i-dz.com/editor.html?type=paragraph), set tracing and blank rows separately.
 - **Numbers:** In **Groups**, separate numbers with spaces, as in `12 34 56`. **Sequence** keeps the order and line breaks you enter.
 
 ## Classroom tools
 
-- [Excel import](https://52zi.github.io/excel.html): Choose Name or Words, then import an `.xlsx` or UTF-8 CSV/TSV file up to 2 MB. Select a sheet and column, skip headers, remove duplicates or append. Check the preview before confirming; this regenerates pinyin.
-- [Mental math](https://52zi.github.io/math.html): Choose operations and a maximum value for 10–200 questions. Multiplication and exact division use the 1–9 tables. Turn off the answer key for students.
-- [Pinyin](https://52zi.github.io/pinyin.html), [pen control](https://52zi.github.io/pen.html) and [blank paper](https://52zi.github.io/blank.html): Choose sounds, strokes or grids and adjust spacing. Turn off headers and page numbers to print only the ruling.
+- [Excel import](https://moge.i-dz.com/excel.html): Choose Name or Words, then import an `.xlsx` or UTF-8 CSV/TSV file up to 2 MB. Select a sheet and column, skip headers, remove duplicates or append. Check the preview before confirming; this regenerates pinyin.
+- [Mental math](https://moge.i-dz.com/math.html): Choose operations and a maximum value for 10–200 questions. Multiplication and exact division use the 1–9 tables. Turn off the answer key for students.
+- [Pinyin](https://moge.i-dz.com/pinyin.html), [pen control](https://moge.i-dz.com/pen.html) and [blank paper](https://moge.i-dz.com/blank.html): Choose sounds, strokes or grids and adjust spacing. Turn off headers and page numbers to print only the ruling.
 
 ## Print or save a PDF
 

@@ -281,7 +281,7 @@ def check_school(page):
     assert len(urls)==5
     for url,slug in zip(urls,['excel','math','pinyin','pen','blank']):
         page.goto(url)
-        assert page.get_attribute('[rel=canonical]','href') == f'https://52zi.github.io/{slug}.html'
+        assert page.get_attribute('[rel=canonical]','href') == f'https://moge.i-dz.com/{slug}.html'
         assert page.is_visible('#toolIntro h1') and page.locator('#sheet svg').count()
     page.goto(urls[0])
     page.click('[data-variant=names]')

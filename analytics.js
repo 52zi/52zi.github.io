@@ -1,6 +1,6 @@
 // 仅统计正式站点的页面访问；本地文件、开发服务器和其他部署不加载百度统计。
 (() => {
-  if (location.origin !== 'https://52zi.github.io') return;
+  if (location.origin !== 'https://moge.i-dz.com') return;
 
   // 用规范路径合并模板、语言和预览参数，避免与默认 PV 重复计数。
   const page = document.querySelector('link[rel="canonical"]');

@@ -1,6 +1,6 @@
 # Créer et imprimer des fiches
 
-[Toutes les langues](README.md) · [Ouvrir le texte d’exemple](https://52zi.github.io/editor.html?type=article) · [Voir les modèles imprimables](../examples.pdf)
+[Toutes les langues](README.md) · [Ouvrir le texte d’exemple](https://moge.i-dz.com/editor.html?type=article) · [Voir les modèles imprimables](../examples.pdf)
 
 ## Premiers pas
 
@@ -22,7 +22,7 @@ Choisissez **Chinois → Texte** pour ouvrir « Le bateau en papier » ou collez
 | Lire à voix haute | Lecture | Le pinyin suit chaque caractère, même en fin de ligne. Réglez la taille du texte, la couleur du pinyin et les tons. |
 | Travailler la prononciation | Pinyin seul | Le pinyin remplace les caractères dont la lecture est connue. Les chiffres et la ponctuation restent visibles. |
 | Faire une dictée | Grille → Croix → Écrire les hanzi | Écrivez les caractères sous le pinyin. Avec **Écrire le pinyin**, les lignes au-dessus des caractères restent vides. |
-| [Recopier un texte](https://52zi.github.io/editor.html?type=copy) | Copie | Ajoutez 0 à 3 lignes à repasser et 0 à 3 lignes vides sous chaque modèle. Repassez le début ou la totalité du texte ou du poème. |
+| [Recopier un texte](https://moge.i-dz.com/editor.html?type=copy) | Copie | Ajoutez 0 à 3 lignes à repasser et 0 à 3 lignes vides sous chaque modèle. Repassez le début ou la totalité du texte ou du poème. |
 
 Vous pouvez passer d’une présentation à l’autre sans perdre vos corrections. Pour repasser un caractère ou un mot par ligne, choisissez **Caractères** ou **Mots** et saisissez le contenu. Chaque exercice a son propre brouillon temporaire.
 
@@ -36,23 +36,23 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 
 ## Exercices de chinois
 
-- [Traits](https://52zi.github.io/editor.html?type=strokes) : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier `vendor` pour travailler hors ligne.
-- [Noms](https://52zi.github.io/editor.html?type=names) : saisissez un nom par ligne. Choisissez de 1 à 10 lignes par nom et réglez séparément les copies à repasser. Si vous activez le pinyin, vérifiez la lecture des noms de famille.
-- [Listes](https://52zi.github.io/editor.html?type=grades) : chaque niveau de 1 à 6 propose deux listes modifiables (A et B), créées indépendamment des manuels scolaires.
-- [Poèmes](https://52zi.github.io/editor.html?type=poems) : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon jusqu’au rechargement de la page.
+- [Traits](https://moge.i-dz.com/editor.html?type=strokes) : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier `vendor` pour travailler hors ligne.
+- [Noms](https://moge.i-dz.com/editor.html?type=names) : saisissez un nom par ligne. Choisissez de 1 à 10 lignes par nom et réglez séparément les copies à repasser. Si vous activez le pinyin, vérifiez la lecture des noms de famille.
+- [Listes](https://moge.i-dz.com/editor.html?type=grades) : chaque niveau de 1 à 6 propose deux listes modifiables (A et B), créées indépendamment des manuels scolaires.
+- [Poèmes](https://moge.i-dz.com/editor.html?type=poems) : choisissez parmi 12 poèmes. Lisez avec le pinyin, puis passez à la grille pour écrire les caractères à partir du pinyin. Chaque poème et chaque liste garde son brouillon jusqu’au rechargement de la page.
 
 ## Autres exercices
 
 - **Grille vierge :** dans **Chinois → Mots**, cliquez sur **Effacer**, choisissez **Croix** et désactivez **Afficher le pinyin**.
 - **Pinyin :** saisissez `ni3 hao3 lv4` pour obtenir `nǐ hǎo lǜ` ou choisissez **Depuis le chinois** pour convertir des caractères.
-- **Anglais :** saisissez `ABC` et activez **Majuscules et minuscules** pour obtenir `Aa Bb Cc`. Dans [Paragraphe](https://52zi.github.io/editor.html?type=paragraph), réglez séparément les lignes à repasser et les lignes vides.
+- **Anglais :** saisissez `ABC` et activez **Majuscules et minuscules** pour obtenir `Aa Bb Cc`. Dans [Paragraphe](https://moge.i-dz.com/editor.html?type=paragraph), réglez séparément les lignes à repasser et les lignes vides.
 - **Chiffres :** dans **Groupes**, séparez les nombres par des espaces, par exemple `12 34 56`. **Suite** conserve l’ordre et les retours à la ligne.
 
 ## En classe
 
-- [Importer Excel](https://52zi.github.io/excel.html) : choisissez les noms ou les mots puis ouvrez un `.xlsx` ou un CSV/TSV UTF-8 de 2 Mo maximum. Choisissez la feuille et la colonne. Retirez l’en-tête ou les doublons, ou ajoutez au texte. La confirmation recalcule le pinyin.
-- [Calcul mental](https://52zi.github.io/math.html) : choisissez les opérations et le maximum pour 10 à 200 calculs. Les multiplications et divisions exactes utilisent les tables de 1 à 9. Masquez le corrigé pour les élèves.
-- [Pinyin](https://52zi.github.io/pinyin.html), [graphisme](https://52zi.github.io/pen.html) et [papier d’écriture](https://52zi.github.io/blank.html) : choisissez les sons, motifs ou grilles et réglez l’espacement.
+- [Importer Excel](https://moge.i-dz.com/excel.html) : choisissez les noms ou les mots puis ouvrez un `.xlsx` ou un CSV/TSV UTF-8 de 2 Mo maximum. Choisissez la feuille et la colonne. Retirez l’en-tête ou les doublons, ou ajoutez au texte. La confirmation recalcule le pinyin.
+- [Calcul mental](https://moge.i-dz.com/math.html) : choisissez les opérations et le maximum pour 10 à 200 calculs. Les multiplications et divisions exactes utilisent les tables de 1 à 9. Masquez le corrigé pour les élèves.
+- [Pinyin](https://moge.i-dz.com/pinyin.html), [graphisme](https://moge.i-dz.com/pen.html) et [papier d’écriture](https://moge.i-dz.com/blank.html) : choisissez les sons, motifs ou grilles et réglez l’espacement.
 
 ## Imprimer ou enregistrer au format PDF
 

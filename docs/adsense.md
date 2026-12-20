@@ -2,11 +2,11 @@
 
 [返回文档中心](README.md) · [首页](../index.html) · [配置文件](../home-sponsor.js) · [隐私说明](../privacy.html)
 
-**当前状态：关闭。** 已指定站点主机名 `52zi.github.io`，尚未配置广告账号、广告单元或同意管理平台（CMP）。默认页面不向 Google 请求广告，也不展示空白广告框。上线分成网站审核、同意管理和广告投放三个步骤。
+**当前状态：关闭。** 已指定站点主机名 `moge.i-dz.com`，尚未配置广告账号、广告单元或同意管理平台（CMP）。默认页面不向 Google 请求广告，也不展示空白广告框。上线分成网站审核、同意管理和广告投放三个步骤。
 
 ## 1. 页面与位置
 
-[打开广告位预览](https://52zi.github.io/?ads=preview#sponsor)，或在本地打开 `index.html?ads=preview#sponsor`。预览只展示示意框，实时标出可用宽高，不会请求真实广告。桌面最大宽 970 px、最小高 90 px；窄屏宽度跟随正文，最小高 100 px。实际广告高度由自适应单元决定。脚本加载失败或广告单元返回 `unfilled` 时，广告区域会收起。
+[打开广告位预览](https://moge.i-dz.com/?ads=preview#sponsor)，或在本地打开 `index.html?ads=preview#sponsor`。预览只展示示意框，实时标出可用宽高，不会请求真实广告。桌面最大宽 970 px、最小高 90 px；窄屏宽度跟随正文，最小高 100 px。实际广告高度由自适应单元决定。脚本加载失败或广告单元返回 `unfilled` 时，广告区域会收起。
 
 | 页面 | 设计 |
 |---|---|
@@ -18,9 +18,9 @@
 
 ## 2. 网站审核与 GitHub Pages
 
-1. `52zi/52zi.github.io` 是组织主页仓库，首页位于 `https://52zi.github.io/`。能否添加站点以 AdSense 后台为准。
+1. `52zi/52zi.github.io` 是组织主页仓库，首页位于 `https://moge.i-dz.com/`。能否添加站点以 AdSense 后台为准。
 2. 在 [AdSense → 网站](https://support.google.com/adsense/answer/12169212) 添加站点。推荐用后台生成的 [Meta 标签验证](https://support.google.com/adsense/answer/7584263)，放到实际站点首页的 `<head>`，避免在审核阶段提前发起广告请求。确认站点内容和隐私说明可公开访问并申请审核。
-3. 按后台提供的内容在仓库根目录发布 [ads.txt](https://support.google.com/adsense/answer/12171612)。部署后检查 `https://52zi.github.io/ads.txt` 能直接读到正确的发布商行。
+3. 按后台提供的内容在仓库根目录发布 [ads.txt](https://support.google.com/adsense/answer/12171612)。部署后检查 `https://moge.i-dz.com/ads.txt` 能直接读到正确的发布商行。
 4. 站点状态为 [Ready](https://support.google.com/adsense/answer/12170222) 后，创建名为 `moge_home_guide` 的[自适应展示广告单元](https://support.google.com/adsense/answer/9274025)，记录发布商 ID 和广告位 ID。公开代码只使用这两个公开标识，不需要登录密钥。
 
 ## 3. 同意管理与受众

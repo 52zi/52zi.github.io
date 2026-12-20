@@ -54,7 +54,7 @@ const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'
 
 **第三步：按毫米分页。** `viewBox="0 0 210 297"` 对应竖向 A4。默认边距 15 mm、格宽 18 mm，故每行 `floor((210−30)/18)=10` 格。拼音区高 `0.42 × 18=7.56` mm，间距 3 mm，扣除页眉 14 mm 和页码预留 6 mm 后，每页能排 8 行。四边可独立设置，隐藏页眉或页码会释放对应空间。插空行时按两行一组分页。连续滚动时按需渲染可视区域附近的页面，左右翻页时只渲染当前页，打印前渲染所有页，打印后释放。
 
-**逐笔 SVG：** [笔顺练习](https://52zi.github.io/editor.html?type=strokes) 使用 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) 的有序笔画轮廓。只在进入笔顺时加载完整数据，不按输入逐字请求。绘制第 n 步时突出第 n 笔，前 n−1 笔用深色。数据单独按 [Arphic Public License](vendor/ARPHICPL.TXT) 分发。实体打印校准见 [TODO](TODO.md)。
+**逐笔 SVG：** [笔顺练习](https://moge.i-dz.com/editor.html?type=strokes) 使用 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) 的有序笔画轮廓。只在进入笔顺时加载完整数据，不按输入逐字请求。绘制第 n 步时突出第 n 笔，前 n−1 笔用深色。数据单独按 [Arphic Public License](vendor/ARPHICPL.TXT) 分发。实体打印校准见 [TODO](TODO.md)。
 
 ## 5. 国内外字帖生成器对比
 
@@ -72,12 +72,12 @@ const tokens = pinyinPro.pinyin('银行行走', {type: 'all', toneType: 'symbol'
 
 ### 墨格字帖适合谁
 
-同类工具中已有免注册、无水印的产品。更有区分度的是让家长和老师用自己的课文做一套练习：打开[文章示例](https://52zi.github.io/editor.html?type=article)，核对「行走」和「银行」的读音，依次切换整篇注音、纯拼音和格子练写。切换排版保留校音，改动原文则重新注音。完整项目可以下载到无网络的教室使用。
+同类工具中已有免注册、无水印的产品。更有区分度的是让家长和老师用自己的课文做一套练习：打开[文章示例](https://moge.i-dz.com/editor.html?type=article)，核对「行走」和「银行」的读音，依次切换整篇注音、纯拼音和格子练写。切换排版保留校音，改动原文则重新注音。完整项目可以下载到无网络的教室使用。
 
 - 搜索「免费字帖生成器」「小学语文工具」：首页说明免费范围、无水印和离线用法。
 - 搜索「汉字转拼音」「整篇课文注音」「看拼音写词语」：从编辑器和使用指南进入具体练习，保留多音字示例和打印参数。
-- 墨格提供笔顺描红、姓名字帖、自编年级词表和古诗练习。可从本机 [Excel 表格](https://52zi.github.io/excel.html)选取姓名或词语列，按需跳过表头、去重、追加。按特定课本选字可参考上表其他工具。文章输入上限为 10000 个 UTF-16 代码单元，长文建议分批打印，PNG 和 SVG 每次导出当前页。
+- 墨格提供笔顺描红、姓名字帖、自编年级词表和古诗练习。可从本机 [Excel 表格](https://moge.i-dz.com/excel.html)选取姓名或词语列，按需跳过表头、去重、追加。按特定课本选字可参考上表其他工具。文章输入上限为 10000 个 UTF-16 代码单元，长文建议分批打印，PNG 和 SVG 每次导出当前页。
 
 ### 文章抄写
 
-查阅蜻蜓字帖的[古诗段落模板](https://www.qtzt.com/templates/gushi-duanluo)和[公开生成器](https://www.qtzt.com/generate?paper=hz-article&template=gushi-duanluo)，可设置每行格数、格子大小、字体、开头描字数量和透明度。墨格在原有 SVG 毫米排版中实现[逐行抄写](https://52zi.github.io/editor.html?type=copy)，复用文章与古诗草稿，按「原文 → 描红行 → 空行」成组分页。英文段落共用跟写行设置和分页逻辑。
+查阅蜻蜓字帖的[古诗段落模板](https://www.qtzt.com/templates/gushi-duanluo)和[公开生成器](https://www.qtzt.com/generate?paper=hz-article&template=gushi-duanluo)，可设置每行格数、格子大小、字体、开头描字数量和透明度。墨格在原有 SVG 毫米排版中实现[逐行抄写](https://moge.i-dz.com/editor.html?type=copy)，复用文章与古诗草稿，按「原文 → 描红行 → 空行」成组分页。英文段落共用跟写行设置和分页逻辑。

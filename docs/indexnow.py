@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parent.parent
-HOST = '52zi.github.io'
+HOST = 'moge.i-dz.com'
 BASE = f'https://{HOST}/'
 KEY = 'adf760fd94634a759b1d249d822a331c'  # IndexNow 要求公开的所有权证明
 

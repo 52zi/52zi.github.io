@@ -2,7 +2,7 @@
 (() => {
   const config = {
     enabled: false,
-    host: '52zi.github.io', // 正式站点的 hostname，不含协议或项目路径
+    host: 'moge.i-dz.com', // 正式站点的 hostname，不含协议或项目路径
     client: '',    // ca-pub- 加 16 位数字
     slot: ''       // AdSense 展示广告单元 ID
   };
