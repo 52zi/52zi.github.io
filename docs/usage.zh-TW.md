@@ -36,6 +36,8 @@
 
 ## 國語專項練習
 
+- [生字](https://moge.i-dz.com/editor.html?type=lessons)：按「多課選字」，貼上生字（每行一課，不含課名）或選自編詞表、古詩。依序去重，預設追加，可改為取代。改動後請重新校音。「循環鋪滿末頁」不改原文。
+
 - [筆順](https://moge.i-dz.com/editor.html?type=strokes)：輸入「木」，第一格是範字，再依序描寫每格新增的一筆。首次使用時載入 9,574 字的筆順資料。缺字只顯示範字，離線使用請保留 `vendor` 目錄。
 - [姓名](https://moge.i-dz.com/editor.html?type=names)：每行一個姓名，各練 1–10 行，描紅次數另設。預設不印拼音，開啟後請核對姓氏讀音。
 - [詞表](https://moge.i-dz.com/editor.html?type=grades)：一至六年級各有 A、B 兩組自編詞語，可自行修改，並非依特定課本編排。

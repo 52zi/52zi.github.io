@@ -36,6 +36,8 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 
 ## Exercices de chinois
 
+- [Nouveaux caractères](https://moge.i-dz.com/editor.html?type=lessons) : collez une leçon par ligne sans titre ou choisissez des listes ou des poèmes. Seule la première occurrence est retenue. Ajoutez ou remplacez le texte et vérifiez le pinyin. Répétez les lignes pour remplir la dernière page sans modifier le texte.
+
 - [Traits](https://moge.i-dz.com/editor.html?type=strokes) : saisissez 木. Observez le modèle puis repassez le nouveau trait dans chacune des quatre cases suivantes. Les données de 9 574 caractères se chargent à la première utilisation. Pour les autres, seul le modèle apparaît. Gardez le dossier `vendor` pour travailler hors ligne.
 - [Noms](https://moge.i-dz.com/editor.html?type=names) : saisissez un nom par ligne. Choisissez de 1 à 10 lignes par nom et réglez séparément les copies à repasser. Si vous activez le pinyin, vérifiez la lecture des noms de famille.
 - [Listes](https://moge.i-dz.com/editor.html?type=grades) : chaque niveau de 1 à 6 propose deux listes modifiables (A et B), créées indépendamment des manuels scolaires.

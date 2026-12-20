@@ -373,6 +373,11 @@ const Layout = (() => {
     const blanks = follow ? o.copyBlanks : Number(o.blank);
     const stride = Math.max(1,Math.min(1+traces+blanks,perPage));
     const capacity = Math.max(1,Math.floor(perPage / stride));
+    // 按完整行补足末页，共用原 token，校音、原文与复制内容不重复。
+    if (o.fillPage && ['lessons','single','words','grades'].includes(o.variant) && source.trim()) {
+      const models = rows.filter(row=>row.length);
+      for (let i=0; models.length && rows.length % capacity; i++) rows.push(models[i % models.length]);
+    }
     // 范字、描红、空行整组换页。原文和复制拼音始终只有一份。
     const pages = [];
     for (let i = 0; i < Math.max(1, rows.length); i += capacity) {

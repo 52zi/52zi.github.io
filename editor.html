@@ -9,10 +9,10 @@
   <meta name="description" content="输入生字、姓名或整篇课文，自动注音，逐字校正多音字。生成中英文抄写纸、田字格笔顺描红、姓名字帖、小学词语练习和古诗默写卷。免登录，免费打印无水印 PDF。">
   <meta name="keywords" content="田字格字帖生成器,汉字拼音生成工具,整篇课文注音,看拼音写词语,生字描红,空白田字格打印,笔顺描红,姓名字帖,小学词语练习,古诗默写">
   <script src="preferences.js?v=8lang1"></script>
-  <link rel="stylesheet" href="style.css?v=player1">
+  <link rel="stylesheet" href="style.css?v=lessons1">
   <link rel="stylesheet" href="preferences.css?v=8lang1">
   <style id="pageRule"></style>
-  <script defer src="editor-messages.js?v=draft1"></script>
+  <script defer src="editor-messages.js?v=lessons1"></script>
   <script defer src="school-messages.js?v=school1"></script>
   <script defer src="player-messages.js?v=1"></script>
   <link rel="stylesheet" href="navigation.css?v=menu2">
@@ -26,9 +26,9 @@
   <script defer src="stroke-player.js?v=1"></script>
   <script defer src="import.js?v=school1"></script>
   <script defer src="school.js?v=school1"></script>
-  <script defer src="layout.js?v=player1"></script>
+  <script defer src="layout.js?v=lessons1"></script>
   <script defer src="paper.js?v=player1"></script>
-  <script defer src="app.js?v=draft1"></script>
+  <script defer src="app.js?v=lessons1"></script>
 </head>
 <body class="editorPage">
   <header>
@@ -62,6 +62,7 @@
         <!-- 子类型由 app.js 的 modes 生成。切换子类型时同时恢复原文、设置与校音记录。 -->
         <div id="variants" class="seg" aria-label="内容排版"></div>
         <select id="preset" aria-label="选择练习素材" hidden></select>
+        <button class="outline" id="pickLessons" aria-haspopup="dialog" hidden>多课选字</button>
         <div id="schoolTools" hidden>
           <div id="mathTools">
             <label class="row">运算<select id="operation"><option value="+-">＋ −</option><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option><option value="*/">× ÷</option><option value="+-*/">＋ − × ÷</option></select></label>
@@ -146,6 +147,7 @@
            sync() 通过 nextElementSibling 写入数值和单位。 -->
       <section id="options">
         <div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>字帖设置</h2><button class="text" id="reset">恢复默认</button></div>
+        <label class="row" hidden>循环铺满末页<input id="fillPage" type="checkbox" class="switch"></label>
         <label class="row" id="fontRow">汉字字体<select id="font"><option value="kai">楷体</option><option value="song">宋体</option><option value="hei">黑体</option><option value="fang">仿宋</option><option value="yahei">微软雅黑</option></select></label>
         <label class="row" id="articleSizeRow">正文字号<input type="range" id="articleSize" min="14" max="32"><output for="articleSize"></output></label>
         <label class="row" id="pyColorRow">拼音颜色<input type="color" id="pyColor"></label>
@@ -193,6 +195,21 @@
       <div class="status"><span id="info"></span><span id="tip">点击纸上的拼音可校音</span></div>
     </article>
   </main>
+  <dialog id="lessonDialog" aria-labelledby="lessonTitle">
+    <h2 id="lessonTitle">多课选字</h2>
+    <select id="lessonKind" aria-label="选择练习素材">
+      <option value="custom">教材生字表（每行一课）</option>
+      <option value="grades">自编词表</option>
+      <option value="poems">古诗</option>
+    </select>
+    <textarea id="lessonText" class="editor" maxlength="10000" placeholder="春 风 花 草&#10;花 鸟 月 光" aria-label="教材生字表（每行一课）"></textarea>
+    <label class="row">全选<input type="checkbox" id="lessonAll"></label>
+    <div id="lessonList"></div>
+    <label class="row">追加到原文<input type="checkbox" id="lessonAppend"></label>
+    <strong id="lessonCount" role="status"></strong>
+    <p id="lessonResult"></p>
+    <div class="actions"><button class="outline" id="lessonCancel">取消</button><button class="primary" id="lessonApply">确认</button></div>
+  </dialog>
   <dialog id="importDialog" aria-labelledby="importTitle">
     <form id="importForm">
       <h2 id="importTitle">导入表格</h2>

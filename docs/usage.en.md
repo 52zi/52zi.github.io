@@ -36,6 +36,8 @@ Switching between these layouts keeps your corrections. For one character or wor
 
 ## Chinese practice
 
+- [New characters](https://moge.i-dz.com/editor.html?type=lessons): Select lessons and paste one list per line without titles, or choose word lists or poems. Characters keep their first occurrence. Append new characters or replace the text, then check pinyin again. Repeat rows to fill the last page without changing the text.
+
 - [Strokes](https://moge.i-dz.com/editor.html?type=strokes): Try 木. The first box shows the model. Trace the new stroke in each of the next four boxes. Data for 9,574 characters loads on first use. Other characters appear as models only. Keep the `vendor` folder for offline use.
 - [Names](https://moge.i-dz.com/editor.html?type=names): Enter one name per line. Choose 1–10 rows per name and set tracing copies separately. Pinyin is off by default. Check surnames if you enable it.
 - [Word lists](https://moge.i-dz.com/editor.html?type=grades): Each grade from 1 to 6 has two editable lists, A and B. These are original practice sets, independent of any textbook.

@@ -78,7 +78,14 @@ h2 svg{color:var(--green)}
 .seg svg{width:16px;height:16px;stroke-width:1.25}
 #variants.hanVariants{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
 #variants.hanVariants button{grid-column:span 3;line-height:1.25;padding:5px 2px;min-height:34px;height:auto;overflow-wrap:anywhere}
-#variants.hanVariants button:nth-child(-n+3){grid-column:span 4}
+#pickLessons,#lessonKind{width:100%;margin-bottom:12px}
+#lessonDialog{width:min(480px,94vw);padding:18px}
+#lessonTitle{margin-bottom:12px}
+#lessonList,#lessonResult{max-height:22vh;overflow:auto;overflow-wrap:anywhere}
+#lessonList label{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+#lessonList input{flex:none}
+#lessonCount{color:var(--green);font-size:14px}
+#lessonResult{font-size:18px;line-height:1.7;margin:6px 0;max-height:12vh}
 #preset{width:100%;margin:0 0 12px;color:var(--green)}
 #strokeNote{padding:9px 12px;background:var(--soft);font-size:12px;border-radius:8px;line-height:1.65;margin-top:10px}
 #strokeNote a{color:var(--green);text-underline-offset:3px}

@@ -147,6 +147,11 @@
 python -m pip install playwright pymupdf openpyxl
 python -m playwright install chromium
 python tests/smoke.py
+python tests/lessons.py
 ```
 
 Windows 上的 Chromium 离线检查覆盖表格导入、口算答案、拼音专项、控笔、空白纸、混排校音、两种默写、SVG/PNG 导出、低缩放翻页、万字文章调色、指定页打印、81 字跨两页 A4 PDF 及窄屏宽度。样张展示五种练习的第一页。尚未实测实体打印机。
+
+## 多课选字
+
+[生字练习](editor.html?type=lessons)支持粘贴自己的教材生字表（每行一课），也可勾选自编词表和古诗。按首次出现顺序提取汉字，追加时跳过已有字。生字、单字、词组、词表可循环铺满末页，重复行共享校音，不改原文。内置素材不对应特定教材版本。

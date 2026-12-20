@@ -15,7 +15,8 @@
       strokes:['笔顺','山水木火田日月人','先看范字，再按顺序描写每格新添的一笔。','笔顺练习'],
       names:['姓名','林小雨\n陈一帆','每行一个姓名，可分别设置描红次数和练习行数。','姓名练习'],
       grades:['词表','','一至六年级自编词表，可直接修改。','词语练习'],
-      poems:['古诗','','选择古诗，切换注音、纯拼音或格子练写。','古诗练习']
+      poems:['古诗','','选择古诗，切换注音、纯拼音或格子练写。','古诗练习'],
+      lessons:['生字','','每字一行，先按上下文判断多音字。','生字']
     },
     en: {
       letters:['字母','ABCDEFGHIJKLMNOPQRSTUVWXYZ','每个英文字母占一行，可配对大小写。','字母练习'],
@@ -118,7 +119,7 @@
   // 每次构造新对象，避免“恢复默认”修改其他草稿。长度默认 mm，文章字号为 pt。
   function defaults() {
     const square = mode === 'han' || mode === 'num';
-    return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',
+    return {mode,variant,grid:mode === 'num' ? 'box':'tian',color:colors['朱红'],study:'normal',fillPage:false,
       showPy:variant !== 'names',tone:true,pair:true,trace:mode === 'han' ? 2 : 4,size:square ? 18 : 14,
       gap:square || mode === 'tools' ? 3 : 6,blank:false,font:'kai',scale:100,traceColor:variant === 'pen' ? '#54786e' : '#e99791',
       operation:'+-',mathLimit:'20',mathCount:50,mathCols:4,answers:true,pattern:'mixed',blankType:'tian',
@@ -202,12 +203,15 @@
     const math = variant === 'math';
     if (math && !o.problems) o.problems = School.generate(o);
     $('schoolTools').hidden = !tools;
+    $('pickLessons').hidden = variant !== 'lessons';
+    $('fillPage').closest('.row').hidden = !['lessons','single','words','grades'].includes(variant);
     $('mathTools').hidden = !math;
     $('penTools').hidden = variant !== 'pen';
     $('blankTools').hidden = variant !== 'blank';
     const intro = $('toolIntro');
     if (intro) intro.hidden = intro.dataset.start === 'words' ? tools : intro.dataset.start === 'initials' ? mode !== 'py' : intro.dataset.start !== variant;
-    $('textInput').hidden = $('sample').hidden = $('importBtn').hidden = tools;
+    $('textInput').hidden = $('importBtn').hidden = tools;
+    $('sample').hidden = tools || variant === 'lessons';
     document.querySelector('#options details').hidden = tools && variant !== 'pen';
     for (const el of fields) {
       if (el.type === 'checkbox') el.checked = o[el.id];
@@ -475,6 +479,61 @@
     input.focus();edit();
   });
   $('source').oninput = edit;
+  // 选课只读内置素材；确认前不改变编辑区或其他练习的草稿。
+  const list = $('lessonList'), all = $('lessonAll'), lessonDialog = $('lessonDialog');
+  function previewLessons() {
+    const checked = [...list.querySelectorAll(':checked')];
+    all.disabled = !list.childElementCount;
+    all.checked = !all.disabled && checked.length === list.childElementCount;
+    all.indeterminate = !all.checked && !!checked.length;
+    const base = $('lessonAppend').checked ? draft.source : '';
+    const seen = new Set(base);
+    let added = '';
+    for (const input of checked) {
+      for (const c of input.value) if (/\p{Script=Han}/u.test(c) && !seen.has(c)) {
+        added += c;
+        seen.add(c);
+      }
+    }
+    const result = base + added;
+    const tooLong = result.length > $('source').maxLength;
+    $('lessonCount').textContent = tooLong ? t('超过字数上限') : t('已选 {n} 课，新增 {m} 字',{n:checked.length,m:[...added].length});
+    $('lessonResult').textContent = result;
+    $('lessonApply').disabled = tooLong || !added || result === draft.source;
+  }
+  function renderLessons() {
+    const kind = $('lessonKind').value, custom = kind === 'custom';
+    $('lessonText').hidden = !custom;
+    const rows = custom ? $('lessonText').value.split('\n').map((line,i)=>[`${i+1}. ${line}`,line]) : Practice.choices(kind);
+    list.replaceChildren();
+    for (const [title,text] of rows) {
+      if (!/\p{Script=Han}/u.test(text)) continue;
+      const label = document.createElement('label'), input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = text;
+      input.checked = custom;
+      label.append(input,kind === 'grades' ? `${title} · ${text}` : title);
+      list.append(label);
+    }
+    previewLessons();
+  }
+  $('pickLessons').onclick = () => {
+    $('lessonAppend').checked = !!draft.source;
+    renderLessons();
+    lessonDialog.showModal();
+  };
+  $('lessonKind').onchange = $('lessonText').oninput = renderLessons;
+  list.onchange = $('lessonAppend').onchange = previewLessons;
+  all.onchange = () => {
+    for (const input of list.querySelectorAll('input')) input.checked = all.checked;
+    previewLessons();
+  };
+  $('lessonCancel').onclick = () => lessonDialog.close();
+  $('lessonApply').onclick = () => {
+    $('source').value = $('lessonResult').textContent;
+    lessonDialog.close();
+    edit();
+  };
   TableImport.init($('source'),edit);
   $('shuffle').onclick = () => {
     o.problems = School.generate(o);
@@ -799,6 +858,8 @@
               typeof py !== 'string' || !Layout.checkedSyllable(py)) ||
             (variant === 'math' && (!Array.isArray(options.problems) || options.problems.length !== options.mathCount ||
               !options.problems.every(validProblem)))) throw Error();
+        // 兼容开关上线前暂存的草稿。
+        if (options.fillPage === undefined) options.fillPage = false;
         for (const el of fields) {
           const value = options[el.id];
           if (el.type === 'checkbox' && typeof value !== 'boolean') throw Error();

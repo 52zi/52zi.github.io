@@ -1,5 +1,13 @@
 // 编辑器词条：[繁體中文, English, 日本語]。练习原文与自定义标题不参与翻译。
 const pageMessages = {
+  '生字':['生字','New characters','新出漢字','새 한자','Caracteres nuevos','Nouveaux caractères','Chữ mới'],
+  '多课选字':['多課選字','Select lessons','複数の課から選択','여러 과에서 선택','Elegir lecciones','Choisir les leçons','Chọn nhiều bài'],
+  '教材生字表（每行一课）':['教材生字表（每行一課）','Textbook lists (one lesson per line)','教科書の漢字（1行に1課）','교과서 한자 (한 줄에 한 과)','Libro (una lección por línea)','Manuel (une leçon par ligne)','SGK (mỗi dòng một bài)'],
+  '自编词表':['自編詞表','Original word lists','独自の単語集','자체 단어 목록','Listas propias','Listes originales','Danh sách tự biên soạn'],
+  '全选':['全選','Select all','すべて選択','전체 선택','Seleccionar todo','Tout sélectionner','Chọn tất cả'],
+  '超过字数上限':['超過字數上限','Character limit exceeded','文字数の上限を超えています','글자 수 제한 초과','Se supera el límite de caracteres','Limite de caractères dépassée','Vượt giới hạn ký tự'],
+  '已选 {n} 课，新增 {m} 字':['已選 {n} 課，新增 {m} 字','Lessons: {n} · New characters: {m}','選択：{n}課・追加：{m}字','선택: {n}과 · 추가: {m}자','Lecciones: {n} · Caracteres nuevos: {m}','Leçons : {n} · Nouveaux caractères : {m}','Đã chọn {n} bài · Thêm {m} chữ'],
+  '循环铺满末页':['循環鋪滿末頁','Repeat rows to fill the last page','最終ページを繰り返しで埋める','반복해서 마지막 쪽 채우기','Repetir filas hasta llenar la última página','Répéter les lignes sur la dernière page','Lặp hàng để điền đầy trang cuối'],
   '刷新后保留本页草稿':['重新整理後保留本頁草稿','Keep drafts on reload','再読み込み後も下書きを保持','새로 고친 후 초안 유지','Conservar borradores al recargar','Garder les brouillons au rechargement','Giữ bản nháp khi tải lại'],
   '已暂存到当前标签页':['已暫存到目前分頁','Saved in this tab','このタブに保存済み','현재 탭에 저장됨','Guardado en esta pestaña','Enregistré dans cet onglet','Đã lưu trong thẻ này'],
   '草稿存储异常，请先导出':['草稿儲存異常，請先匯出','Draft storage error. Export first.','保存エラー。先に出力してください','저장 오류입니다. 먼저 내보내세요','Error al guardar. Exporta primero.','Erreur de stockage. Exportez d’abord.','Lỗi lưu bản nháp. Hãy xuất trước.'],

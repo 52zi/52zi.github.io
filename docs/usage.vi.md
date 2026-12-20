@@ -36,6 +36,8 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 
 ## Luyện tiếng Trung
 
+- [Chữ mới](https://moge.i-dz.com/editor.html?type=lessons): Dán mỗi bài một dòng không kèm tiêu đề hoặc chọn danh sách từ hay thơ. Mỗi chữ chỉ giữ lần đầu xuất hiện. Thêm hoặc thay văn bản rồi kiểm tra lại pinyin. Có thể lặp hàng để điền đầy trang cuối mà không đổi bản gốc.
+
 - [Thứ tự nét](https://moge.i-dz.com/editor.html?type=strokes): Nhập 木. Xem chữ mẫu rồi tô nét mới trong từng ô của bốn ô tiếp theo. Lần đầu sử dụng, trình duyệt tải dữ liệu nét của 9.574 chữ. Chữ chưa có dữ liệu chỉ hiện chữ mẫu. Giữ thư mục `vendor` để dùng ngoại tuyến.
 - [Họ tên](https://moge.i-dz.com/editor.html?type=names): Nhập mỗi tên một dòng. Chọn 1–10 dòng cho mỗi tên và đặt riêng số lần tô. Khi bật pinyin, hãy kiểm tra cách đọc họ.
 - [Từ vựng](https://moge.i-dz.com/editor.html?type=grades): Mỗi lớp từ 1 đến 6 có hai danh sách A và B có thể chỉnh sửa. Các danh sách được biên soạn riêng, không theo sách giáo khoa cụ thể.

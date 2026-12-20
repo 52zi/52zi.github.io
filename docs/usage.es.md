@@ -36,6 +36,8 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 
 ## Práctica de chino
 
+- [Caracteres nuevos](https://moge.i-dz.com/editor.html?type=lessons): Pega una lección por línea sin títulos o elige listas o poemas. Se conserva la primera aparición de cada carácter. Añade o sustituye el texto y revisa el pinyin. Puedes repetir filas para llenar la última página sin cambiar el texto.
+
 - [Trazos](https://moge.i-dz.com/editor.html?type=strokes): Escribe 木. Mira el modelo y repasa el trazo nuevo de cada una de las cuatro casillas siguientes. Al primer uso se cargan los datos de 9574 caracteres. Los demás solo muestran el modelo. Conserva la carpeta `vendor` para trabajar sin conexión.
 - [Nombres](https://moge.i-dz.com/editor.html?type=names): Escribe un nombre por línea. Elige de 1 a 10 filas por nombre y ajusta aparte las copias para repasar. Si activas el pinyin, revisa los apellidos.
 - [Listas](https://moge.i-dz.com/editor.html?type=grades): Cada curso de 1.º a 6.º tiene dos listas editables (A y B), creadas para practicar sin seguir un libro concreto.
