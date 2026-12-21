@@ -22,7 +22,13 @@ const pageMessages = {
   '替换当前':['取代','Replace','置換','바꾸기','Reemplazar','Remplacer','Thay thế'],
   '全部替换':['全部取代','Replace all','すべて置換','모두 바꾸기','Cambiar todo','Tout remplacer','Thay tất cả'],
   '确认替换 {n} 处？':['取代 {n} 處？','Replace {n} matches?','{n} 件を置換しますか？','{n}개를 바꿀까요?','¿Reemplazar {n} coincidencias?','Remplacer {n} occurrences ?','Thay {n} kết quả?'],
-  pageTitle:['Markdown 公式列印','Markdown math print','Markdown 数式印刷','Markdown 수식 인쇄','Imprimir fórmulas Markdown','Impression maths Markdown','In công thức Markdown'],
+  pageTitle:document.body.dataset.editor==='plain'
+    ? ['Markdown 編輯器','Markdown editor','Markdown エディター','Markdown 편집기','Editor Markdown','Éditeur Markdown','Trình soạn thảo Markdown']
+    : ['Markdown 公式列印','Markdown math print','Markdown 数式印刷','Markdown 수식 인쇄','Imprimir fórmulas Markdown','Impression maths Markdown','In công thức Markdown'],
+  '导出 HTML':['匯出 HTML','Export HTML','HTML 出力','HTML 내보내기','Exportar HTML','Exporter HTML','Xuất HTML'],
+  '生成目录':['產生目錄','Include contents','目次を追加','목차 추가','Incluir índice','Inclure le sommaire','Thêm mục lục'],
+  '同步滚动':['同步捲動','Sync scroll','同期スクロール','스크롤 동기화','Sincronizar desplazamiento','Défilement synchronisé','Cuộn đồng bộ'],
+  '{n} 字符':['{n} 字元','{n} characters','{n} 文字','{n}자','{n} caracteres','{n} caractères','{n} ký tự'],
   '行内公式':['行內公式','Inline math','行内数式','인라인 수식','Fórmula en línea','Formule en ligne','Công thức trong dòng'],
   '独立公式':['獨立公式','Display math','別行数式','독립 수식','Fórmula en bloque','Formule isolée','Công thức riêng'],
   '导入文件':['匯入檔案','Import','読み込み','가져오기','Importar','Importer','Nhập tệp'],

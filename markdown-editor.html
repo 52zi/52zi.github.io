@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Markdown 编辑器 · 墨格字帖</title>
+  <link rel="canonical" href="https://moge.i-dz.com/markdown-editor.html">
+  <link rel="icon" href="mark.svg">
+  <script src="assets/shared/preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="assets/site/home.css?v=md1">
+  <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
+  <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
+  <link rel="stylesheet" href="assets/markdown/print.css?v=split1">
+  <script defer src="assets/i18n/markdown-messages.js?v=split1"></script>
+  <script defer src="assets/shared/interface.js?v=split1"></script>
+  <script defer src="assets/shared/navigation.js?v=split1"></script>
+  <script defer src="vendor/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+  <script defer src="assets/markdown/print.js?v=split1"></script>
+</head>
+<body data-editor="plain">
+  <header><div class="wrap top">
+    <a class="brand" href="index.html"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
+    <button type="button" class="allTools" title="全部工具">全部工具</button>
+    <label class="finder"><input type="search" placeholder="搜索工具" aria-label="搜索工具" autocomplete="off"></label>
+    <div class="preferences" role="group" aria-label="语言与外观"></div>
+    <a class="btn compact" href="editor.html">字帖编辑器</a>
+  </div></header>
+  <main>
+    <div class="commands">
+      <div class="mdTitle"><h1>Markdown 编辑器</h1><a href="markdown.html" target="_blank" rel="noopener">Markdown 公式打印</a></div>
+      <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+      <button id="openFile">导入文件</button><button id="save">保存 .md</button><button id="exportHTML">导出 HTML</button>
+      <select id="size" aria-label="正文字号"><option>10pt</option><option selected>12pt</option><option>14pt</option><option>16pt</option></select>
+      <button class="btn" id="printDoc">打印 / 保存 PDF</button>
+    </div>
+    <section class="sourcePane">
+      <div class="bar"><label for="source">Markdown</label><span id="countMD"></span><button id="pageBreak">插入分页</button></div>
+      <div id="formatsMD" class="mdTools">
+        <button data-icon="heading-1" title="一级标题"></button><button data-icon="heading-2" title="二级标题"></button>
+        <button data-icon="bold" title="加粗"></button><button data-icon="italic" title="斜体"></button><button data-icon="strikethrough" title="删除线"></button>
+        <button data-icon="list" title="无序列表"></button><button data-icon="list-ordered" title="有序列表"></button><button data-icon="quote" title="引用"></button>
+        <button data-icon="code" title="行内代码"></button><button data-icon="square-code" title="代码块"></button><button data-icon="link" title="链接"></button><button data-icon="table" title="表格"></button>
+        <button id="findMD" data-icon="search" title="查找与替换" aria-expanded="false" aria-controls="searchMD"></button>
+      </div>
+      <div id="searchMD" hidden>
+        <div class="mdTools"><input id="queryMD" placeholder="查找原文" aria-label="查找原文" autocomplete="off"><span id="matchesMD" role="status"></span>
+          <button id="prevMD" data-icon="chevron-up" title="上一处"></button><button id="nextMD" data-icon="chevron-down" title="下一处"></button><button id="closeMD" data-icon="x" title="关闭"></button></div>
+        <div id="matchContext" translate="no"></div>
+        <div class="mdTools"><input id="changeMD" placeholder="替换为" aria-label="替换为" autocomplete="off">
+          <button id="oneMD" data-icon="replace" title="替换当前">替换当前</button><button id="allMD" data-icon="replace-all" title="全部替换">全部替换</button></div>
+      </div>
+      <textarea id="source" autocomplete="off" spellcheck="false" translate="no"># 读书笔记 · 春天的节气
+
+## 摘记
+
+&gt; 碧玉妆成一树高，万条垂下绿丝绦。
+
+贺知章在《咏柳》里把柳叶比作**碧玉**，又把细长的柳枝比作丝带。
+
+## 观察记录
+
+| 节气 | 河边的变化 |
+| :--- | :--- |
+| 立春 | 枝条上冒出了嫩芽 |
+| 雨水 | 新叶慢慢舒展开来 |
+
+## 下次去河边
+
+1. 画下柳叶的形状。
+2. 记下第一声春雷的日期。</textarea>
+      <div id="notice" role="status"></div>
+    </section>
+    <section class="proof">
+      <div class="bar"><strong>打印预览</strong><select id="outlineMD" aria-label="文档大纲"></select>
+        <label><input type="checkbox" id="tocMD">生成目录</label><label class="scrollChoice"><input type="checkbox" id="syncMD" checked>同步滚动</label>
+      </div>
+      <div class="deskView"><article id="paper" translate="no"></article></div>
+    </section>
+  </main>
+</body>
+</html>

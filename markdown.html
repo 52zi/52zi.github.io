@@ -11,13 +11,13 @@
   <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
   <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
   <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/markdown/print.css?v=tools2">
-  <script defer src="assets/i18n/markdown-messages.js?v=tools2"></script>
-  <script defer src="assets/shared/interface.js?v=md1"></script>
-  <script defer src="assets/shared/navigation.js?v=md1"></script>
+  <link rel="stylesheet" href="assets/markdown/print.css?v=split1">
+  <script defer src="assets/i18n/markdown-messages.js?v=split1"></script>
+  <script defer src="assets/shared/interface.js?v=split1"></script>
+  <script defer src="assets/shared/navigation.js?v=split1"></script>
   <script defer src="vendor/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
   <script defer src="vendor/katex/dist/katex.min.js"></script>
-  <script defer src="assets/markdown/print.js?v=tools2"></script>
+  <script defer src="assets/markdown/print.js?v=split1"></script>
 </head>
 <body>
   <header><div class="wrap top">
@@ -29,7 +29,7 @@
   </div></header>
   <main>
     <div class="commands">
-      <h1>Markdown 公式打印</h1>
+      <div class="mdTitle"><h1>Markdown 公式打印</h1><a href="markdown-editor.html" target="_blank" rel="noopener">Markdown 编辑器</a></div>
       <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
       <button id="openFile">导入文件</button><button id="save">保存 .md</button>
       <select id="size" aria-label="正文字号"><option>10pt</option><option selected>12pt</option><option>14pt</option><option>16pt</option></select>

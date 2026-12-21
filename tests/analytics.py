@@ -36,7 +36,7 @@ def check(browser, origin, path):
         page.fill('#source', '测试文本甲乙')
         page.check('#keepDrafts')
         page.wait_for_selector('#sheet svg')
-    active = origin == SITE and path not in ('/learn.html','/markdown.html')
+    active = origin == SITE and path not in ('/learn.html','/markdown.html','/markdown-editor.html')
     expected = [['_setAutoEventTracking', False], ['_setAutoPageview', False],
                 ['_trackPageview', path]] if active else []
     assert page.evaluate('window._hmt || []') == expected, (origin, path)

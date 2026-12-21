@@ -63,6 +63,8 @@
 
 ## Markdown 公式打印
 
+写笔记请用[普通 Markdown 编辑器](https://moge.i-dz.com/markdown-editor.html)。可勾选「生成目录」后打印或导出独立 HTML。普通版不渲染数学公式，目录不写入 `.md` 原稿。
+
 在[公式打印页](https://moge.i-dz.com/markdown.html)粘贴或导入 UTF-8 文本。用 `$x^2$` 写行内公式，`$$…$$` 写独立公式。插入分页后，选择打印或另存 PDF。图片仅显示替代文字，原稿请另存为 `.md`。
 
 ## 打印前检查

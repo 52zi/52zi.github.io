@@ -60,6 +60,8 @@
 
 ## Markdown 公式列印
 
+[一般 Markdown 編輯器](https://moge.i-dz.com/markdown-editor.html)不解析公式，可產生目錄並匯出獨立 HTML。
+
 在[公式列印頁](https://moge.i-dz.com/markdown.html)貼上或匯入 UTF-8 文字。使用 `$x^2$` 輸入行內公式，`$$…$$` 輸入獨立公式。可插入分頁、列印或另存 PDF。原稿請另存為 `.md`。
 
 ## 列印前檢查

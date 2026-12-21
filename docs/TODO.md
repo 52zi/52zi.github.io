@@ -4,7 +4,8 @@
 
 - [x] Markdown 数学公式打印页：离线编辑、导入、预览、分页与 PDF。
 - [x] Markdown 常用格式、文内查找替换、预览大纲。参考 [StackEdit](https://stackedit.io/) 的快捷排版和 [Dillinger](https://www.markdownguide.org/tools/dillinger/) 的双栏工具。
-- [ ] Markdown P1：编辑与预览同步滚动、可选本机草稿、自动目录和独立 HTML 导出。
+- [x] 普通 Markdown 与公式打印独立入口；普通版支持桌面预览跟随、字符统计、可选目录、独立 HTML 导出。
+- [ ] Markdown P1：按页面隔离的可选本机草稿。
 - [ ] Markdown P2：任务清单、脚注、代码高亮、离线流程图。打印时检查跨页与黑白可读性。
 - [ ] P0 教材独立入口、真实模板缩略图、常用打印预设。
 - [ ] P0 核验低年级新版教材，保留旧版，补多音字组词、结构及中文释义。

@@ -60,6 +60,8 @@ Switching between these layouts keeps your corrections. For one character or wor
 
 ## Markdown math
 
+Use the [plain Markdown editor](https://moge.i-dz.com/markdown-editor.html) for notes without math rendering. Include a table of contents and export a standalone HTML file.
+
 Paste or import UTF-8 text in the [Markdown editor](https://moge.i-dz.com/markdown.html). Use `$x^2$` inline or `$$…$$` for a separate equation. Insert page breaks, then print or save as PDF. Save the source separately as `.md`.
 
 ## Print or save a PDF

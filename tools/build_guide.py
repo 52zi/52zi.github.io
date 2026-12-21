@@ -55,8 +55,8 @@ template = '''<!doctype html>
     if (Object.hasOwn(Preferences.languages,requested)) document.documentElement.lang = requested;
   </script>
   <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
-  <script defer src="assets/shared/interface.js?v=md1"></script>
-  <script defer src="assets/shared/navigation.js?v=md1"></script>
+  <script defer src="assets/shared/interface.js?v=split1"></script>
+  <script defer src="assets/shared/navigation.js?v=split1"></script>
   <script defer src="assets/shared/analytics.js"></script>
 </head>
 <body>

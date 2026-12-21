@@ -60,6 +60,8 @@
 
 ## Markdown 数式印刷
 
+[通常の Markdown エディター](https://moge.i-dz.com/markdown-editor.html)では数式を変換せず、目次付きの単独 HTML を出力できます。
+
 [エディター](https://moge.i-dz.com/markdown.html)に UTF-8 の文章を貼り付けるか、読み込みます。行内は `$x^2$`、独立した数式は `$$…$$` で囲みます。改ページを挿入して印刷または PDF 保存し、原稿は `.md` で保存します。
 
 ## 印刷と PDF 保存

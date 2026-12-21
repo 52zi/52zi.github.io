@@ -5,6 +5,10 @@
   const md = markdownit({html:false});
   const escape = md.utils.escapeHtml;
   md.renderer.rules.image = (tokens,i) => escape(tokens[i].content);
+  const plain = document.body.dataset.editor === 'plain';
+  if (!plain) enableMath();
+
+  function enableMath() {
   const ends = {'$':'$', '$$':'$$', '\\(':'\\)', '\\[':'\\]'};
   md.inline.ruler.before('escape','math',(state,silent) => {
     const {src,pos,posMax} = state;
@@ -57,6 +61,7 @@
   const fence = md.renderer.rules.fence;
   md.renderer.rules.fence = (tokens,i,...args) => tokens[i].info.trim()==='math'
     ? formula(tokens[i].content,true) : fence(tokens,i,...args);
+  }
   // 只接受独占一行的分页指令，不开放用户 HTML。
   md.block.ruler.before('paragraph','pagebreak',(state,line,end,silent) => {
     if (state.getLines(line,line+1,0,false).trim() !== '<!-- pagebreak -->') return false;
@@ -82,8 +87,34 @@
     }
   }
   const outline = $('outlineMD'), search = $('searchMD'), query = $('queryMD');
+  const preview = paper.parentElement;
+  function followSource() {
+    if (!$('syncMD').checked || matchMedia('(max-width:850px)').matches) return;
+    const range = source.scrollHeight-source.clientHeight;
+    preview.scrollTop = range ? source.scrollTop/range*(preview.scrollHeight-preview.clientHeight) : 0;
+  }
+  // 目录只操作渲染结果，按标题顺序编号以区分同名章节。
+  function updateDocument(headings) {
+    $('countMD').textContent = t('{n} 字符',{n:Array.from(source.value).length});
+    $('exportHTML').disabled = !source.value.trim();
+    $('tocMD').disabled = !headings.length;
+    paper.querySelector('.contentsMD')?.remove();
+    if (!$('tocMD').checked || !headings.length) return;
+    const toc = document.createElement('div');
+    toc.className = 'contentsMD';
+    headings.forEach((heading,i)=>{
+      heading.id = `section-${i+1}`;
+      const link = document.createElement('a');
+      link.href = '#'+heading.id;
+      link.textContent = heading.textContent;
+      link.style.paddingInlineStart = `${Number(heading.tagName[1])-1}em`;
+      toc.append(link);
+    });
+    paper.prepend(toc);
+  }
   function sections() {
     const headings = paper.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    if (plain) updateDocument(headings);
     outline.replaceChildren(new Option(t('文档大纲'),''));
     headings.forEach((h,i) => {
       const copy = h.cloneNode(true);
@@ -172,7 +203,7 @@
     paper.innerHTML = md.render(source.value);
     paper.style.fontSize = $('size').value;
     $('printDoc').disabled = !source.value.trim();
-    document.fonts.ready.then(fit);
+    if (!plain) document.fonts.ready.then(fit);
     sections();
     if (!search.hidden) scan(false,source.selectionStart);
     status();
@@ -213,8 +244,10 @@
       render();
     };
   }
-  $('inline').onclick = () => insert('$','x^2','$');
-  $('display').onclick = () => insert('\n\n$$\n','\\sum_{i=1}^{n} i','\n$$\n\n');
+  if (!plain) {
+    $('inline').onclick = () => insert('$','x^2','$');
+    $('display').onclick = () => insert('\n\n$$\n','\\sum_{i=1}^{n} i','\n$$\n\n');
+  }
   $('pageBreak').onclick = () => insert('\n\n<!-- pagebreak -->\n\n','','');
   $('openFile').onclick = () => $('file').click();
   $('file').onchange = async e => {
@@ -228,13 +261,34 @@
       render();
     } catch { $('notice').textContent = t('无法读取文件'); }
   };
-  $('save').onclick = () => {
+  function download(content,type,name) {
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([source.value],{type:'text/markdown;charset=utf-8'}));
-    link.download = 'moge.md';
+    link.href = URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+    link.download = name;
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-  };
+  }
+  $('save').onclick = () => download(source.value,'text/markdown','moge.md');
+  if (plain) {
+    $('tocMD').onchange = sections;
+    source.addEventListener('scroll',followSource);
+    $('syncMD').onchange = followSource;
+    $('exportHTML').onclick = () => {
+      const title = escape(paper.querySelector('h1,h2,h3')?.textContent || 'Markdown');
+      const html = `<!doctype html><html lang="${escape(document.documentElement.lang)}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>${title}</title><style>
+body{max-width:46em;margin:auto;padding:4%;font:1rem/1.75 system-ui;color:#202622;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:#f4f6f5;padding:1em}table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border:1px solid #939c99;padding:.35em .65em}tr{break-inside:avoid}
+blockquote,.contentsMD{border-left:3px solid #879891;padding-left:1em;margin:1em 0}
+.contentsMD a{display:block;color:#126851}.cut{break-before:page}
+@page{size:A4;margin:16mm}@media print{body{padding:0;max-width:none}}
+</style></head><body>${paper.outerHTML}</body></html>`;
+      download(html,'text/html','moge.html');
+    };
+  }
   $('printDoc').onclick = async () => {
     await document.fonts.ready;
     window.print();
@@ -250,6 +304,6 @@
   }
   document.addEventListener('moge-language',translateTools);
   translateTools();
-  ToolNav.current = () => 'markdown';
+  ToolNav.current = () => plain ? 'markdown-editor' : 'markdown';
   render();
 })();

@@ -3,6 +3,7 @@ https://moge.i-dz.com/editor.html
 https://moge.i-dz.com/excel.html
 https://moge.i-dz.com/math.html
 https://moge.i-dz.com/markdown.html
+https://moge.i-dz.com/markdown-editor.html
 https://moge.i-dz.com/pinyin.html
 https://moge.i-dz.com/pen.html
 https://moge.i-dz.com/blank.html

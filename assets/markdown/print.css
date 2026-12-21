@@ -3,6 +3,13 @@ body{background:var(--paper)}
 main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);width:min(96%,1500px);margin:auto}
 .commands,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .commands{grid-column:1/-1;padding:18px 0}
+.mdTitle{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-right:auto}
+.mdTitle a{color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.mdTitle a:after{content:' ↗'}
+.proof label{display:flex;align-items:center;gap:4px;cursor:pointer;accent-color:var(--green)}
+.contentsMD{border-left:3px solid #879891;padding-left:1em;margin-bottom:1.5em}
+.contentsMD a{display:block;color:#126851}
+#paper [id^=section-]{scroll-margin-top:16px}
 .commands h1{font:700 22px/1.4 system-ui;margin:0 auto 0 0;letter-spacing:0}
 main button,main select{border:1px solid var(--line);border-radius:6px;background:var(--control);color:var(--ink);cursor:pointer;padding:8px 12px;font:500 14px/1.5 system-ui}
 main button:hover,main select:hover{border-color:var(--green)}
@@ -53,7 +60,8 @@ main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-
 .cut{border-bottom:1px dashed #738b84;margin:2em 0}
 @media screen and (max-width:850px){
   main{grid-template-columns:minmax(0,1fr)}
-  .commands h1{width:100%}
+  .mdTitle{width:100%}
+  .proof .scrollChoice{display:none}
   main button,main select{padding:7px}
   .bar{padding:8px;gap:5px}
   .sourcePane{height:auto;min-height:0}
@@ -67,6 +75,8 @@ main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-
 @media screen and (max-width:480px){
   header .top .btn.compact{display:none}
   .commands #printDoc{width:100%;justify-content:center}
+  [data-editor=plain] .commands #printDoc{width:auto;flex:1 1 55%}
+  [data-editor=plain] .commands #size{flex:0 0 25%}
 }
 @page{size:A4;margin:16mm}
 @media print{

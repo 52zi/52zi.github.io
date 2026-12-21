@@ -60,6 +60,8 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 
 ## Fórmulas Markdown
 
+El [editor Markdown estándar](https://moge.i-dz.com/markdown-editor.html) permite exportar HTML independiente con índice sin interpretar fórmulas.
+
 Pegue o importe texto UTF-8 en el [editor Markdown](https://moge.i-dz.com/markdown.html). Use `$x^2$` en el texto o `$$…$$` en una línea aparte. Inserte saltos de página e imprima en PDF. Guarde el original en `.md`.
 
 ## Imprimir o guardar en PDF

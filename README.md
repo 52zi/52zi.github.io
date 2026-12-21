@@ -1,5 +1,7 @@
 # 墨格字帖 · Moge Zitie
 
+[Markdown 编辑器](https://moge.i-dz.com/markdown-editor.html) 用于普通文档，不解析数学公式。可生成目录、打印和导出独立 HTML。桌面预览按编辑区的滚动比例跟随。
+
 [Markdown 公式打印](https://moge.i-dz.com/markdown.html) 支持本地导入、公式预览、手动分页与浏览器另存 PDF。文档仅在本页处理，页面不加载统计或文档图片，离开前请保存 `.md`。
 
 离线依赖：[markdown-it 15.2.0](vendor/markdown-it/LICENSE) 和 [KaTeX 0.19.1](vendor/katex/LICENSE)（含字体）。使用 `npm pack katex@0.19.1 markdown-it@15.2.0 --ignore-scripts` 下载后，执行 `python tools/build_markdown.py 包所在目录` 重建。

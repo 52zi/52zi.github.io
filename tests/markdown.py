@@ -90,6 +90,41 @@ $\includegraphics{https://example.org/y}$''')
     assert page.input_value('#source').count('$&')==2
     assert page.is_disabled('#allMD')
     assert page.evaluate('Array.from(document.querySelectorAll(".mdTools img")).every(i=>i.naturalWidth>0)')
+    # 普通版独立入口，下载后离线重开，检查同名标题和公式原文。
+    page.set_viewport_size({'width':1280,'height':800})
+    page.goto((root/'editor.html').as_uri())
+    page.fill('.finder input','普通')
+    page.click('[data-tool=markdown-editor]')
+    page.wait_for_url('**/markdown-editor.html*')
+    assert page.evaluate("!window.katex && !performance.getEntriesByType('resource').some(r=>r.name.includes('/katex/'))")
+    assert not page.locator('#inline,#display').count()
+    if os.getenv('LEARN_SHOTS'):
+        page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'plain.png')
+    page.set_viewport_size({'width':320,'height':800})
+    for lang in ['en','zh-TW','fr','es','ja','ko','vi','zh-CN']:
+        page.select_option('#language',lang)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), lang
+    if os.getenv('LEARN_SHOTS'):
+        page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'plain-mobile.png',full_page=True)
+    page.set_viewport_size({'width':1280,'height':800})
+    page.fill('#source','Long paragraph\n\n'*120)
+    page.eval_on_selector('#source','e=>e.scrollTop=e.scrollHeight')
+    page.wait_for_function('()=>{const e=paper.parentElement;return e.scrollTop>0 && e.scrollTop+e.clientHeight>=e.scrollHeight-1}')
+    text = '# Notes\n\n## Entry\n\n$x^2$\n\n<!-- pagebreak -->\n\n## Entry\n\n<script>alert(1)</script>'
+    page.fill('#source',text)
+    page.check('#tocMD')
+    assert page.input_value('#source')==text and '$x^2$' in page.inner_text('#paper')
+    assert page.locator('.contentsMD a').count()==3
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as pdf:
+        assert len(pdf)==2 and '$x^2$' in pdf[0].get_text()
+    with page.expect_download() as download:
+        page.click('#exportHTML')
+    output = download.value.path().read_text('utf8')
+    page.goto('about:blank')
+    page.set_content(output)
+    assert not page.locator('script,textarea,button').count()
+    assert page.locator('.contentsMD a').last.get_attribute('href')=='#section-3'
+    assert page.inner_text('#section-3')=='Entry'
     assert not errors, errors
     browser.close()
     print('Markdown offline, eight languages and two-page A4 PDF passed')

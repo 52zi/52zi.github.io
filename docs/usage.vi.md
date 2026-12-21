@@ -60,6 +60,8 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 
 ## In công thức Markdown
 
+[Trình Markdown thông thường](https://moge.i-dz.com/markdown-editor.html) không xử lý công thức và có thể xuất tệp HTML độc lập kèm mục lục.
+
 Dán hoặc nhập văn bản UTF-8 vào [trình soạn thảo](https://moge.i-dz.com/markdown.html). Dùng `$x^2$` trong dòng hoặc `$$…$$` cho công thức riêng. Chèn ngắt trang rồi in hoặc lưu PDF. Lưu bản gốc dưới dạng `.md`.
 
 ## In hoặc lưu PDF

@@ -60,6 +60,8 @@
 
 ## Markdown 수식 인쇄
 
+[일반 Markdown 편집기](https://moge.i-dz.com/markdown-editor.html)는 수식을 변환하지 않고 목차가 있는 독립 HTML 파일을 내보냅니다.
+
 [편집기](https://moge.i-dz.com/markdown.html)에 UTF-8 텍스트를 붙여넣거나 가져오세요. 본문 안에서는 `$x^2$`, 별도 줄에서는 `$$…$$`를 사용하세요. 쪽을 나눈 뒤 인쇄하거나 PDF로 저장하세요. 원본은 `.md`로 저장하세요.
 
 ## 인쇄 및 PDF 저장

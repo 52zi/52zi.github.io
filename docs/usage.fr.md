@@ -60,6 +60,8 @@ Vous pouvez passer d’une présentation à l’autre sans perdre vos correction
 
 ## Formules Markdown
 
+L’[éditeur Markdown standard](https://moge.i-dz.com/markdown-editor.html) permet d’exporter un fichier HTML autonome avec sommaire, sans interpréter les formules.
+
 Collez ou importez du texte UTF-8 dans [l’éditeur Markdown](https://moge.i-dz.com/markdown.html). Utilisez `$x^2$` dans le texte ou `$$…$$` sur une ligne séparée. Ajoutez des sauts de page et imprimez en PDF. Enregistrez la source en `.md`.
 
 ## Imprimer ou enregistrer au format PDF

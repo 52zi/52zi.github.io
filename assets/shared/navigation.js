@@ -16,9 +16,10 @@ const ToolNav = (() => {
     ['诗文与书法','诗',[
       ['poems','古诗注音与默写'],['#poem','古诗竖排'],['#essay','作文纸'],['#brush','书法字帖','米字格 描红']]],
     ['课堂与计划','课',[
+      ['markdown-editor','Markdown 编辑器','普通 文档 笔记 写作 HTML md'],
       ['#schedule','班级课程表','课表'],['#plan','学习计划表'],['#check','每日打卡表'],['excel','Excel 批量导入','表格 名单 CSV XLSX']]]
   ];
-  const standalone = {initials:'pinyin',math:'math',pen:'pen',blank:'blank',excel:'excel',markdown:'markdown'};
+  const standalone = {initials:'pinyin',math:'math',pen:'pen',blank:'blank',excel:'excel',markdown:'markdown','markdown-editor':'markdown-editor'};
   const workshop = document.getElementById('work');
   const tools = groups.flatMap(g=>g[2]);
   function href(id) {
@@ -117,7 +118,7 @@ const ToolNav = (() => {
     const a = event.target.closest('a');
     if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     close();
-    if (a.dataset.tool && a.dataset.tool !== 'markdown' && ToolNav.openEditor && !a.dataset.tool.startsWith('#')) {
+    if (a.dataset.tool && !a.dataset.tool.startsWith('markdown') && ToolNav.openEditor && !a.dataset.tool.startsWith('#')) {
       event.preventDefault();
       ToolNav.openEditor(a.dataset.tool);
     }
