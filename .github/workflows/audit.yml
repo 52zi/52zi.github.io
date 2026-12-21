@@ -37,10 +37,19 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r tools/requirements.txt
       - run: python -m playwright install chromium --only-shell
-      - run: python tests/analytics.py
-      - run: python tests/drafts.py
-      - run: python tests/navigation.py
-      - run: python tests/lessons.py
-      - run: python tests/learn.py
-      - run: python tests/strokes.py
-      - run: python tests/smoke.py
+      - name: Chromium regression suites
+        shell: python
+        run: |
+          import re, subprocess, sys
+          failed = []
+          for suite in ('analytics', 'drafts', 'navigation', 'lessons', 'learn', 'strokes', 'smoke'):
+              path = f'tests/{suite}.py'
+              result = subprocess.run([sys.executable, path], stderr=subprocess.PIPE, text=True)
+              if result.returncode:
+                  failed.append(suite)
+                  print(result.stderr, file=sys.stderr)
+                  lines = re.findall(rf'[/\\]{suite}\.py", line (\d+)', result.stderr)
+                  kinds = re.findall(r'^(\w*Error)\b', result.stderr, re.M)
+                  print(f'::error file={path},line={lines[-1] if lines else 1}::{suite}: {kinds[-1] if kinds else "failed"}', flush=True)
+          if failed:
+              sys.exit('Failed: ' + ', '.join(failed))
