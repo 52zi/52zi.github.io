@@ -11,13 +11,13 @@
   <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
   <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
   <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/markdown/print.css">
-  <script defer src="assets/i18n/markdown-messages.js"></script>
+  <link rel="stylesheet" href="assets/markdown/print.css?v=tools2">
+  <script defer src="assets/i18n/markdown-messages.js?v=tools2"></script>
   <script defer src="assets/shared/interface.js?v=md1"></script>
   <script defer src="assets/shared/navigation.js?v=md1"></script>
   <script defer src="vendor/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
   <script defer src="vendor/katex/dist/katex.min.js"></script>
-  <script defer src="assets/markdown/print.js"></script>
+  <script defer src="assets/markdown/print.js?v=tools2"></script>
 </head>
 <body>
   <header><div class="wrap top">
@@ -37,6 +37,20 @@
     </div>
     <section class="sourcePane">
       <div class="bar"><label for="source">Markdown</label><button id="inline" title="行内公式" aria-label="行内公式">$x²$</button><button id="display" title="独立公式" aria-label="独立公式">$$ ∑ $$</button><button id="pageBreak">插入分页</button></div>
+      <div id="formatsMD" class="mdTools">
+        <button data-icon="heading-1" title="一级标题"></button><button data-icon="heading-2" title="二级标题"></button>
+        <button data-icon="bold" title="加粗"></button><button data-icon="italic" title="斜体"></button><button data-icon="strikethrough" title="删除线"></button>
+        <button data-icon="list" title="无序列表"></button><button data-icon="list-ordered" title="有序列表"></button><button data-icon="quote" title="引用"></button>
+        <button data-icon="code" title="行内代码"></button><button data-icon="square-code" title="代码块"></button><button data-icon="link" title="链接"></button><button data-icon="table" title="表格"></button>
+        <button id="findMD" data-icon="search" title="查找与替换" aria-expanded="false" aria-controls="searchMD"></button>
+      </div>
+      <div id="searchMD" hidden>
+        <div class="mdTools"><input id="queryMD" placeholder="查找原文" aria-label="查找原文" autocomplete="off"><span id="matchesMD" role="status"></span>
+          <button id="prevMD" data-icon="chevron-up" title="上一处"></button><button id="nextMD" data-icon="chevron-down" title="下一处"></button><button id="closeMD" data-icon="x" title="关闭"></button></div>
+        <div id="matchContext" translate="no"></div>
+        <div class="mdTools"><input id="changeMD" placeholder="替换为" aria-label="替换为" autocomplete="off">
+          <button id="oneMD" data-icon="replace" title="替换当前">替换当前</button><button id="allMD" data-icon="replace-all" title="全部替换">全部替换</button></div>
+      </div>
       <textarea id="source" autocomplete="off" spellcheck="false" translate="no"># 一元二次方程
 
 姓名：____________　　日期：____________
@@ -62,7 +76,7 @@ $$
       <div id="notice" role="status"></div>
     </section>
     <section class="proof">
-      <div class="bar"><strong>打印预览</strong><span>A4 · 210 × 297 mm</span></div>
+      <div class="bar"><strong>打印预览</strong><select id="outlineMD" aria-label="文档大纲"></select><span>A4 · 210 × 297 mm</span></div>
       <div class="deskView"><article id="paper" translate="no"></article></div>
     </section>
   </main>

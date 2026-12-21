@@ -81,11 +81,100 @@
       if (width > available && available > 0) math.style.zoom = (available-1)/width;
     }
   }
+  const outline = $('outlineMD'), search = $('searchMD'), query = $('queryMD');
+  function sections() {
+    const headings = paper.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    outline.replaceChildren(new Option(t('文档大纲'),''));
+    headings.forEach((h,i) => {
+      const copy = h.cloneNode(true);
+      copy.querySelectorAll('.katex').forEach(el=>el.replaceWith(el.querySelector('annotation')?.textContent || ''));
+      outline.add(new Option('\u2003'.repeat(Number(h.tagName[1])-1)+copy.textContent,String(i)));
+    });
+    outline.disabled = !headings.length;
+  }
+  outline.onchange = () => {
+    if (outline.value === '') return;
+    paper.querySelectorAll('h1,h2,h3,h4,h5,h6')[outline.value].scrollIntoView({block:'start'});
+    outline.value = '';
+  };
+
+  // 在源码里按字面量定位，保留反斜线、美元符号以及代码块中的匹配。
+  let hits = [], current = 0;
+  function locate(index,show=true) {
+    current = hits.length ? (index+hits.length)%hits.length : 0;
+    $('matchesMD').textContent = `${hits.length ? current+1 : 0}/${hits.length}`;
+    for (const id of ['prevMD','nextMD','oneMD','allMD']) $(id).disabled = !hits.length;
+    const context = $('matchContext');
+    context.replaceChildren();
+    if (!hits.length) return;
+    const start = hits[current];
+    const end = start+query.value.length;
+    const mark = document.createElement('mark');
+    mark.textContent = query.value;
+    context.append(source.value.slice(Math.max(0,start-12),start).split('\n').pop(),mark,
+      source.value.slice(end,end+24).split('\n')[0]);
+    context.scrollLeft = 0;
+    if (!show) return;
+    source.setSelectionRange(start,end);
+    // 搜索框保留焦点，滚动到匹配所在行（含自动折行）。
+    const mirror = source.cloneNode(false);
+    mirror.removeAttribute('id');
+    const style = getComputedStyle(source);
+    mirror.style.cssText = `position:fixed;visibility:hidden;top:0;left:0;width:${source.clientWidth}px;height:0;min-height:0;overflow:hidden`;
+    Object.assign(mirror.style,{font:style.font,lineHeight:style.lineHeight,padding:style.padding,boxSizing:'border-box'});
+    mirror.value = source.value.slice(0,start);
+    source.after(mirror);
+    source.scrollTop = mirror.scrollHeight-source.clientHeight/2;
+    mirror.remove();
+  }
+  function scan(show=false,from=0) {
+    hits = [];
+    const text = source.value, needle = query.value;
+    if (needle) for (let i=text.indexOf(needle); i>=0; i=text.indexOf(needle,i+needle.length)) hits.push(i);
+    locate(Math.max(0,hits.findIndex(i=>i>=from)),show);
+  }
+  function toggleFind(open) {
+    search.hidden = !open;
+    $('findMD').setAttribute('aria-expanded',String(open));
+    if (!open) return source.focus();
+    const selected = source.value.slice(source.selectionStart,source.selectionEnd);
+    if (selected && !selected.includes('\n')) query.value = selected;
+    query.focus();
+    query.select();
+    scan(true,source.selectionStart);
+  }
+  $('findMD').onclick = () => toggleFind(search.hidden);
+  $('closeMD').onclick = () => toggleFind(false);
+  query.oninput = () => scan(true);
+  $('prevMD').onclick = () => {source.focus(); locate(current-1);};
+  $('nextMD').onclick = () => {source.focus(); locate(current+1);};
+  $('oneMD').onclick = () => {
+    const start = hits[current], value = $('changeMD').value;
+    source.setRangeText(value,start,start+query.value.length,'end');
+    render();
+    scan(true,start+value.length);
+  };
+  $('allMD').onclick = () => {
+    if (!confirm(t('确认替换 {n} 处？',{n:hits.length}))) return;
+    source.value = source.value.split(query.value).join($('changeMD').value);
+    render();
+    scan(true);
+  };
+  document.querySelector('.sourcePane').addEventListener('keydown',e=>{
+    if (e.isComposing) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='f') {
+      e.preventDefault();
+      toggleFind(true);
+    } else if (e.key==='Escape' && !search.hidden) toggleFind(false);
+    else if (e.key==='Enter' && e.target===query) locate(current+(e.shiftKey ? -1 : 1));
+  });
   function render() {
     paper.innerHTML = md.render(source.value);
     paper.style.fontSize = $('size').value;
     $('printDoc').disabled = !source.value.trim();
     document.fonts.ready.then(fit);
+    sections();
+    if (!search.hidden) scan(false,source.selectionStart);
     status();
   }
   function insert(before,example,after) {
@@ -95,6 +184,34 @@
     source.focus();
     source.setSelectionRange(a+before.length,a+before.length+text.length);
     render();
+  }
+  const wraps = {bold:'**',italic:'*',strikethrough:'~~',code:'`'};
+  const prefixes = {'heading-1':'# ','heading-2':'## ',list:'- ','list-ordered':'1. ',quote:'> '};
+  for (const btn of document.querySelectorAll('.mdTools button')) {
+    const icon = btn.dataset.icon;
+    const img = document.createElement('img');
+    img.src = `vendor/lucide/icons/${icon}.svg`;
+    img.alt = '';
+    btn.prepend(img);
+    if (btn.id) continue;
+    btn.onclick = () => {
+      if (wraps[icon]) return insert(wraps[icon],'…',wraps[icon]);
+      if (icon==='link') return insert('[','…','](https://example.com)');
+      if (icon==='square-code') return insert('\n\n```\n','…','\n```\n\n');
+      if (icon==='table') return insert('\n\n| ','A',' | B |\n| --- | --- |\n| 1 | 2 |\n\n');
+      // 对整行应用块格式，末尾换行不生成多余的列表项。
+      const a = source.selectionStart, b = source.selectionEnd, text = source.value;
+      const start = text.slice(0,a).lastIndexOf('\n')+1;
+      const end = b>a && text[b-1]==='\n' ? b-1 : text.indexOf('\n',b);
+      const stop = end<0 ? text.length : end;
+      const lines = text.slice(start,stop).split('\n').map((line,i)=>{
+        const prefix = icon==='list-ordered' ? `${i+1}. ` : prefixes[icon];
+        return prefix+line.replace(/^(?:#{1,6}|[-+*>]|\d+\.)\s+/,'');
+      });
+      source.setRangeText(lines.join('\n'),start,stop,'select');
+      source.focus();
+      render();
+    };
   }
   $('inline').onclick = () => insert('$','x^2','$');
   $('display').onclick = () => insert('\n\n$$\n','\\sum_{i=1}^{n} i','\n$$\n\n');
@@ -126,7 +243,13 @@
   window.addEventListener('beforeprint',fit);
   window.addEventListener('afterprint',()=>requestAnimationFrame(fit));
   source.oninput = $('size').onchange = render;
-  document.addEventListener('moge-language',status);
+  function translateTools() {
+    document.querySelectorAll('.mdTools button').forEach(btn=>btn.setAttribute('aria-label',btn.title));
+    sections();
+    status();
+  }
+  document.addEventListener('moge-language',translateTools);
+  translateTools();
   ToolNav.current = () => 'markdown';
   render();
 })();

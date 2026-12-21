@@ -65,6 +65,31 @@ $\includegraphics{https://example.org/y}$''')
     assert not page.locator('#paper img').count()
     page.fill('#source', '$$'+'x+'*90+'y$$')
     page.wait_for_function('paper.scrollWidth<=paper.clientWidth+1')
+    # 按实际标题跳转，代码中的伪标题不入大纲。
+    page.fill('#source', '# A\n\n```\n# ignored\n```\n\n## B\n\n甲\n乙')
+    assert page.locator('#outlineMD option').count()==3
+    page.select_option('#outlineMD','1')
+    page.eval_on_selector('#source','e=>e.setSelectionRange(e.value.length-3,e.value.length)')
+    page.click('[data-icon=list-ordered]')
+    assert page.input_value('#source').endswith('1. 甲\n2. 乙')
+    page.fill('#source',r'$\frac12$ and $\frac34$ and $\frac56$')
+    page.press('#source','Control+f')
+    page.fill('#queryMD',r'\frac')
+    page.press('#queryMD','Enter')
+    assert page.inner_text('#matchesMD')=='2/3'
+    assert page.inner_text('#matchContext mark')==r'\frac' and '34' in page.inner_text('#matchContext')
+    page.fill('#changeMD',r'\dfrac')
+    page.click('#oneMD')
+    assert page.input_value('#source')==r'$\frac12$ and $\dfrac34$ and $\frac56$'
+    page.fill('#changeMD','$&')
+    page.once('dialog',lambda d:d.dismiss())
+    page.click('#allMD')
+    assert '$&' not in page.input_value('#source')
+    page.once('dialog',lambda d:d.accept())
+    page.click('#allMD')
+    assert page.input_value('#source').count('$&')==2
+    assert page.is_disabled('#allMD')
+    assert page.evaluate('Array.from(document.querySelectorAll(".mdTools img")).every(i=>i.naturalWidth>0)')
     assert not errors, errors
     browser.close()
     print('Markdown offline, eight languages and two-page A4 PDF passed')

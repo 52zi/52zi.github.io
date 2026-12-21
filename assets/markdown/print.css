@@ -17,6 +17,20 @@ main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-
 #source{flex:1;resize:none;border:0;padding:20px;width:100%;font:15px/1.85 Consolas,monospace;color:var(--ink);background:var(--panel);tab-size:4}
 #source:focus{outline:2px solid var(--green);outline-offset:-2px}
 #notice:not(:empty){color:var(--red,#b32c14);padding:8px 16px}
+.mdTools{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:5px 9px;border-bottom:1px solid var(--line)}
+.mdTools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:32px;min-height:34px;font-size:13px;padding:5px;background:transparent;border-color:transparent}
+.mdTools button:hover,.mdTools button[aria-expanded=true]{background:var(--paper);border-color:var(--line)}
+.mdTools img{width:17px;height:17px;opacity:.84}
+[data-theme=dark] .mdTools img{filter:invert(1)}
+#findMD{margin-left:auto}
+#searchMD{background:var(--paper)}
+#searchMD input{flex:1;min-width:65px;padding:6px;background:var(--control);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:inherit}
+#matchesMD{font:12px monospace;padding:0 4px}
+#matchContext:not(:empty){padding:4px 12px;white-space:pre;overflow:auto;font:14px/1.6 Consolas,monospace}
+#matchContext mark{background:#ffdb75;color:#182b24}
+#outlineMD{min-width:0;max-width:44%;text-overflow:ellipsis}
+#source{min-height:120px}
+#source::selection{color:#182b24;background:#ffdb75}
 .deskView{overflow:auto;background:#899e9829;padding:22px;flex:1}
 #paper{width:min(100%,210mm);min-height:297mm;padding:min(7%,16mm);margin:auto;background:white;color:#202622;box-shadow:0 2px 12px #183b3418;line-height:1.75;overflow-wrap:anywhere;color-scheme:light}
 #paper :is(h1,h2,h3,h4,h5,h6){letter-spacing:0;break-after:avoid;margin:1.25em 0 .5em}
@@ -42,7 +56,10 @@ main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-
   .commands h1{width:100%}
   main button,main select{padding:7px}
   .bar{padding:8px;gap:5px}
-  .sourcePane{height:38dvh;min-height:250px}
+  .sourcePane{height:auto;min-height:0}
+  #source{flex:none;height:30dvh}
+  .mdTools button{min-width:38px;min-height:38px}
+  .proof .bar span{display:none}
   .proof{height:auto;min-height:0;border-left:1px solid var(--line)}
   .deskView{padding:8px;flex:auto}
   #paper{padding:5%;min-height:0}
