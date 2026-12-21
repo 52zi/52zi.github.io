@@ -828,49 +828,10 @@
     switchTo(target || 'han',target ? key : 'words',format,remember);
   }
   ToolNav.openEditor = openTool;
-  // 同一页面的各练习共享纸张设置。不同工具页、不同浏览器会话独立保存。
-  const draftKey = 'moge.drafts.v1:' + location.pathname;
-  const keep = $('keepDrafts'), status = $('draftStatus');
-  let saveTimer, notice, lastSaved;
-  function draftNotice(message) {
-    notice = message;
-    status.hidden = !message;
-    status.textContent = message ? t(message) : '';
+  function snapshotDrafts() {
+    const entries = [...drafts].map(([key,{source,options,fixes}])=>[key,source,options,[...fixes]]);
+    return {entries,presets,pageSettings,paper:$('paperSize').value};
   }
-  function saveDrafts() {
-    clearTimeout(saveTimer);
-    if (!keep.checked) return;
-    try {
-      const entries = [...drafts].map(([key,{source,options,fixes}])=>[key,source,options,[...fixes]]);
-      const data = JSON.stringify({entries,presets,pageSettings,paper:$('paperSize').value});
-      sessionStorage.setItem(draftKey,data);
-      lastSaved = data;
-      draftNotice('已暂存到当前标签页');
-    } catch { draftNotice('草稿存储异常，请先导出'); }
-  }
-  function queueSave() {
-    if (!keep.checked) return;
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveDrafts,300);
-  }
-  keep.onchange = () => {
-    if (keep.checked) return saveDrafts();
-    clearTimeout(saveTimer);
-    try { sessionStorage.removeItem(draftKey); draftNotice(''); }
-    catch { keep.checked = true; draftNotice('草稿存储异常，请先导出'); }
-  };
-  window.addEventListener('pagehide',saveDrafts);
-  // 从后退缓存返回时，不能用旧页面覆盖后来保存的内容或重新创建已删除的副本。
-  window.addEventListener('pageshow',e=>{
-    if (!e.persisted || !keep.checked) return;
-    try {
-      if (sessionStorage.getItem(draftKey) === lastSaved) return;
-      keep.checked = false;
-      clearTimeout(saveTimer);
-      draftNotice('');
-    } catch { draftNotice('草稿存储异常，请先导出'); }
-  });
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden) saveDrafts(); });
   // 只接受编辑器可生成的字段；校音按原文位置恢复，口算题与答案一起校验。
   function validProblem(item) {
     if (!Array.isArray(item) || item.length !== 4) return false;
@@ -879,62 +840,52 @@
       ({'+':a+b,'−':a-b,'×':a*b,'÷':a/b})[op] === result;
   }
   const validPreset = (k,i) => Number.isInteger(i) && !!Practice.choices(k)[i];
-  function restoreDrafts() {
-    keep.checked = false;
-    let raw;
-    try { raw = sessionStorage.getItem(draftKey); } catch { return; }
-    if (!raw) return;
-    try {
-      const saved = JSON.parse(raw), settings = saved.pageSettings;
-      const restored = new Map();
-      for (const [key,source,options,pairs] of saved.entries) {
-        const {mode,variant,preset} = options;
-        if (!Object.hasOwn(modes,mode) || !Object.hasOwn(modes[mode],variant) ||
-            (Object.hasOwn(presets,variant) ? !validPreset(variant,preset) : preset !== undefined) ||
-            key !== variant+':'+(preset ?? '') || typeof source !== 'string' || source.length > sourceLimit(variant) ||
-            !['reading','pinyin','grid','copy'].includes(options.format) || !['mi','box','tian'].includes(options.grid) ||
-            !Object.values(colors).includes(options.color) || typeof options.title !== 'string' ||
-            (options.customTitle && options.title.length > $('title').maxLength) ||
-            !Array.isArray(pairs) || pairs.some(([id,py])=>!Number.isInteger(id) || id<0 || id>=source.length ||
-              typeof py !== 'string' || !Layout.checkedSyllable(py)) ||
-            (variant === 'math' && (!Array.isArray(options.problems) || options.problems.length !== options.mathCount ||
-              !options.problems.every(validProblem)))) throw Error();
-        // 兼容开关上线前暂存的草稿。
-        if (options.fillPage === undefined) options.fillPage = false;
-        if (options.combined === undefined) options.combined = false;
-        for (const el of fields) {
-          const value = options[el.id];
-          if (el.type === 'checkbox' && typeof value !== 'boolean') throw Error();
-          if (el.type === 'color' && !/^#[0-9a-f]{6}$/i.test(value)) throw Error();
-          if (el.type === 'range' && !(el.id === 'copyCols' && value === 0)) {
-            const steps = (value - el.min)/(+el.step || 1);
-            if (!Number.isFinite(value) || value < +el.min || value > +el.max ||
-                Math.abs(steps-Math.round(steps)) > 1e-8) throw Error();
-          }
-          if (el.tagName === 'SELECT' && ![...el.options].some(item=>item.value === value)) throw Error();
+  function restoreDrafts(saved) {
+    const settings = saved.pageSettings;
+    const restored = new Map();
+    for (const [key,source,options,pairs] of saved.entries) {
+      const {mode,variant,preset} = options;
+      if (!Object.hasOwn(modes,mode) || !Object.hasOwn(modes[mode],variant) ||
+          (Object.hasOwn(presets,variant) ? !validPreset(variant,preset) : preset !== undefined) ||
+          key !== variant+':'+(preset ?? '') || typeof source !== 'string' || source.length > sourceLimit(variant) ||
+          !['reading','pinyin','grid','copy'].includes(options.format) || !['mi','box','tian'].includes(options.grid) ||
+          !Object.values(colors).includes(options.color) || typeof options.title !== 'string' ||
+          (options.customTitle && options.title.length > $('title').maxLength) ||
+          !Array.isArray(pairs) || pairs.some(([id,py])=>!Number.isInteger(id) || id<0 || id>=source.length ||
+            typeof py !== 'string' || !Layout.checkedSyllable(py)) ||
+          (variant === 'math' && (!Array.isArray(options.problems) || options.problems.length !== options.mathCount ||
+            !options.problems.every(validProblem)))) throw Error();
+      // 兼容开关上线前暂存的草稿。
+      if (options.fillPage === undefined) options.fillPage = false;
+      if (options.combined === undefined) options.combined = false;
+      for (const el of fields) {
+        const value = options[el.id];
+        if (el.type === 'checkbox' && typeof value !== 'boolean') throw Error();
+        if (el.type === 'color' && !/^#[0-9a-f]{6}$/i.test(value)) throw Error();
+        if (el.type === 'range' && !(el.id === 'copyCols' && value === 0)) {
+          const steps = (value - el.min)/(+el.step || 1);
+          if (!Number.isFinite(value) || value < +el.min || value > +el.max ||
+              Math.abs(steps-Math.round(steps)) > 1e-8) throw Error();
         }
-        restored.set(key,{source,options,fixes:new Map(pairs)});
+        if (el.tagName === 'SELECT' && ![...el.options].some(item=>item.value === value)) throw Error();
       }
-      if (!Object.hasOwn(paperSizes,saved.paper) || !['portrait','landscape'].includes(settings.paper.orientation) ||
-          marginSliders.some(el=>!Number.isFinite(settings[el.id]) || settings[el.id]<0 || settings[el.id]>30) ||
-          pageChecks.some(el=>typeof settings[el.id] !== 'boolean') ||
-          Object.keys(presets).some(k=>!validPreset(k,saved.presets[k]))) throw Error();
-      for (const [key,value] of restored) drafts.set(key,value);
-      for (const k of Object.keys(presets)) presets[k] = saved.presets[k];
-      for (const el of marginSliders) pageSettings[el.id] = settings[el.id];
-      for (const el of pageChecks) el.checked = settings[el.id];
-      $('paperSize').value = saved.paper;
-      setPaper(settings.paper.orientation);
-      marginSummary();
-      lastSaved = raw;
-      keep.checked = true;
-      draftNotice('已暂存到当前标签页');
-    } catch { draftNotice('草稿存储异常，请先导出'); }
+      restored.set(key,{source,options,fixes:new Map(pairs)});
+    }
+    if (!Object.hasOwn(paperSizes,saved.paper) || !['portrait','landscape'].includes(settings.paper.orientation) ||
+        marginSliders.some(el=>!Number.isFinite(settings[el.id]) || settings[el.id]<0 || settings[el.id]>30) ||
+        pageChecks.some(el=>typeof settings[el.id] !== 'boolean') ||
+        Object.keys(presets).some(k=>!validPreset(k,saved.presets[k]))) throw Error();
+    for (const [key,value] of restored) drafts.set(key,value);
+    for (const k of Object.keys(presets)) presets[k] = saved.presets[k];
+    for (const el of marginSliders) pageSettings[el.id] = settings[el.id];
+    for (const el of pageChecks) el.checked = settings[el.id];
+    $('paperSize').value = saved.paper;
+    setPaper(settings.paper.orientation);
+    marginSummary();
   }
-  restoreDrafts();
-  document.addEventListener('moge-language',()=>draftNotice(notice));
+  const queueSave = bindDraftStorage($('keepDrafts'),$('draftStatus'),snapshotDrafts,restoreDrafts);
   const requested = new URLSearchParams(location.hash.slice(1)).get('type') || new URLSearchParams(location.search).get('type') || $('toolIntro')?.dataset.start;
-  openTool(requested === 'excel' ? 'words' : requested,false,keep.checked ? history.state?.format : undefined);
+  openTool(requested === 'excel' ? 'words' : requested,false,$('keepDrafts').checked ? history.state?.format : undefined);
   history.replaceState(toolState(),'');
   window.addEventListener('popstate',e => { if (e.state?.tool) openTool(e.state.tool,false,e.state.format); });
   if (new URLSearchParams(location.search).get('import') === '1' && mode !== 'tools') $('importBtn').click();

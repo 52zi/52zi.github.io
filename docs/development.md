@@ -14,6 +14,8 @@
 
 ## 一次编辑如何到达打印页
 
+草稿：`assets/editor/drafts.js` 必须先于 `app.js` 加载。`bindDraftStorage` 负责按页面路径保存、关闭清理、恢复和提示。`app.js` 的 `snapshotDrafts` 提供待保存数据，`restoreDrafts` 校验后恢复。添加选项时考虑旧草稿缺少字段的情况，运行 `python tests/drafts.py` 检查兼容性。
+
 ```text
 原文修改 edit() ──────────────┐
 设置变化 sync() ──────────────┼─→ update() → Layout.paginate() → model
