@@ -43,11 +43,23 @@ with sync_playwright() as pw:
         assert p.input_value('#source') == '春天'+kind
         p.select_option('#preset', index=0)
         assert not p.input_value('#source')
+    # 滚动模式只挂载视口附近的 SVG，逐页读取才能比较完整的题目和答案。
+    def math_pages():
+        p.select_option('#viewMode', 'paged')
+        pages = []
+        while True:
+            text = p.locator(f'#sheet [data-page="{len(pages)}"] > svg').text_content()
+            assert text
+            pages.append(text)
+            if p.is_disabled('#next'):
+                return pages
+            p.click('#next')
+
     p.goto(url+'?type=math')
     p.click('#shuffle')
-    questions = p.inner_text('#sheet')
+    questions = math_pages()
     p.reload()
-    assert questions and questions == p.inner_text('#sheet')
+    assert p.is_checked('#keepDrafts') and questions == math_pages()
     p.goto(url+'?type=copy')
     assert p.input_value('#source') == '银行', (p.input_value('#source')[:20], p.text_content('#draftStatus'), errors)
     assert p.evaluate("new URL(location).searchParams.get('type')==='copy' && !decodeURI(location.href).includes('银行')"), p.url
