@@ -11,13 +11,16 @@
   <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
   <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
   <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/markdown/print.css?v=split1">
-  <script defer src="assets/i18n/markdown-messages.js?v=split1"></script>
+  <link rel="stylesheet" href="assets/markdown/print.css?v=paper2">
+  <script defer src="assets/i18n/markdown-messages.js?v=paper2"></script>
+  <script defer src="assets/markdown/controls.js?v=paper2"></script>
   <script defer src="assets/shared/interface.js?v=split1"></script>
   <script defer src="assets/shared/navigation.js?v=split1"></script>
   <script defer src="vendor/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
   <script defer src="vendor/katex/dist/katex.min.js"></script>
-  <script defer src="assets/markdown/print.js?v=split1"></script>
+  <script defer src="vendor/md-extra/plugins.js"></script>
+  <script defer src="assets/markdown/extensions.js?v=paper2"></script>
+  <script defer src="assets/markdown/print.js?v=paper2"></script>
 </head>
 <body>
   <header><div class="wrap top">
@@ -76,7 +79,9 @@ $$
       <div id="notice" role="status"></div>
     </section>
     <section class="proof">
-      <div class="bar"><strong>打印预览</strong><select id="outlineMD" aria-label="文档大纲"></select><span>A4 · 210 × 297 mm</span></div>
+      <div class="bar"><strong>打印预览</strong><select id="outlineMD" aria-label="文档大纲"></select>
+        <label><input type="checkbox" id="tocMD">生成目录</label><label class="scrollChoice"><input type="checkbox" id="syncMD" checked>同步滚动</label>
+      </div>
       <div class="deskView"><article id="paper" translate="no"></article></div>
     </section>
   </main>

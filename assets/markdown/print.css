@@ -1,4 +1,4 @@
-/* 屏幕上分栏滚动；打印时由浏览器按 A4 正文流分页。 */
+/* 屏幕上分栏滚动，打印时按选定纸张分页。 */
 body{background:var(--paper)}
 main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);width:min(96%,1500px);margin:auto}
 .commands,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -15,7 +15,23 @@ main button,main select{border:1px solid var(--line);border-radius:6px;backgroun
 main button:hover,main select:hover{border-color:var(--green)}
 main .btn{background:var(--button);padding:8px 16px}
 main button:disabled{opacity:.55;cursor:default}
-main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-height:420px;background:var(--panel);border:1px solid var(--line)}
+main>section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-height:420px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.sourcePane{overflow:auto}
+#layoutMD{display:flex;align-items:center;gap:6px}
+#layoutMD b,#dimensionsMD{font:600 13px Consolas,monospace;color:var(--green)}
+#layoutMD img{width:16px}
+[data-theme=dark] #layoutMD img{filter:invert(1)}
+#pageMD{margin:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0;width:min(440px,94vw);max-height:92dvh}
+#pageMD::backdrop{background:#132d2866}
+.gridMD{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;font-size:14px}
+.gridMD label:not([hidden]){display:flex;flex-direction:column;gap:4px;justify-content:end}
+.gridMD label:has([type=checkbox]){flex-direction:row;justify-content:start;align-items:center}
+.gridMD input[type=number]{min-width:0;width:100%;font:14px/1.5 system-ui;padding:8px 12px;background:var(--control);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+#pageMD .bar:last-child{border-top:1px solid var(--line);border-bottom:none}
+main input{accent-color:var(--green)}
+#extraMD{background:var(--paper);font-size:13px}
+#extraMD label{cursor:pointer;display:flex;align-items:center;gap:5px;padding:5px}
+#formatsMD button:disabled{opacity:.35}
 .proof{border-left:0}
 .bar{min-height:54px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}
 .bar>:first-child{margin-right:auto;font-weight:650}
@@ -35,11 +51,23 @@ main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-
 #matchesMD{font:12px monospace;padding:0 4px}
 #matchContext:not(:empty){padding:4px 12px;white-space:pre;overflow:auto;font:14px/1.6 Consolas,monospace}
 #matchContext mark{background:#ffdb75;color:#182b24}
-#outlineMD{min-width:0;max-width:44%;text-overflow:ellipsis}
+#outlineMD,#zoomMD{min-width:0;max-width:36%;text-overflow:ellipsis}
+#outlineMD{max-width:30%}
 #source{min-height:120px}
 #source::selection{color:#182b24;background:#ffdb75}
 .deskView{overflow:auto;background:#899e9829;padding:22px;flex:1}
-#paper{width:min(100%,210mm);min-height:297mm;padding:min(7%,16mm);margin:auto;background:white;color:#202622;box-shadow:0 2px 12px #183b3418;line-height:1.75;overflow-wrap:anywhere;color-scheme:light}
+#paper{width:var(--sheet-width);min-height:var(--sheet-height);padding:var(--sheet-margin);margin:auto;background:white;color:#202622;box-shadow:0 2px 12px #183b3418;line-height:1.75;overflow-wrap:anywhere;color-scheme:light}
+@media screen{#paper{zoom:var(--scale,1)}}
+#paper .footnotes{font-size:.88em}
+#paper .taskItem{list-style:none}
+#paper .taskItem input{margin-right:.5em;cursor:pointer}
+#paper .flowMD{display:block;width:100%;height:auto;max-height:70vh;stroke:none;fill:#202622;break-inside:avoid}
+#paper mark{background:#ffe49a;color:#202622}
+#paper pre{tab-size:4}
+#paper :is(.hljs-keyword,.hljs-selector-tag,.hljs-name){color:#803d82;font-weight:bold}
+#paper :is(.hljs-string,.hljs-attr,.hljs-title){color:#076451}
+#paper :is(.hljs-number,.hljs-literal){color:#a23f17}
+#paper .hljs-comment{color:#536877;font-style:italic}
 #paper :is(h1,h2,h3,h4,h5,h6){letter-spacing:0;break-after:avoid;margin:1.25em 0 .5em}
 #paper h1{font-size:1.85em;border-bottom:2px solid;padding-bottom:.3em}
 #paper h1 span{color:inherit;white-space:normal}
@@ -70,17 +98,20 @@ main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-
   .proof .bar span{display:none}
   .proof{height:auto;min-height:0;border-left:1px solid var(--line)}
   .deskView{padding:8px;flex:auto}
-  #paper{padding:5%;min-height:0}
+  #countMD{font-size:11px}
 }
 @media screen and (max-width:480px){
   header .top .btn.compact{display:none}
-  .commands #printDoc{width:100%;justify-content:center}
-  [data-editor=plain] .commands #printDoc{width:auto;flex:1 1 55%}
-  [data-editor=plain] .commands #size{flex:0 0 25%}
+  .proof .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof .bar label{order:1}
+  #outlineMD,#zoomMD{order:2;max-width:100%;width:100%}
+  .commands #printDoc{flex:auto;justify-content:center;padding:8px}
+  #layoutMD{max-width:100%;flex-wrap:wrap;justify-content:center}
+  .commands{gap:6px;padding:10px 0}
+  .commands button{font-size:13px}
 }
-@page{size:A4;margin:16mm}
 @media print{
-  header,.commands,.sourcePane,#types,.proof>.bar{display:none!important}
+  header,.commands,.sourcePane,#types,.proof>.bar,#pageMD{display:none!important}
   body,main,.proof,.deskView,#paper{display:block;height:auto;min-height:0;width:100%;padding:0;margin:0;border:none;overflow:visible;box-shadow:none;background:white}
   .cut{margin:0;border:none;break-before:page}
 }

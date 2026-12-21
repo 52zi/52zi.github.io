@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const source = $('source'), paper = $('paper');
-  const md = markdownit({html:false});
+  const md = markdownit({html:false,linkify:true});
   const escape = md.utils.escapeHtml;
   md.renderer.rules.image = (tokens,i) => escape(tokens[i].content);
   const plain = document.body.dataset.editor === 'plain';
@@ -75,11 +75,11 @@
   function status() {
     $('notice').textContent = paper.querySelector('.invalid') ? t('有公式无法排版，已标红') : '';
   }
-  // 按 A4 可打印宽度缩放超长公式，窄屏仍可横向查看。
+  // 公式与容器均使用未缩放的布局尺寸，避免窄屏缩放两次。
   function fit() {
     for (const math of paper.querySelectorAll('.katex')) {
       math.style.zoom = 1;
-      const width = math.getBoundingClientRect().width;
+      const width = math.offsetWidth;
       const box = math.closest('td,th,li,blockquote') || paper;
       const css = getComputedStyle(box);
       const available = box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
@@ -96,7 +96,7 @@
   // 目录只操作渲染结果，按标题顺序编号以区分同名章节。
   function updateDocument(headings) {
     $('countMD').textContent = t('{n} 字符',{n:Array.from(source.value).length});
-    $('exportHTML').disabled = !source.value.trim();
+    if (plain) $('exportHTML').disabled = !source.value.trim();
     $('tocMD').disabled = !headings.length;
     paper.querySelector('.contentsMD')?.remove();
     if (!$('tocMD').checked || !headings.length) return;
@@ -106,20 +106,23 @@
       heading.id = `section-${i+1}`;
       const link = document.createElement('a');
       link.href = '#'+heading.id;
-      link.textContent = heading.textContent;
+      link.textContent = headingText(heading);
       link.style.paddingInlineStart = `${Number(heading.tagName[1])-1}em`;
       toc.append(link);
     });
     paper.prepend(toc);
   }
+  function headingText(h) {
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.katex').forEach(el=>el.replaceWith(el.querySelector('annotation')?.textContent || ''));
+    return copy.textContent;
+  }
   function sections() {
     const headings = paper.querySelectorAll('h1,h2,h3,h4,h5,h6');
-    if (plain) updateDocument(headings);
+    updateDocument(headings);
     outline.replaceChildren(new Option(t('文档大纲'),''));
     headings.forEach((h,i) => {
-      const copy = h.cloneNode(true);
-      copy.querySelectorAll('.katex').forEach(el=>el.replaceWith(el.querySelector('annotation')?.textContent || ''));
-      outline.add(new Option('\u2003'.repeat(Number(h.tagName[1])-1)+copy.textContent,String(i)));
+      outline.add(new Option('\u2003'.repeat(Number(h.tagName[1])-1)+headingText(h),String(i)));
     });
     outline.disabled = !headings.length;
   }
@@ -200,13 +203,16 @@
     else if (e.key==='Enter' && e.target===query) locate(current+(e.shiftKey ? -1 : 1));
   });
   function render() {
+    md.options.breaks=$('breaksMD').checked;
     paper.innerHTML = md.render(source.value);
     paper.style.fontSize = $('size').value;
+    mdLayout.scale();
     $('printDoc').disabled = !source.value.trim();
     if (!plain) document.fonts.ready.then(fit);
     sections();
     if (!search.hidden) scan(false,source.selectionStart);
     status();
+    remember();
   }
   function insert(before,example,after) {
     const {selectionStart:a,selectionEnd:b} = source;
@@ -216,15 +222,24 @@
     source.setSelectionRange(a+before.length,a+before.length+text.length);
     render();
   }
-  const wraps = {bold:'**',italic:'*',strikethrough:'~~',code:'`'};
-  const prefixes = {'heading-1':'# ','heading-2':'## ',list:'- ','list-ordered':'1. ',quote:'> '};
+  // 插入独立块时保留选区原文，避免误把正文包进图表或分页标记。
+  function block(text) {
+    const end=source.selectionEnd;
+    source.setRangeText('\n\n'+text+'\n\n',end,end,'end');
+    source.focus(); render();
+  }
+  const wraps = {bold:'**',italic:'*',strikethrough:'~~',code:'`',highlighter:'==',underline:'++',superscript:'^',subscript:'~'};
+  const prefixes = {'heading-1':'# ','heading-2':'## ',list:'- ','list-ordered':'1. ',quote:'> ','list-checks':'- [ ] ',eraser:''};
   for (const btn of document.querySelectorAll('.mdTools button')) {
-    const icon = btn.dataset.icon;
-    const img = document.createElement('img');
-    img.src = `vendor/lucide/icons/${icon}.svg`;
-    img.alt = '';
-    btn.prepend(img);
-    if (btn.id) continue;
+    const icon = btn.dataset.icon || btn.textContent;
+    if (btn.dataset.icon) {
+      const img = document.createElement('img');
+      img.src = `vendor/lucide/icons/${icon}.svg`;
+      img.alt = '';
+      btn.prepend(img);
+    }
+    if (/^H[3-6]$/.test(icon)) prefixes[icon]='#'.repeat(+icon[1])+' ';
+    if (btn.id && !wraps[icon] && !Object.hasOwn(prefixes,icon) && !icon.startsWith('indent-')) continue;
     btn.onclick = () => {
       if (wraps[icon]) return insert(wraps[icon],'…',wraps[icon]);
       if (icon==='link') return insert('[','…','](https://example.com)');
@@ -237,7 +252,9 @@
       const stop = end<0 ? text.length : end;
       const lines = text.slice(start,stop).split('\n').map((line,i)=>{
         const prefix = icon==='list-ordered' ? `${i+1}. ` : prefixes[icon];
-        return prefix+line.replace(/^(?:#{1,6}|[-+*>]|\d+\.)\s+/,'');
+        if(icon==='indent-increase') return '    '+line;
+        if(icon==='indent-decrease') return line.replace(/^(?: {1,4}|\t)/,'');
+        return prefix+line.replace(/^(?:#{1,6}|[-+*>]|\d+\.)\s+(?:\[[ xX]\]\s+)?/,'');
       });
       source.setRangeText(lines.join('\n'),start,stop,'select');
       source.focus();
@@ -248,7 +265,7 @@
     $('inline').onclick = () => insert('$','x^2','$');
     $('display').onclick = () => insert('\n\n$$\n','\\sum_{i=1}^{n} i','\n$$\n\n');
   }
-  $('pageBreak').onclick = () => insert('\n\n<!-- pagebreak -->\n\n','','');
+  $('pageBreak').onclick = () => block('<!-- pagebreak -->');
   $('openFile').onclick = () => $('file').click();
   $('file').onchange = async e => {
     const file = e.target.files[0];
@@ -269,10 +286,10 @@
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   }
   $('save').onclick = () => download(source.value,'text/markdown','moge.md');
+  $('tocMD').onchange = render;
+  source.addEventListener('scroll',followSource);
+  $('syncMD').onchange = ()=>{followSource();remember();};
   if (plain) {
-    $('tocMD').onchange = sections;
-    source.addEventListener('scroll',followSource);
-    $('syncMD').onchange = followSource;
     $('exportHTML').onclick = () => {
       const title = escape(paper.querySelector('h1,h2,h3')?.textContent || 'Markdown');
       const html = `<!doctype html><html lang="${escape(document.documentElement.lang)}"><head>
@@ -284,8 +301,9 @@ pre{white-space:pre-wrap;background:#f4f6f5;padding:1em}table{border-collapse:co
 th,td{border:1px solid #939c99;padding:.35em .65em}tr{break-inside:avoid}
 blockquote,.contentsMD{border-left:3px solid #879891;padding-left:1em;margin:1em 0}
 .contentsMD a{display:block;color:#126851}.cut{break-before:page}
-@page{size:A4;margin:16mm}@media print{body{padding:0;max-width:none}}
-</style></head><body>${paper.outerHTML}</body></html>`;
+.flowMD{display:block;width:100%;max-height:70vh;break-inside:avoid}.taskItem{list-style:none}
+${mdLayout.css()}@media print{body{padding:0;max-width:none}}
+</style></head><body>${exportPaper(paper)}</body></html>`;
       download(html,'text/html','moge.html');
     };
   }
@@ -296,7 +314,8 @@ blockquote,.contentsMD{border-left:3px solid #879891;padding-left:1em;margin:1em
   window.addEventListener('resize',fit);
   window.addEventListener('beforeprint',fit);
   window.addEventListener('afterprint',()=>requestAnimationFrame(fit));
-  source.oninput = $('size').onchange = render;
+  const remember=extendMarkdown({md,source,paper,block,render,download});
+  source.oninput = $('size').onchange = $('breaksMD').onchange = render;
   function translateTools() {
     document.querySelectorAll('.mdTools button').forEach(btn=>btn.setAttribute('aria-label',btn.title));
     sections();

@@ -125,6 +125,83 @@ $\includegraphics{https://example.org/y}$''')
     assert not page.locator('script,textarea,button').count()
     assert page.locator('.contentsMD a').last.get_attribute('href')=='#section-3'
     assert page.inner_text('#section-3')=='Entry'
+    # 两个入口共用的排版设置，屏幕缩放不能改变印刷尺寸。
+    for name in ['markdown-editor.html','markdown.html']:
+        page.goto((root/name).as_uri())
+        assert not page.is_checked('#draftMD')
+        page.set_viewport_size({'width':320,'height':740})
+        page.click('#moreMD')
+        for lang in ['en','zh-TW','fr','es','ja','ko','vi','zh-CN']:
+            page.select_option('#language',lang)
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), lang
+            page.click('#layoutMD')
+            page.select_option('#formatMD','custom')
+            assert page.eval_on_selector('#pageMD','d=>d.scrollWidth<=d.clientWidth'),lang
+            if os.getenv('LEARN_SHOTS') and lang=='zh-CN':
+                page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'paper-mobile.png')
+            page.click('#cancelMD')
+        page.set_viewport_size({'width':1280,'height':820})
+        page.fill('#source','First\n\n<!-- pagebreak -->\n\nLast')
+        page.select_option('#zoomMD','150%')
+        for fmt,w,h in [('A5',210,148),('Letter',279.4,215.9),('custom',180,130)]:
+            page.click('#layoutMD')
+            page.select_option('#formatMD',fmt)
+            page.select_option('#dirMD','l')
+            if fmt=='custom':
+                page.fill('#widthMD','180')
+                page.fill('#heightMD','130')
+            page.fill('#horizontalMD','12')
+            page.check('#pagesMD')
+            page.check('#bwMD')
+            page.click('#pageMD .btn')
+            with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as pdf:
+                assert len(pdf)==2
+                assert abs(pdf[0].rect.width-w*72/25.4)<2 and abs(pdf[0].rect.height-h*72/25.4)<2, pdf[0].rect
+                assert '2 / 2' in pdf[1].get_text() and 'Last' in pdf[1].get_text(),pdf[1].get_text()
+                assert abs(pdf[0].search_for('First')[0].x0-12*72/25.4)<2
+        page.select_option('#zoomMD','fit')
+        sample='''- [ ] TODO
+- [x] DONE
+
+==Important== ++line++ H~2~O x^2^ [^a]
+
+[^a]: reference
+
+```js
+const a = 1;
+// - [ ] TODO
+```
+
+```mermaid
+flowchart LR
+A[甲] --> B[乙]
+A --> C[<img src=x>]
+```'''
+        page.fill('#source',sample)
+        for selector in ['mark','ins','sub','sup','.footnotes','.hljs-keyword','.flowMD']:
+            assert page.locator('#paper '+selector).count(),selector
+        assert page.locator('#paper input').count()==2 and not page.locator('#paper img').count()
+        page.locator('#paper input').first.click()
+        assert page.input_value('#source')==sample.replace('[ ]','[x]',1)
+        page.click('#undoMD')
+        assert page.input_value('#source')==sample
+        page.click('#redoMD')
+        assert page.locator('#paper input').first.is_checked()
+        page.check('#draftMD')
+        page.reload()
+        assert page.input_value('#source')==sample.replace('[ ]','[x]',1)
+        assert page.is_checked('#draftMD') and page.input_value('#formatMD')=='custom'
+        if os.getenv('LEARN_SHOTS'):
+            page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'extras.png')
+        if name=='markdown-editor.html':
+            with page.expect_download() as download:
+                page.click('#exportHTML')
+            html=download.value.path().read_text('utf8')
+            assert '180mm 130mm' in html and '☑' in html and '<script' not in html and '<img' not in html
+    page.click('#moreMD')
+    page.uncheck('#draftMD')
+    page.reload()
+    assert page.locator('#paper .katex').count()==9
     assert not errors, errors
     browser.close()
     print('Markdown offline, eight languages and two-page A4 PDF passed')

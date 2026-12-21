@@ -4,7 +4,13 @@
 
 [Markdown 公式打印](https://moge.i-dz.com/markdown.html) 支持本地导入、公式预览、手动分页与浏览器另存 PDF。文档仅在本页处理，页面不加载统计或文档图片，离开前请保存 `.md`。
 
+两个入口的「页面设置」支持 A3/A4/A5/A6、B4/B5、16K、Letter、Legal、Tabloid、80 至 600 mm 自定义纸张、横竖向、边距、页码和黑白打印。预览缩放不影响出纸。页码需浏览器支持 CSS 页边框，打印时请关闭浏览器自带页眉页脚。
+
+「…」展开更多工具。`Ctrl/Cmd` 配合 B、I、U、K、F、S 分别加粗、斜体、下划线、链接、查找和保存，Z 撤销，Shift+Z 重做。草稿默认关闭，勾选后在当前标签页按入口暂存文稿和排版，取消勾选会删除该副本。`mermaid` 代码块支持简单 `flowchart LR` 或 `graph TD`、`A[开始] --> B[结束]`、多行分支；不支持的图表保留源码。
+
 离线依赖：[markdown-it 15.2.0](vendor/markdown-it/LICENSE) 和 [KaTeX 0.19.1](vendor/katex/LICENSE)（含字体）。使用 `npm pack katex@0.19.1 markdown-it@15.2.0 --ignore-scripts` 下载后，执行 `python tools/build_markdown.py 包所在目录` 重建。
+
+扩展依赖及许可在 [vendor/md-extra](vendor/md-extra/)。运行 `npm pack --ignore-scripts markdown-it-footnote@4.0.0 markdown-it-mark@4.0.0 markdown-it-ins@4.0.0 markdown-it-sub@2.0.0 markdown-it-sup@2.0.0 @highlightjs/cdn-assets@11.11.1 @dagrejs/dagre@1.1.5 lucide-static@0.468.0` 后用 `python tools/build_md_extra.py 包所在目录` 校验并重建。
 
 [网站首页](https://moge.i-dz.com/) · [在线制作字帖](https://moge.i-dz.com/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [意见反馈](https://github.com/52zi/52zi.github.io/issues/new) · [联系邮箱](mailto:brave.yhm@gmail.com)
 
