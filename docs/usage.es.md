@@ -58,6 +58,10 @@ Puedes alternar entre estos diseños sin perder las correcciones. Para repasar u
 - [Cálculo mental](https://moge.i-dz.com/math.html): elige operaciones y límite para 10–200 ejercicios. Las multiplicaciones y divisiones exactas usan las tablas del 1 al 9. Oculta las respuestas para los alumnos.
 - [Pinyin](https://moge.i-dz.com/pinyin.html), [trazos](https://moge.i-dz.com/pen.html) y [papel de práctica](https://moge.i-dz.com/blank.html): elige sonidos, trazos o cuadrículas y ajusta el espaciado.
 
+## Fórmulas Markdown
+
+Pegue o importe texto UTF-8 en el [editor Markdown](https://moge.i-dz.com/markdown.html). Use `$x^2$` en el texto o `$$…$$` en una línea aparte. Inserte saltos de página e imprima en PDF. Guarde el original en `.md`.
+
 ## Imprimir o guardar en PDF
 
 El formato inicial es A4 vertical. También puedes elegir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter o Legal. Al cambiar el tamaño o la orientación se vuelven a distribuir las páginas y se muestra la primera.

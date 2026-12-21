@@ -3,6 +3,7 @@ const t = (() => {
   const root = document.documentElement;
   const columns = {'zh-TW':0,en:1,ja:2,ko:3,es:4,fr:5,vi:6};
   const messages = {
+    'Markdown 公式打印':['Markdown 公式列印','Markdown math print','Markdown 数式印刷','Markdown 수식 인쇄','Imprimir fórmulas Markdown','Impression maths Markdown','In công thức Markdown'],
     // 目录在首页、编辑器、工坊和说明页使用相同的名称。
     '全部工具':['全部工具','All tools','全ツール','전체 도구','Herramientas','Tous les outils','Công cụ'],
     '搜索工具':['搜尋工具','Search tools','ツールを検索','도구 검색','Buscar herramientas','Rechercher un outil','Tìm công cụ'],

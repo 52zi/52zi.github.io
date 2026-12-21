@@ -58,6 +58,10 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 - [Tính nhẩm](https://moge.i-dz.com/math.html): chọn phép tính và giới hạn cho 10–200 câu. Nhân chia dùng bảng 1–9, chia hết. Tắt đáp án khi in cho học sinh.
 - [Pinyin](https://moge.i-dz.com/pinyin.html), [luyện nét](https://moge.i-dz.com/pen.html) và [giấy luyện viết](https://moge.i-dz.com/blank.html): chọn âm, nét hoặc ô rồi chỉnh khoảng cách.
 
+## In công thức Markdown
+
+Dán hoặc nhập văn bản UTF-8 vào [trình soạn thảo](https://moge.i-dz.com/markdown.html). Dùng `$x^2$` trong dòng hoặc `$$…$$` cho công thức riêng. Chèn ngắt trang rồi in hoặc lưu PDF. Lưu bản gốc dưới dạng `.md`.
+
 ## In hoặc lưu PDF
 
 Mặc định là A4 dọc. Bạn cũng có thể chọn A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter hoặc Legal. Khi đổi khổ hoặc hướng giấy, trình soạn sẽ chia lại trang và trở về trang đầu.

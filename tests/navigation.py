@@ -33,9 +33,9 @@ with sync_playwright() as pw:
     page.hover('.allTools')
     assert page.locator('.toolGroups>div').count() == 6
     tools = page.locator('[data-tool]').evaluate_all('links=>links.map(a=>a.dataset.tool)')
-    assert len(set(tools)) == len(tools) == 36
+    assert len(set(tools)) == len(tools) == 37 and 'markdown' in tools
     assert page.locator('.hero').bounding_box() == hero
-    assert page.locator('[data-tool]:visible').count() == 36
+    assert page.locator('[data-tool]:visible').count() == 37
     assert page.locator('[data-tool=math]').bounding_box()['x'] > page.locator('[data-tool=words]').bounding_box()['x']
     shot('desktop-menu')
     # 离开后在倒计时内回来，第一次计时应失效；再次离开满五秒才收起。
@@ -60,14 +60,14 @@ with sync_playwright() as pw:
     assert page.locator('.allTools').bounding_box()['height'] <= 40
     shot('small')
     page.hover('.allTools')
-    assert page.locator('[data-tool]:visible').count() == 36
+    assert page.locator('[data-tool]:visible').count() == 37
     shot('mobile-menu')
     page.click('#types>button')
     assert page.is_hidden('#types')
     mobile = browser.new_page(offline=True,has_touch=True,viewport={'width':375,'height':720})
     mobile.goto((root/'index.html').as_uri())
     mobile.tap('.allTools')
-    assert mobile.locator('[data-tool]:visible').count() == 36
+    assert mobile.locator('[data-tool]:visible').count() == 37
     mobile.tap('.allTools')
     assert mobile.is_hidden('#types')
     mobile.tap('.allTools')
@@ -81,7 +81,7 @@ with sync_playwright() as pw:
     page.fill('.finder input','拼音')
     assert page.is_visible('[data-tool=article]') and page.is_visible('[data-tool=syllables]')
     page.fill('.finder input','')
-    assert page.locator('[data-tool]:visible').count() == 36
+    assert page.locator('[data-tool]:visible').count() == 37
     page.fill('.finder input','课文抄写')
     page.press('.finder input','Enter')
     page.wait_for_selector('[data-format=copy][aria-pressed=true]')

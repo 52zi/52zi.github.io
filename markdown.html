@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Markdown 公式打印 · 墨格字帖</title>
+  <link rel="canonical" href="https://moge.i-dz.com/markdown.html">
+  <link rel="icon" href="mark.svg">
+  <script src="assets/shared/preferences.js?v=8lang1"></script>
+  <link rel="stylesheet" href="assets/site/home.css?v=md1">
+  <link rel="stylesheet" href="assets/shared/preferences.css?v=8lang1">
+  <link rel="stylesheet" href="assets/shared/navigation.css?v=menu2">
+  <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/markdown/print.css">
+  <script defer src="assets/i18n/markdown-messages.js"></script>
+  <script defer src="assets/shared/interface.js?v=md1"></script>
+  <script defer src="assets/shared/navigation.js?v=md1"></script>
+  <script defer src="vendor/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+  <script defer src="vendor/katex/dist/katex.min.js"></script>
+  <script defer src="assets/markdown/print.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="index.html"><img src="mark.svg" alt="" width="36" height="36">墨格字帖</a>
+    <button type="button" class="allTools" title="全部工具">全部工具</button>
+    <label class="finder"><input type="search" placeholder="搜索工具" aria-label="搜索工具" autocomplete="off"></label>
+    <div class="preferences" role="group" aria-label="语言与外观"></div>
+    <a class="btn compact" href="editor.html">字帖编辑器</a>
+  </div></header>
+  <main>
+    <div class="commands">
+      <h1>Markdown 公式打印</h1>
+      <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+      <button id="openFile">导入文件</button><button id="save">保存 .md</button>
+      <select id="size" aria-label="正文字号"><option>10pt</option><option selected>12pt</option><option>14pt</option><option>16pt</option></select>
+      <button class="btn" id="printDoc">打印 / 保存 PDF</button>
+    </div>
+    <section class="sourcePane">
+      <div class="bar"><label for="source">Markdown</label><button id="inline" title="行内公式" aria-label="行内公式">$x²$</button><button id="display" title="独立公式" aria-label="独立公式">$$ ∑ $$</button><button id="pageBreak">插入分页</button></div>
+      <textarea id="source" autocomplete="off" spellcheck="false" translate="no"># 一元二次方程
+
+姓名：____________　　日期：____________
+
+## 01　求根公式
+
+已知 $ax^2 + bx + c = 0$，其中 $a \ne 0$。当 $\Delta = b^2 - 4ac \ge 0$ 时，方程的实数根为：
+
+$$
+x_{1,2} = \frac{-b \pm \sqrt{b^2-4ac}}{2a}
+$$
+
+## 02　课堂练习
+
+1. 解方程 $x^2 - 5x + 6 = 0$。
+2. 求 $2x^2 + 4x - 3 = 0$ 的两个实数根。
+
+| 判别式 | 实数根的情况 |
+| :--- | :--- |
+| $\Delta > 0$ | 两个不相等的实数根 |
+| $\Delta = 0$ | 两个相等的实数根 |
+| $\Delta &lt; 0$ | 无实数根 |</textarea>
+      <div id="notice" role="status"></div>
+    </section>
+    <section class="proof">
+      <div class="bar"><strong>打印预览</strong><span>A4 · 210 × 297 mm</span></div>
+      <div class="deskView"><article id="paper" translate="no"></article></div>
+    </section>
+  </main>
+</body>
+</html>

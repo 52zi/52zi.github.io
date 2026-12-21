@@ -58,6 +58,10 @@
 - [暗算](https://moge.i-dz.com/math.html)：演算と上限を設定して10～200問を作成します。掛け算と割り算は九九の範囲です。生徒用には解答をオフにします。
 - [ピンイン](https://moge.i-dz.com/pinyin.html)・[運筆](https://moge.i-dz.com/pen.html)・[練習用紙](https://moge.i-dz.com/blank.html)：音や線、マスを選び、間隔を調整します。
 
+## Markdown 数式印刷
+
+[エディター](https://moge.i-dz.com/markdown.html)に UTF-8 の文章を貼り付けるか、読み込みます。行内は `$x^2$`、独立した数式は `$$…$$` で囲みます。改ページを挿入して印刷または PDF 保存し、原稿は `.md` で保存します。
+
 ## 印刷と PDF 保存
 
 既定は A4 縦向きです。A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter、Legal も選べます。用紙サイズや向きを変えると改ページが再計算され、先頭ページに戻ります。

@@ -8,6 +8,7 @@ const ToolNav = (() => {
       ['syllables','拼音练习','拼音字帖 四线三格'],['fromHan','汉字转拼音'],['initials','声母','拼音专项练习'],['finals','韵母'],['whole','整体认读音节'],
       ['letters','字母练习','英文字帖'],['vocab','单词练习'],['paragraph','英文抄写']]],
     ['数学练习','×',[
+      ['markdown','Markdown 公式打印','LaTeX KaTeX PDF 数学公式 试卷 讲义'],
       ['math','口算练习','加减乘除'],['#vertical','数学竖式','加减乘除 除法'],['#ten','凑十法'],['#times','九九乘法表'],
       ['digits','单个数字','数字字帖'],['groups','数字组合'],['sequence','连续书写','数字']]],
     ['查字与识记','字',[
@@ -17,7 +18,7 @@ const ToolNav = (() => {
     ['课堂与计划','课',[
       ['#schedule','班级课程表','课表'],['#plan','学习计划表'],['#check','每日打卡表'],['excel','Excel 批量导入','表格 名单 CSV XLSX']]]
   ];
-  const standalone = {initials:'pinyin',math:'math',pen:'pen',blank:'blank',excel:'excel'};
+  const standalone = {initials:'pinyin',math:'math',pen:'pen',blank:'blank',excel:'excel',markdown:'markdown'};
   const workshop = document.getElementById('work');
   const tools = groups.flatMap(g=>g[2]);
   function href(id) {
@@ -116,7 +117,7 @@ const ToolNav = (() => {
     const a = event.target.closest('a');
     if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     close();
-    if (a.dataset.tool && ToolNav.openEditor && !a.dataset.tool.startsWith('#')) {
+    if (a.dataset.tool && a.dataset.tool !== 'markdown' && ToolNav.openEditor && !a.dataset.tool.startsWith('#')) {
       event.preventDefault();
       ToolNav.openEditor(a.dataset.tool);
     }

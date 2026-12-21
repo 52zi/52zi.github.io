@@ -1,5 +1,9 @@
 # 墨格字帖 · Moge Zitie
 
+[Markdown 公式打印](https://moge.i-dz.com/markdown.html) 支持本地导入、公式预览、手动分页与浏览器另存 PDF。文档仅在本页处理，页面不加载统计或文档图片，离开前请保存 `.md`。
+
+离线依赖：[markdown-it 15.2.0](vendor/markdown-it/LICENSE) 和 [KaTeX 0.19.1](vendor/katex/LICENSE)（含字体）。使用 `npm pack katex@0.19.1 markdown-it@15.2.0 --ignore-scripts` 下载后，执行 `python tools/build_markdown.py 包所在目录` 重建。
+
 [网站首页](https://moge.i-dz.com/) · [在线制作字帖](https://moge.i-dz.com/editor.html) · [GitHub 源码](https://github.com/52zi/52zi.github.io) · [意见反馈](https://github.com/52zi/52zi.github.io/issues/new) · [联系邮箱](mailto:brave.yhm@gmail.com)
 
 **[使用指南 · User guide](https://moge.i-dz.com/guide.html)**

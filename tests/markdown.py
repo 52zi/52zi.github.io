@@ -1,0 +1,70 @@
+"""离线公式、文档隔离和实际 A4 分页。"""
+import os
+from pathlib import Path
+
+import fitz
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_EXECUTABLE'))
+    page = browser.new_page(offline=True)
+    page.set_default_timeout(5000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
+    page.goto((root / 'editor.html').as_uri())
+    page.fill('.finder input', 'latex')
+    page.press('.finder input', 'Enter')
+    page.wait_for_url('**/markdown.html*')
+    assert page.locator('#paper .katex').count() == 9
+    assert page.locator('#paper svg').first.evaluate('e=>getComputedStyle(e).fill!=="none"')
+    doc = r'''# Worksheet
+
+$x_1$ and \(x_2\) and \$5 and $20 or $30. `$x$`
+
+\[
+\frac{1}{2}
+- \sqrt{2}
+\]
+
+```
+$$not math$$
+```
+
+<!-- pagebreak -->
+
+# Answers
+
+$$x^2$$'''
+    page.set_input_files('#file',dict(name='test.md',mimeType='text/markdown',buffer=doc.encode()))
+    page.wait_for_selector('.cut',state='attached')
+    assert page.locator('.katex').count() == 4
+    assert page.locator('.katex-display').count() == 2
+    assert '$20 or $30' in page.inner_text('#paper')
+    page.click('#themeToggle')
+    page.set_viewport_size({'width':320,'height':740})
+    for lang in ['en','zh-TW','fr','es','ja','ko','vi','zh-CN']:
+        page.select_option('#language',lang)
+        assert page.input_value('#source') == doc
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), lang
+    assert page.eval_on_selector('#paper','e=>getComputedStyle(e).backgroundColor') == 'rgb(255, 255, 255)'
+    if os.getenv('LEARN_SHOTS'):
+        page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'md-phone.png',full_page=True)
+    page.evaluate('document.fonts.ready')
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as pdf:
+        assert len(pdf)==2 and abs(pdf[0].rect.width-595)<2
+        assert 'Worksheet' in pdf[0].get_text() and 'Answers' in pdf[1].get_text()
+        assert all('Markdown' not in p.get_text() and 'pagebreak' not in p.get_text() for p in pdf)
+    page.fill('#source', r'''$\badcmd$ $x$ ![alt](https://example.org/image)
+
+<img src="https://example.org/x" onerror="alert(1)">
+
+$\includegraphics{https://example.org/y}$''')
+    assert page.is_visible('.invalid') and page.is_visible('.katex')
+    assert not page.locator('#paper img').count()
+    page.fill('#source', '$$'+'x+'*90+'y$$')
+    page.wait_for_function('paper.scrollWidth<=paper.clientWidth+1')
+    assert not errors, errors
+    browser.close()
+    print('Markdown offline, eight languages and two-page A4 PDF passed')

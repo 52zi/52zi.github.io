@@ -61,6 +61,10 @@
 - [拼音专项](https://moge.i-dz.com/pinyin.html)：按声母、韵母、整体认读音节练习，可删去已经掌握的内容。
 - [控笔训练](https://moge.i-dz.com/pen.html)和[空白练习纸](https://moge.i-dz.com/blank.html)：选线条或格子，调行高和间距。关闭页眉、页码即可只印格线。
 
+## Markdown 公式打印
+
+在[公式打印页](https://moge.i-dz.com/markdown.html)粘贴或导入 UTF-8 文本。用 `$x^2$` 写行内公式，`$$…$$` 写独立公式。插入分页后，选择打印或另存 PDF。图片仅显示替代文字，原稿请另存为 `.md`。
+
 ## 打印前检查
 
 默认是 A4 纵向。也可以选 A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter 或 Legal。切换纸张或方向会重新分页并返回第一页。

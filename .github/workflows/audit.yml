@@ -42,7 +42,7 @@ jobs:
         run: |
           import re, subprocess, sys
           failed = []
-          for suite in ('analytics', 'drafts', 'navigation', 'lessons', 'learn', 'strokes', 'smoke'):
+          for suite in ('analytics', 'drafts', 'navigation', 'markdown', 'lessons', 'learn', 'strokes', 'smoke'):
               path = f'tests/{suite}.py'
               result = subprocess.run([sys.executable, path], stderr=subprocess.PIPE, text=True)
               if result.returncode:

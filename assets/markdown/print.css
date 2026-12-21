@@ -1,0 +1,59 @@
+/* 屏幕上分栏滚动；打印时由浏览器按 A4 正文流分页。 */
+body{background:var(--paper)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);width:min(96%,1500px);margin:auto}
+.commands,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.commands{grid-column:1/-1;padding:18px 0}
+.commands h1{font:700 22px/1.4 system-ui;margin:0 auto 0 0;letter-spacing:0}
+main button,main select{border:1px solid var(--line);border-radius:6px;background:var(--control);color:var(--ink);cursor:pointer;padding:8px 12px;font:500 14px/1.5 system-ui}
+main button:hover,main select:hover{border-color:var(--green)}
+main .btn{background:var(--button);padding:8px 16px}
+main button:disabled{opacity:.55;cursor:default}
+main section{display:flex;flex-direction:column;height:calc(100dvh - 175px);min-height:420px;background:var(--panel);border:1px solid var(--line)}
+.proof{border-left:0}
+.bar{min-height:54px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.bar>:first-child{margin-right:auto;font-weight:650}
+.bar button{padding:5px 9px;color:var(--green)}
+.bar span{font:13px monospace;color:var(--copy)}
+#source{flex:1;resize:none;border:0;padding:20px;width:100%;font:15px/1.85 Consolas,monospace;color:var(--ink);background:var(--panel);tab-size:4}
+#source:focus{outline:2px solid var(--green);outline-offset:-2px}
+#notice:not(:empty){color:var(--red,#b32c14);padding:8px 16px}
+.deskView{overflow:auto;background:#899e9829;padding:22px;flex:1}
+#paper{width:min(100%,210mm);min-height:297mm;padding:min(7%,16mm);margin:auto;background:white;color:#202622;box-shadow:0 2px 12px #183b3418;line-height:1.75;overflow-wrap:anywhere;color-scheme:light}
+#paper :is(h1,h2,h3,h4,h5,h6){letter-spacing:0;break-after:avoid;margin:1.25em 0 .5em}
+#paper h1{font-size:1.85em;border-bottom:2px solid;padding-bottom:.3em}
+#paper h1 span{color:inherit;white-space:normal}
+#paper h1 span:after{content:none}
+#paper h2{font-size:1.32em}
+#paper :is(p,ul,ol,pre,table,blockquote){margin:.75em 0}
+#paper>:first-child{margin-top:0}
+#paper blockquote{border-left:3px solid #879891;padding-left:1em}
+#paper pre{white-space:pre-wrap;background:#f4f6f5;padding:.6em}
+#paper table{border-collapse:collapse;width:100%;table-layout:fixed}
+#paper th,#paper td{border:1px solid #939c99;padding:.35em .65em}
+#paper a{text-decoration:underline}
+#paper tr,#paper .katex-display{break-inside:avoid}
+#paper .katex-display{padding:3px 0}
+#paper .katex{display:inline-block;width:max-content}
+#paper .katex-display>.katex{display:block;margin:auto}
+#paper .invalid{color:#b32c14;white-space:pre-wrap}
+.cut{border-bottom:1px dashed #738b84;margin:2em 0}
+@media screen and (max-width:850px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .commands h1{width:100%}
+  main button,main select{padding:7px}
+  .bar{padding:8px;gap:5px}
+  .sourcePane{height:38dvh;min-height:250px}
+  .proof{height:auto;min-height:0;border-left:1px solid var(--line)}
+  .deskView{padding:8px;flex:auto}
+  #paper{padding:5%;min-height:0}
+}
+@media screen and (max-width:480px){
+  header .top .btn.compact{display:none}
+  .commands #printDoc{width:100%;justify-content:center}
+}
+@page{size:A4;margin:16mm}
+@media print{
+  header,.commands,.sourcePane,#types,.proof>.bar{display:none!important}
+  body,main,.proof,.deskView,#paper{display:block;height:auto;min-height:0;width:100%;padding:0;margin:0;border:none;overflow:visible;box-shadow:none;background:white}
+  .cut{margin:0;border:none;break-before:page}
+}

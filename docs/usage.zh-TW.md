@@ -58,6 +58,10 @@
 - [口算](https://moge.i-dz.com/math.html)：選擇運算和上限，每份 10–200 題。乘除法使用九九表。列印給學生時可關閉答案頁。
 - [拼音練習](https://moge.i-dz.com/pinyin.html)、[控筆](https://moge.i-dz.com/pen.html)與[空白練習紙](https://moge.i-dz.com/blank.html)：選擇音節、線條或格子，調整行距。關閉頁首與頁碼即可只印格線。
 
+## Markdown 公式列印
+
+在[公式列印頁](https://moge.i-dz.com/markdown.html)貼上或匯入 UTF-8 文字。使用 `$x^2$` 輸入行內公式，`$$…$$` 輸入獨立公式。可插入分頁、列印或另存 PDF。原稿請另存為 `.md`。
+
 ## 列印前檢查
 
 預設為 A4 直向。也可選 A3、A5、B5（176 × 250 mm）、16K（184 × 260 mm）、Letter 或 Legal。變更紙張或方向後會重新分頁並回到第一頁。

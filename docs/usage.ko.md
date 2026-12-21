@@ -58,6 +58,10 @@
 - [암산](https://moge.i-dz.com/math.html): 연산과 최댓값을 정해 10~200문제를 만듭니다. 곱셈과 나눗셈은 구구단 범위입니다. 학생용은 정답지를 끄세요.
 - [병음](https://moge.i-dz.com/pinyin.html), [선 긋기](https://moge.i-dz.com/pen.html), [빈 연습지](https://moge.i-dz.com/blank.html)에서 음절, 선 또는 칸을 고르고 간격을 조절하세요.
 
+## Markdown 수식 인쇄
+
+[편집기](https://moge.i-dz.com/markdown.html)에 UTF-8 텍스트를 붙여넣거나 가져오세요. 본문 안에서는 `$x^2$`, 별도 줄에서는 `$$…$$`를 사용하세요. 쪽을 나눈 뒤 인쇄하거나 PDF로 저장하세요. 원본은 `.md`로 저장하세요.
+
 ## 인쇄 및 PDF 저장
 
 기본 용지는 A4 세로입니다. A3, A5, B5(176 × 250 mm), 16K(184 × 260 mm), Letter, Legal도 지원합니다. 크기나 방향을 바꾸면 쪽을 다시 나누고 첫 쪽으로 돌아갑니다.

@@ -58,6 +58,10 @@ Switching between these layouts keeps your corrections. For one character or wor
 - [Mental math](https://moge.i-dz.com/math.html): Choose operations and a maximum value for 10–200 questions. Multiplication and exact division use the 1–9 tables. Turn off the answer key for students.
 - [Pinyin](https://moge.i-dz.com/pinyin.html), [pen control](https://moge.i-dz.com/pen.html) and [blank paper](https://moge.i-dz.com/blank.html): Choose sounds, strokes or grids and adjust spacing. Turn off headers and page numbers to print only the ruling.
 
+## Markdown math
+
+Paste or import UTF-8 text in the [Markdown editor](https://moge.i-dz.com/markdown.html). Use `$x^2$` inline or `$$…$$` for a separate equation. Insert page breaks, then print or save as PDF. Save the source separately as `.md`.
+
 ## Print or save a PDF
 
 The default is A4 portrait. Other sizes are A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter and Legal. Changing size or orientation repaginates the worksheet and returns to page one.
