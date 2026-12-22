@@ -204,7 +204,10 @@
   });
   function render() {
     md.options.breaks=$('breaksMD').checked;
-    paper.innerHTML = md.render(source.value);
+    const env = {};
+    const tokens = md.parse(source.value,env);
+    paper.innerHTML = md.renderer.render(tokens,md.options,env);
+    tables.indexTables(tokens);
     paper.style.fontSize = $('size').value;
     mdLayout.scale();
     $('printDoc').disabled = !source.value.trim();
@@ -244,7 +247,7 @@
       if (wraps[icon]) return insert(wraps[icon],'…',wraps[icon]);
       if (icon==='link') return insert('[','…','](https://example.com)');
       if (icon==='square-code') return insert('\n\n```\n','…','\n```\n\n');
-      if (icon==='table') return insert('\n\n| ','A',' | B |\n| --- | --- |\n| 1 | 2 |\n\n');
+      if (icon==='table') return tables.open();
       // 对整行应用块格式，末尾换行不生成多余的列表项。
       const a = source.selectionStart, b = source.selectionEnd, text = source.value;
       const start = text.slice(0,a).lastIndexOf('\n')+1;
@@ -298,7 +301,7 @@
 <title>${title}</title><style>
 body{max-width:46em;margin:auto;padding:4%;font:1rem/1.75 system-ui;color:#202622;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;background:#f4f6f5;padding:1em}table{border-collapse:collapse;width:100%;table-layout:fixed}
-th,td{border:1px solid #939c99;padding:.35em .65em}tr{break-inside:avoid}
+th,td{border:1px solid #939c99;padding:.35em .65em}tr{break-inside:avoid}thead{display:table-header-group;break-inside:avoid;break-after:avoid}
 blockquote,.contentsMD{border-left:3px solid #879891;padding-left:1em;margin:1em 0}
 .contentsMD a{display:block;color:#126851}.cut{break-before:page}
 .flowMD{display:block;width:100%;max-height:70vh;break-inside:avoid}.taskItem{list-style:none}
@@ -314,6 +317,7 @@ ${mdLayout.css()}@media print{body{padding:0;max-width:none}}
   window.addEventListener('resize',fit);
   window.addEventListener('beforeprint',fit);
   window.addEventListener('afterprint',()=>requestAnimationFrame(fit));
+  const tables=tableEditor(source,paper,render);
   const remember=extendMarkdown({md,source,paper,block,render,download});
   source.oninput = $('size').onchange = $('breaksMD').onchange = render;
   function translateTools() {

@@ -79,6 +79,29 @@ main input{accent-color:var(--green)}
 #paper pre{white-space:pre-wrap;background:#f4f6f5;padding:.6em}
 #paper table{border-collapse:collapse;width:100%;table-layout:fixed}
 #paper th,#paper td{border:1px solid #939c99;padding:.35em .65em}
+#paper thead{display:table-header-group;break-inside:avoid;break-after:avoid}
+@media screen{
+  #paper table[data-grid] :is(th,td):hover{cursor:pointer;outline:2px solid #23876d;outline-offset:-2px;background:#edf7f1}
+}
+#tableMD{margin:auto;width:min(760px,95vw);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+#tableMD::backdrop{background:#132d2866}
+#tableMD form{display:flex;flex-direction:column;max-height:90dvh;overflow:auto}
+#tableMD .bar:last-child{border-bottom:0;border-top:1px solid var(--line)}
+#tableMD .bar .btn,#pageMD .bar .btn{color:white}
+#positionMD{font:14px Consolas,monospace;color:var(--copy)}
+.tableTools{display:flex;flex-wrap:wrap;gap:5px;padding:10px}
+.tableTools div{margin-left:auto;display:flex;gap:3px}
+.tableTools button{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px;min-height:36px;min-width:36px}
+.tableTools img{width:16px;height:16px}
+[data-theme=dark] .tableTools img{filter:invert(1)}
+.tableTools [aria-pressed=true]{border-color:var(--green);background:var(--paper)}
+.tableScroll{overflow:auto;min-height:90px;margin:0 10px 12px}
+.tableScroll table{width:100%;border-spacing:0;table-layout:auto}
+.tableScroll thead{position:sticky;top:0;background:var(--paper);z-index:1}
+.tableScroll td{padding:0;min-width:128px;border:1px solid var(--line)}
+.tableScroll input{width:100%;min-width:120px;padding:10px;font:16px/1.5 system-ui;color:var(--ink);background:transparent;border:none;outline:none}
+.tableScroll thead input{font-weight:700}
+.currentMD{outline:2px solid var(--green);outline-offset:-2px}
 #paper a{text-decoration:underline}
 #paper tr,#paper .katex-display{break-inside:avoid}
 #paper .katex-display{padding:3px 0}
@@ -111,7 +134,7 @@ main input{accent-color:var(--green)}
   .commands button{font-size:13px}
 }
 @media print{
-  header,.commands,.sourcePane,#types,.proof>.bar,#pageMD{display:none!important}
+  header,.commands,.sourcePane,#types,.proof>.bar,#pageMD,#tableMD{display:none!important}
   body,main,.proof,.deskView,#paper{display:block;height:auto;min-height:0;width:100%;padding:0;margin:0;border:none;overflow:visible;box-shadow:none;background:white}
   .cut{margin:0;border:none;break-before:page}
 }

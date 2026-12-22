@@ -1,6 +1,17 @@
 // 与全站界面语言顺序保持一致，正文不参与翻译。
 const extraMessages = {};
 const pageMessages = {
+  '编辑表格':['編輯表格','Edit table','表を編集','표 편집','Editar tabla','Modifier le tableau','Sửa bảng'],
+  '加行':['加列','Add row','行を追加','행 추가','Añadir fila','Ajouter une ligne','Thêm hàng'],
+  '删行':['刪列','Delete row','行を削除','행 삭제','Eliminar fila','Supprimer la ligne','Xóa hàng'],
+  '加列':['加欄','Add column','列を追加','열 추가','Añadir columna','Ajouter une colonne','Thêm cột'],
+  '删列':['刪欄','Delete column','列を削除','열 삭제','Eliminar columna','Supprimer la colonne','Xóa cột'],
+  '列对齐':['欄對齊','Column alignment','列の配置','열 정렬','Alineación','Alignement','Căn cột'],
+  '左对齐':['靠左','Align left','左揃え','왼쪽 정렬','A la izquierda','À gauche','Căn trái'],
+  '右对齐':['靠右','Align right','右揃え','오른쪽 정렬','A la derecha','À droite','Căn phải'],
+  '居中':['置中','Center','中央揃え','가운데 정렬','Centrar','Centrer','Căn giữa'],
+  '超出表格编辑范围':['超出表格編輯範圍','Table too large','表が大きすぎます','표가 너무 큽니다','Tabla demasiado grande','Tableau trop grand','Bảng quá lớn'],
+  '表格有多余列，请检查原文':['表格有多餘欄，請檢查原文','Extra columns: check source','余分な列があります','추가 열 확인 필요','Hay columnas de más','Colonnes en trop','Có cột thừa'],
   '页面设置':['頁面設定','Page setup','ページ設定','페이지 설정','Configurar página','Mise en page','Thiết lập trang'],
   '纸张大小':['紙張大小','Paper size','用紙サイズ','용지 크기','Tamaño de papel','Format du papier','Khổ giấy'],
   '自定义':['自訂','Custom','カスタム','사용자 지정','Personalizado','Personnalisé','Tùy chỉnh'],

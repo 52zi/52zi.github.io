@@ -34,6 +34,7 @@ function flowDiagram(text, escape) {
 
 function exportPaper(paper) {
   const copy=paper.cloneNode(true);
+  copy.querySelectorAll('table[data-grid]').forEach(el=>{delete el.dataset.grid;el.removeAttribute('title');});
   copy.querySelectorAll('input[type=checkbox]').forEach(el=>el.replaceWith(el.checked?'☑ ':'☐ '));
   return copy.outerHTML;
 }

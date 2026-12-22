@@ -198,10 +198,67 @@ A --> C[<img src=x>]
                 page.click('#exportHTML')
             html=download.value.path().read_text('utf8')
             assert '180mm 130mm' in html and '☑' in html and '<script' not in html and '<img' not in html
-    page.click('#moreMD')
-    page.uncheck('#draftMD')
-    page.reload()
+        # 每个入口独立保存纸张设置，分别清理后再比较默认 A4 打印。
+        page.click('#moreMD')
+        page.uncheck('#draftMD')
+        page.reload()
+        assert page.input_value('#formatMD')=='A4'
     assert page.locator('#paper .katex').count()==9
+    # 编辑第二张表，不影响源码里的代码示例、第一张表和表后正文。
+    table_pages=[]
+    for name in ['markdown-editor.html','markdown.html']:
+        page.goto((root/name).as_uri())
+        page.set_viewport_size({'width':1280,'height':820})
+        prefix='```\nA | B\n---|---\n```\n\nA | B\n---|---\n1 | 2\n\n'
+        original=prefix+r'''| Topic | Value |
+| :--- | ---: |
+| A\|B | $x^2$ |
+
+After'''
+        page.fill('#source',original)
+        page.click('#paper table:last-of-type td:nth-child(2)')
+        assert page.input_value('#tableMD input:focus')=='$x^2$'
+        page.click('#addColMD')
+        page.fill('#tableMD input:focus','C|D')
+        page.click('[data-align=center]')
+        page.click('#addRowMD')
+        page.click('#delRowMD')
+        if os.getenv('LEARN_SHOTS'):
+            page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'md-table.png')
+        page.click('#tableMD .btn')
+        updated=page.input_value('#source')
+        assert updated.startswith(prefix) and updated.endswith('\n\nAfter') and r'A\|B | $x^2$ | C\|D' in updated,updated
+        assert page.eval_on_selector('#paper table:last-of-type td:last-child','el=>el.style.textAlign')=='center'
+        page.click('#undoMD')
+        assert page.input_value('#source')==original
+        page.set_viewport_size({'width':320,'height':740})
+        page.click('#paper table:last-of-type td:first-child')
+        page.click('#delColMD')
+        page.click('#cancelTableMD')
+        assert page.input_value('#source')==original
+        page.fill('#source','')
+        for lang in ['en','zh-TW','fr','es','ja','ko','vi','zh-CN']:
+            page.select_option('#language',lang)
+            page.click('[data-icon=table]')
+            assert page.eval_on_selector('#tableMD','d=>d.scrollWidth<=d.clientWidth'),lang
+            if lang!='zh-CN':page.click('#cancelTableMD')
+        page.eval_on_selector('#tableMD input:focus',r'''el=>{
+          const data=new DataTransfer();data.setData('text/plain','A\tB\tC\r\nD\tE\tF\r\n');
+          el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+        }''')
+        if os.getenv('LEARN_SHOTS'):
+            page.screenshot(path=Path(os.environ['LEARN_SHOTS'])/'md-table-phone.png')
+        page.click('#tableMD .btn')
+        assert page.inner_text('#paper td:last-child')=='F'
+        # PDF 文本层逐页核对表头与数据顺序。
+        page.fill('#source','RowID | Value\n---|---\n'+''.join(f'ID{i:03} | Test\n' for i in range(120)))
+        with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as pdf:
+            assert len(pdf)>1 and all('RowID' in p.get_text() for p in pdf)
+            assert all(abs(p.rect.width-595.28)<2 and abs(p.rect.height-841.89)<2 for p in pdf)
+            table_pages.append(len(pdf))
+            assert [word for p in pdf for word in p.get_text().split() if word.startswith('ID')]==[f'ID{i:03}' for i in range(120)]
+            print(name,len(pdf),'pages, 120 table rows')
+    assert table_pages[0]==table_pages[1],table_pages
     assert not errors, errors
     browser.close()
     print('Markdown offline, eight languages and two-page A4 PDF passed')

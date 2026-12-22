@@ -26,7 +26,8 @@ for version, digest in packages.items():
     name = version.rsplit('-', 1)[0]
     with tarfile.open(path) as archive:
         if name == 'lucide-static':
-            for icon in 'settings-2 undo-2 redo-2 list-checks highlighter underline superscript subscript minus indent-increase indent-decrease eraser workflow file-plus copy clipboard-list download ellipsis'.split():
+            for icon in ('settings-2 undo-2 redo-2 list-checks highlighter underline superscript subscript minus indent-increase indent-decrease eraser workflow file-plus copy clipboard-list download ellipsis '
+                         'align-left align-center align-right between-horizontal-end between-vertical-end').split():
                 (vendor/'lucide/icons'/f'{icon}.svg').write_bytes(archive.extractfile(f'package/icons/{icon}.svg').read())
             continue
         (out/(version+'.LICENSE')).write_bytes(archive.extractfile('package/LICENSE').read().rstrip()+b'\n')
