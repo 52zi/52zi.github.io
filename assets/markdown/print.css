@@ -79,6 +79,22 @@ main input{accent-color:var(--green)}
 #paper pre{white-space:pre-wrap;background:#f4f6f5;padding:.6em}
 #paper table{border-collapse:collapse;width:100%;table-layout:fixed}
 #paper th,#paper td{border:1px solid #939c99;padding:.35em .65em}
+#paper .compactMD :is(th,td){padding:.3em 1px}
+.dividedMD{display:none}
+#paper :has(+.spaceMD){break-after:avoid}
+#paper img{cursor:zoom-in;max-height:75vh;object-fit:contain}
+.missingMD,#notice button{color:#ac371b}
+#notice{max-height:8em;overflow:auto}
+#notice button{font-size:12px;padding:3px 6px}
+#viewMD{display:none}
+#photoMD,#pickerMD,#askMD,#mathMD{margin:auto;width:min(94vw,420px);max-height:80dvh;overflow:auto;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px}
+#pickerMD label{display:block;padding:8px;overflow-wrap:anywhere}
+#pickerMD input{margin-right:8px}
+#mathMD button{margin:3px}
+#mathMD>div:last-child{background:white;color:#182b24}
+#mathMD>div:last-child button{background:white;color:inherit}
+#mathMD input,.gridMD input:not([type]){width:100%;min-width:0;background:var(--control);color:var(--ink);padding:8px;border:1px solid var(--line)}
+.gridMD select{max-width:100%}
 #paper thead{display:table-header-group;break-inside:avoid;break-after:avoid}
 @media screen{
   #paper table[data-grid] :is(th,td):hover{cursor:pointer;outline:2px solid #23876d;outline-offset:-2px;background:#edf7f1}
@@ -110,6 +126,10 @@ main input{accent-color:var(--green)}
 #paper .invalid{color:#b32c14;white-space:pre-wrap}
 .cut{border-bottom:1px dashed #738b84;margin:2em 0}
 @media screen and (max-width:850px){
+  #viewMD{display:block}
+  [data-view=preview] .sourcePane{display:none}
+  [data-view=source] .proof{position:absolute;visibility:hidden;left:0;top:0;width:96%;height:1px;overflow:hidden}
+  [data-view=source] #source{height:60dvh}
   main{grid-template-columns:minmax(0,1fr)}
   .mdTitle{width:100%}
   .proof .scrollChoice{display:none}

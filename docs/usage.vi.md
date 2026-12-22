@@ -64,6 +64,8 @@ Chuyển bố cục vẫn giữ các cách đọc đã sửa. Để tô lặp l�
 
 Dán hoặc nhập văn bản UTF-8 vào [trình soạn thảo](https://moge.i-dz.com/markdown.html). Dùng `$x^2$` trong dòng hoặc `$$…$$` cho công thức riêng. Chèn ngắt trang rồi in hoặc lưu PDF. Lưu bản gốc dưới dạng `.md`.
 
+Chèn câu hỏi để đặt số dòng trả lời. Chọn Học sinh, Giáo viên, Vở bài tập hoặc Ôn tập trước khi in. Hãy chia sẻ PDF học sinh vì bản gốc chứa đáp án và ảnh. Bỏ chọn lưu trên thiết bị trong công cụ bổ sung để xóa bản nháp.
+
 ## In hoặc lưu PDF
 
 Mặc định là A4 dọc. Bạn cũng có thể chọn A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter hoặc Legal. Khi đổi khổ hoặc hướng giấy, trình soạn sẽ chia lại trang và trở về trang đầu.

@@ -64,6 +64,8 @@ Use the [plain Markdown editor](https://moge.i-dz.com/markdown-editor.html) for 
 
 Paste or import UTF-8 text in the [Markdown editor](https://moge.i-dz.com/markdown.html). Use `$x^2$` inline or `$$…$$` for a separate equation. Insert page breaks, then print or save as PDF. Save the source separately as `.md`.
 
+Use Insert question to set answer space. Choose Student, Teacher, Workbook or Review before printing. Share the student PDF, since the source includes answers and embedded pictures. Device storage is optional under More tools. Uncheck it to delete the draft.
+
 ## Print or save a PDF
 
 The default is A4 portrait. Other sizes are A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter and Legal. Changing size or orientation repaginates the worksheet and returns to page one.

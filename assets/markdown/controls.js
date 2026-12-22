@@ -13,6 +13,7 @@ const mdLayout = (() => {
       ${tool('noteMD','clipboard-list','脚注')}${tool('flowMD','workflow','流程图')}
     </div><div class="mdTools">${tool('newMD','file-plus','新建')}${tool('copyMD','copy','复制原文')}${tool('txtMD','download','导出 TXT')}
       <label><input type="checkbox" id="breaksMD">保留换行</label><label><input type="checkbox" id="draftMD">刷新后保留本页草稿</label>
+      <label><input type="checkbox" id="localMD">在此设备保存</label><output id="savedMD"></output>
     </div></div>`);
   if (!$('countMD')) $('pageBreak').insertAdjacentHTML('beforebegin','<span id="countMD"></span>');
   const formats = {A3:[297,420],A4:[210,297],A5:[148,210],A6:[105,148],B4:[250,353],B5:[176,250],
@@ -31,6 +32,9 @@ const mdLayout = (() => {
       <label>行距<select id="leadingMD"><option>1</option><option>1.25</option><option>1.5</option><option selected>1.75</option><option>2</option><option>2.5</option></select></label>
       <label>字体<select id="fontMD"><option value="system-ui">默认</option><option value="serif">宋体</option><option value="kai">楷体</option><option value="mono">等宽</option></select></label>
       <label><input type="checkbox" id="pagesMD">页码</label><label><input type="checkbox" id="bwMD">黑白打印</label>
+      <label>页眉<input id="headerMD" maxlength="80"></label><label>页脚<input id="footerMD" maxlength="80"></label>
+      <label>打印模板<select id="presetMD"><option value="">自定义</option><option value="student">学生卷</option><option value="book">练习册</option></select></label>
+      <label><input type="checkbox" id="splitMD">宽表分列</label>
     </div><div class="bar"><button type="reset">恢复默认</button><button type="button" id="cancelMD">取消</button><button class="btn">应用</button></div></form></dialog>`);
   const dialog=$('pageMD'), form=dialog.querySelector('form'), style=document.createElement('style');
   document.head.append(style);
@@ -47,7 +51,7 @@ const mdLayout = (() => {
     let [w,h]=formats[$('formatMD').value] || [+$('widthMD').value,+$('heightMD').value];
     if ((w>h)!==($('dirMD').value==='l')) [w,h]=[h,w];
     $('dimensionsMD').textContent=`${w} × ${h} mm`;
-    $('verticalMD').min=$('pagesMD').checked?10:0;
+    $('verticalMD').min=$('pagesMD').checked||$('headerMD').value||$('footerMD').value?10:0;
     $('horizontalMD').max=Math.max(0,Math.min(60,Math.floor((w-40)/2)));
     $('verticalMD').max=Math.max(0,Math.min(60,Math.floor((h-40)/2)));
     return [w,h];
@@ -57,7 +61,9 @@ const mdLayout = (() => {
     if (!form.checkValidity()) return false;
     const x=+$('horizontalMD').value,y=+$('verticalMD').value;
     const pageNumber=$('pagesMD').checked?'@bottom-center{content:counter(page) " / " counter(pages);font:9pt system-ui}':'';
-    rule=`@page{size:${w}mm ${h}mm;margin:${y}mm ${x}mm;${pageNumber}}`;
+    // 页眉页脚同时写入独立 HTML 的 style，转义 CSS 字符串及标签起始符。
+    const margin=(pos,value)=>value?`@${pos}{content:"${value.replace(/[<>"\\\x00-\x1f]/g,c=>'\\'+c.charCodeAt(0).toString(16)+' ')}";font:9pt system-ui}`:'';
+    rule=`@page{size:${w}mm ${h}mm;margin:${y}mm ${x}mm;${pageNumber}${margin('top-center',$('headerMD').value)}${margin('bottom-left',$('footerMD').value)}}`;
     if ($('bwMD').checked) rule+='@media print{#paper,#paper *{color:black!important;background-color:white!important;border-color:black!important}#paper svg.flowMD{filter:grayscale(1)}}';
     style.textContent=rule;
     const sheet=$('paper').style;
@@ -77,6 +83,12 @@ const mdLayout = (() => {
   $('layoutMD').onclick=()=>{populate(applied);dialog.showModal();};
   $('cancelMD').onclick=()=>dialog.close();
   form.oninput=e=>{
+    if(e.target===$('presetMD') && e.target.value) {
+      const book=e.target.value==='book';
+      $('formatMD').value=book?'A5':'A4'; $('dirMD').value='p';
+      $('verticalMD').value=book?12:18; $('horizontalMD').value=book?12:15;
+      $('leadingMD').value=book?'1.5':'2'; $('pagesMD').checked=true; $('bwMD').checked=true;
+    } else $('presetMD').value='';
     if (['widthMD','heightMD'].includes(e.target.id)) $('dirMD').value=+$('widthMD').value>+$('heightMD').value?'l':'p';
     if([$('dirMD'),$('formatMD')].includes(e.target) && $('formatMD').value==='custom') {
       const [w,h]=measure(); $('widthMD').value=w; $('heightMD').value=h;
@@ -100,8 +112,10 @@ const mdLayout = (() => {
     if(room>0 && sheet.offsetWidth) sheet.style.setProperty('--scale',$('zoomMD').value==='fit'?Math.min(1,room/sheet.offsetWidth):parseInt($('zoomMD').value,10)/100);
   }
   new ResizeObserver(scale).observe(desk);
-  return {scale,css:()=>rule,state:()=>applied,restore(state){
-    if(!Array.isArray(state)||state.length!==fields.length) return;
+  return {scale,css:()=>rule,state:()=>applied,split:()=>applied.at(-1),restore(state){
+    if(!Array.isArray(state)) return;
+    if(state.length===fields.length-4) state=state.concat('','','',false);
+    if(state.length!==fields.length) return;
     populate(state);
     if(fields.every(el=>el.tagName!=='SELECT'||el.selectedIndex>=0)) apply();
   }};

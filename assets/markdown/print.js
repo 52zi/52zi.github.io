@@ -4,7 +4,12 @@
   const source = $('source'), paper = $('paper');
   const md = markdownit({html:false,linkify:true});
   const escape = md.utils.escapeHtml;
-  md.renderer.rules.image = (tokens,i) => escape(tokens[i].content);
+  md.renderer.rules.image = (tokens,i) => {
+    const image=tokens[i], url=image.attrGet('src'), alt=escape(image.content);
+    if(!/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/]+=*$/i.test(url)) return `<span class="missingMD">⚠ ${alt || escape(t('缺图'))}</span>`;
+    const width=Math.min(100,parseInt(image.attrGet('title'),10)||100);
+    return `<img src="${url}" alt="${alt}" style="width:${Math.max(5,width)}%;max-width:100%">`;
+  };
   const plain = document.body.dataset.editor === 'plain';
   if (!plain) enableMath();
 
@@ -30,9 +35,17 @@
     state.pos = to+end.length;
     return true;
   });
+  const cache=new Map();
   function formula(text,displayMode) {
+    const key=displayMode+':'+text;
+    if(cache.has(key)) return cache.get(key);
     try {
-      return katex.renderToString(text,{displayMode,trust:false,maxSize:20,maxExpand:500,strict:'ignore'});
+      const html=katex.renderToString(text,{displayMode,trust:false,maxSize:20,maxExpand:500,strict:'ignore'});
+      if(html.length<32000) {
+        if(cache.size>=256) cache.delete(cache.keys().next().value);
+        cache.set(key,html);
+      }
+      return html;
     } catch {
       return `<code class="invalid">${escape(text)}</code>`;
     }
@@ -53,7 +66,9 @@
     }
     if (last === end) return false;
     if (!silent) {
-      state.push('display_math','',0).content = state.getLines(line,last+1,state.blkIndent,false).trim().slice(2,-2);
+      const math=state.push('display_math','',0);
+      math.map=[line,last+1];
+      math.content = state.getLines(line,last+1,state.blkIndent,false).trim().slice(2,-2);
       state.line = last+1;
     }
     return true;
@@ -72,26 +87,66 @@
     return true;
   },{alt:['paragraph']});
   md.renderer.rules.pagebreak = () => '<div class="cut"></div>';
-  function status() {
-    $('notice').textContent = paper.querySelector('.invalid') ? t('有公式无法排版，已标红') : '';
+  function jump(line,position,length) {
+    delete document.body.dataset.view;
+    $('viewMD').textContent=t('打印预览');
+    const start=position??offsets[line]??0;
+    source.focus();
+    source.setSelectionRange(start,length?start+length:(offsets[line+1]??source.value.length+1)-1);
+    scrollToSource(start);
+    source.scrollIntoView({block:'nearest'});
   }
+  function status() {
+    const notice=$('notice'); notice.replaceChildren();
+    const positions=new Map();
+    for(const el of paper.querySelectorAll('.invalid,.missingMD,img')) {
+      if(el.closest('.continuationMD')) continue;
+      if(el.tagName==='IMG' && el.naturalWidth) continue;
+      const button=document.createElement('button');
+      let line=Number(el.closest('[data-src-line]')?.dataset.srcLine||0);
+      const needle=el.matches('.invalid')?el.textContent:'![';
+      const pos=source.value.indexOf(needle,positions.get(line)??offsets[line]??0);
+      if(pos>=0) {
+        positions.set(line,pos+needle.length);
+        while(offsets[line+1]<=pos) line++;
+      }
+      button.textContent=`${line+1} · ${t(el.matches('.invalid')?'有公式无法排版，已标红':'缺图')}`;
+      button.onclick=()=>el.matches('.invalid') && pos>=0?jump(line,pos,needle.length):jump(line);
+      notice.append(button);
+    }
+    return notice.childElementCount;
+  }
+  paper.addEventListener('load',status,true);
+  paper.addEventListener('error',status,true);
+  paper.ondblclick=e=>{
+    const el=e.target.closest('[data-src-line]');
+    if(el && !e.target.closest('table,a,input,img')) jump(+el.dataset.srcLine);
+  };
   // 公式与容器均使用未缩放的布局尺寸，避免窄屏缩放两次。
   function fit() {
-    for (const math of paper.querySelectorAll('.katex')) {
-      math.style.zoom = 1;
+    const list=paper.querySelectorAll('.katex');
+    for(const math of list) if(math.style.zoom) math.style.zoom='';
+    const changes=[];
+    for (const math of list) {
       const width = math.offsetWidth;
       const box = math.closest('td,th,li,blockquote') || paper;
       const css = getComputedStyle(box);
       const available = box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
-      if (width > available && available > 0) math.style.zoom = (available-1)/width;
+      if (width > available && available > 1) changes.push([math,(available-1)/width]);
     }
+    for(const [math,zoom] of changes) math.style.zoom=zoom;
   }
   const outline = $('outlineMD'), search = $('searchMD'), query = $('queryMD');
   const preview = paper.parentElement;
-  function followSource() {
+  let syncing;
+  function followSource(event) {
     if (!$('syncMD').checked || matchMedia('(max-width:850px)').matches) return;
-    const range = source.scrollHeight-source.clientHeight;
-    preview.scrollTop = range ? source.scrollTop/range*(preview.scrollHeight-preview.clientHeight) : 0;
+    const from=event?.target||source, to=from===source?preview:source;
+    if(syncing?.target===from && Math.abs(syncing.top-from.scrollTop)<1) {syncing=null;return;}
+    const range=from.scrollHeight-from.clientHeight;
+    if(range<=0) return;
+    to.scrollTop=from.scrollTop/range*(to.scrollHeight-to.clientHeight);
+    syncing={target:to,top:to.scrollTop};
   }
   // 目录只操作渲染结果，按标题顺序编号以区分同名章节。
   function updateDocument(headings) {
@@ -99,7 +154,7 @@
     if (plain) $('exportHTML').disabled = !source.value.trim();
     $('tocMD').disabled = !headings.length;
     paper.querySelector('.contentsMD')?.remove();
-    if (!$('tocMD').checked || !headings.length) return;
+    if ((!$('tocMD').checked && $('editionMD').value!=='book') || !headings.length) return;
     const toc = document.createElement('div');
     toc.className = 'contentsMD';
     headings.forEach((heading,i)=>{
@@ -150,6 +205,9 @@
     context.scrollLeft = 0;
     if (!show) return;
     source.setSelectionRange(start,end);
+    scrollToSource(start);
+  }
+  function scrollToSource(start) {
     // 搜索框保留焦点，滚动到匹配所在行（含自动折行）。
     const mirror = source.cloneNode(false);
     mirror.removeAttribute('id');
@@ -202,15 +260,68 @@
     } else if (e.key==='Escape' && !search.hidden) toggleFind(false);
     else if (e.key==='Enter' && e.target===query) locate(current+(e.shiftKey ? -1 : 1));
   });
+  // 全文解析以保留跨段脚注和引用；按顶层块复用未变化的 DOM。
+  let offsets=[],blocks=[];
+  function patchPreview(tokens,env) {
+    paper.querySelector('.contentsMD')?.remove();
+    const next=[];
+    let start=0;
+    for(let i=0;i<tokens.length;i++) {
+      const item=tokens[i];
+      if(item.map && item.nesting===1) item.attrSet('data-src-line',String(item.map[0]));
+      if((item.level>0 || item.nesting===1 || tokens[start].type==='footnote_block_open') && i<tokens.length-1) continue;
+      const chunk=tokens.slice(start,i+1);
+      start=i+1;
+      const html=md.renderer.render(chunk,md.options,env), line=chunk[0].map?.[0];
+      const old=blocks[next.length];
+      if(old?.html===html && old.line===line) {next.push(old);continue;}
+      const template=document.createElement('template');
+      template.innerHTML=html.trim();
+      const nodes=[...template.content.children];
+      if(line!=null) for(const el of nodes) el.dataset.srcLine=line;
+      paper.insertBefore(template.content,old?.nodes[0]||null);
+      old?.nodes.forEach(el=>el.remove());
+      next.push({html,line,nodes});
+    }
+    for(const old of blocks.slice(next.length)) old.nodes.forEach(el=>el.remove());
+    blocks=next;
+  }
   function render() {
+    // 打印分表只是投影，编辑表格始终使用整表的索引。
+    paper.querySelectorAll('.continuationMD').forEach(el=>el.remove());
+    paper.querySelectorAll('.dividedMD').forEach(el=>el.classList.remove('dividedMD'));
     md.options.breaks=$('breaksMD').checked;
     const env = {};
-    const tokens = md.parse(source.value,env);
-    paper.innerHTML = md.renderer.render(tokens,md.options,env);
+    offsets=[0];
+    for(const m of source.value.matchAll(/\n/g)) offsets.push(m.index+1);
+    const tokens = md.parse(classroom.project(source.value),env);
+    patchPreview(tokens,env);
+    classroom.decorate();
     tables.indexTables(tokens);
     paper.style.fontSize = $('size').value;
     mdLayout.scale();
-    $('printDoc').disabled = !source.value.trim();
+    const style=getComputedStyle(paper);
+    const available=paper.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    for(const table of paper.querySelectorAll('table')) {
+      const cols=table.rows[0].cells.length;
+      const cap=Math.max(2,Math.floor(available/80));
+      if(mdLayout.split() && cols>cap) {
+        table.classList.add('dividedMD');
+        for(let first=1;first<cols;first+=cap-1) {
+          const part=table.cloneNode(true);
+          part.className='continuationMD';part.style.fontSize='';
+          delete part.dataset.grid;part.removeAttribute('title');
+          for(const row of part.rows) for(let c=row.cells.length-1;c>0;c--) {
+            if(c<first||c>=first+cap-1) row.deleteCell(c);
+          }
+          table.before(part);
+        }
+      }
+      const width=available/cols;
+      table.style.fontSize=width<64?`${Math.max(9,Math.min(14,width/3))}px`:'';
+      table.classList.toggle('compactMD',width<64);
+    }
+    $('printDoc').disabled = !paper.children.length;
     if (!plain) document.fonts.ready.then(fit);
     sections();
     if (!search.hidden) scan(false,source.selectionStart);
@@ -278,32 +389,37 @@
       const text = await file.text();
       if (source.value && source.value !== source.defaultValue && !confirm(t('替换当前内容？'))) return;
       source.value = text;
+      source.dataset.name=file.name.replace(/\.[^.]+$/,'');
       render();
     } catch { $('notice').textContent = t('无法读取文件'); }
   };
   function download(content,type,name) {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
-    link.download = name;
+    const base=source.dataset.name || paper.querySelector('h1,h2,h3')?.textContent || 'moge';
+    const safe=base.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,90).trim().replace(/[. ]+$/,'')||'moge';
+    link.download = safe+name.slice(name.lastIndexOf('.'));
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   }
   $('save').onclick = () => download(source.value,'text/markdown','moge.md');
   $('tocMD').onchange = render;
   source.addEventListener('scroll',followSource);
+  preview.addEventListener('scroll',followSource);
   $('syncMD').onchange = ()=>{followSource();remember();};
   if (plain) {
     $('exportHTML').onclick = () => {
+      render();
       const title = escape(paper.querySelector('h1,h2,h3')?.textContent || 'Markdown');
       const html = `<!doctype html><html lang="${escape(document.documentElement.lang)}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
 <title>${title}</title><style>
 body{max-width:46em;margin:auto;padding:4%;font:1rem/1.75 system-ui;color:#202622;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;background:#f4f6f5;padding:1em}table{border-collapse:collapse;width:100%;table-layout:fixed}
 th,td{border:1px solid #939c99;padding:.35em .65em}tr{break-inside:avoid}thead{display:table-header-group;break-inside:avoid;break-after:avoid}
 blockquote,.contentsMD{border-left:3px solid #879891;padding-left:1em;margin:1em 0}
-.contentsMD a{display:block;color:#126851}.cut{break-before:page}
+.contentsMD a{display:block;color:#126851}.cut{break-before:page}.compactMD :is(td,th){padding:.3em 1px}
 .flowMD{display:block;width:100%;max-height:70vh;break-inside:avoid}.taskItem{list-style:none}
 ${mdLayout.css()}@media print{body{padding:0;max-width:none}}
 </style></head><body>${exportPaper(paper)}</body></html>`;
@@ -311,22 +427,28 @@ ${mdLayout.css()}@media print{body{padding:0;max-width:none}}
     };
   }
   $('printDoc').onclick = async () => {
+    render();
+    await Promise.all([...paper.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
     await document.fonts.ready;
+    if(status() && !confirm(t('仍要打印？'))) return;
+    fit();
     window.print();
   };
   window.addEventListener('resize',fit);
   window.addEventListener('beforeprint',fit);
   window.addEventListener('afterprint',()=>requestAnimationFrame(fit));
   const tables=tableEditor(source,paper,render);
+  const classroom=setupClassroom(source,paper,render);
   const remember=extendMarkdown({md,source,paper,block,render,download});
-  source.oninput = $('size').onchange = $('breaksMD').onchange = render;
+  source.oninput=e=>{if(!e.isComposing) render();};
+  source.addEventListener('compositionend',render);
+  $('size').onchange = $('breaksMD').onchange = render;
   function translateTools() {
     document.querySelectorAll('.mdTools button').forEach(btn=>btn.setAttribute('aria-label',btn.title));
-    sections();
-    status();
+    if(document.body.dataset.view==='preview') $('viewMD').textContent='Markdown';
+    render();
   }
   document.addEventListener('moge-language',translateTools);
   translateTools();
   ToolNav.current = () => plain ? 'markdown-editor' : 'markdown';
-  render();
 })();

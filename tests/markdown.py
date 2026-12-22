@@ -259,6 +259,146 @@ After'''
             assert [word for p in pdf for word in p.get_text().split() if word.startswith('ID')]==[f'ID{i:03}' for i in range(120)]
             print(name,len(pdf),'pages, 120 table rows')
     assert table_pages[0]==table_pages[1],table_pages
+    # 同一原稿四版输出：教师注释不能借目录、脚注或导出 HTML 泄漏。
+    page.set_viewport_size({'width':1280,'height':820})
+    for name in ['markdown-editor.html','markdown.html']:
+        page.goto((root/name).as_uri())
+        page.select_option('#language','zh-CN')
+        page.fill('#source','')
+        page.click('[data-icon=table]')
+        def paste(data):
+            page.eval_on_selector('#tableMD input:focus','''(el,text)=>{
+              const data=new DataTransfer();data.setData('text/plain',text);
+              el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+            }''',data)
+        text='Name\tNote\tID\r\nLee\t"one\r\ntwo ""ok"" | $x$"\t\r\n'
+        page.once('dialog',lambda d:d.dismiss());paste(text)
+        assert page.input_value('#tableMD input:focus')!='Name'
+        paste('Name\tNote\nLee\t"bad\nline')
+        assert page.input_value('#tableMD input:focus')!='Name'
+        page.once('dialog',lambda d:d.accept());paste(text)
+        page.click('#tableMD .btn')
+        assert 'Lee | one two "ok" \\| $x$ |  |' in page.input_value('#source')
+        page.click('#undoMD');assert page.input_value('#source')==''
+        page.fill('#source',r'''`![](code.png)`
+
+![](https://example.invalid/image.png)
+
+$\badcommand{x}$
+
+$\badcommand{x}$''')
+        assert page.locator('#notice button').count()==(1 if name=='markdown-editor.html' else 3)
+        page.click('#notice button:first-child')
+        assert page.eval_on_selector('#source','s=>s.value.slice(s.selectionStart,s.selectionEnd)').startswith('![]')
+        page.evaluate('()=>{window.printed=0;window.print=()=>window.printed++}')
+        with page.expect_event('dialog') as prompt:
+            page.once('dialog',lambda d:d.dismiss());page.click('#printDoc')
+        assert prompt.value.type=='confirm'
+        assert not page.evaluate('window.printed')
+        if name=='markdown.html':
+            page.fill('#source',r'$\badcommand{x}$ and $\badcommand{x}$')
+            page.locator('#notice button').last.click()
+            assert page.eval_on_selector('#source',r"s=>s.selectionStart===s.value.lastIndexOf('\\badcommand')")
+        exam='''# Exam
+
+## ChapterA
+
+:::question 3 lines
+Alpha
+:::answer
+SecretOne[^a]
+
+[^a]: HiddenNote
+:::analysis
+## SecretTwo
+:::score
+SecretThree
+:::end
+
+## ChapterB
+
+:::question 2 blank
+Beta
+:::answer
+SecretFour
+:::end'''
+        page.fill('#source',exam);page.check('#tocMD')
+        for mode in ['teacher','student','book','review']:
+            page.select_option('#editionMD',mode)
+            if mode=='review':
+                page.locator('#pickerMD input').first.uncheck();page.click('#pickerMD button')
+            with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as pdf:
+                pages=[p.get_text() for p in pdf];text=''.join(pages)
+                assert 'Beta' in text and ('Alpha' in text)==(mode!='review'),text
+                if mode=='teacher':
+                    assert all(word in text for word in ('SecretOne','SecretTwo','SecretThree','SecretFour','HiddenNote')),text
+                else:
+                    assert 'Secret' not in text and 'HiddenNote' not in text,text
+                    assert page.locator('.spaceMD').count()==(1 if mode=='review' else 2)
+                if mode=='book':assert len(pdf)>=3 and 'Alpha' in pages[-2] and 'Beta' in pages[-1],pages
+            if mode=='student' and name=='markdown-editor.html':
+                with page.expect_download() as out:page.click('#exportHTML')
+                assert 'Secret' not in out.value.path().read_text('utf8')
+        assert page.input_value('#source')==exam
+        page.select_option('#editionMD','raw')
+        page.fill('#source','')
+        picture={'name':'diagram.png','mimeType':'image/png','buffer':page.screenshot(clip={'x':0,'y':0,'width':64,'height':64})}
+        page.set_input_files('#uploadMD',picture)
+        page.wait_for_function('()=>paper.querySelector("img")?.naturalWidth===64')
+        page.click('#paper img');page.fill('#photoMD input','40');page.click('#photoMD [value=ok]')
+        page.wait_for_function('()=>paper.querySelector("img")?.style.width==="40%"')
+        page.click('#paper img')
+        with page.expect_file_chooser() as chooser:page.click('#photoMD [value=replace]')
+        picture['buffer']=page.screenshot(clip={'x':0,'y':0,'width':90,'height':64})
+        chooser.value.set_files(picture)
+        page.wait_for_function('()=>paper.querySelector("img")?.naturalWidth===90')
+        page.click('#paper img');page.click('#photoMD [value=remove]')
+        page.wait_for_function('()=>!paper.querySelector("img")')
+        assert not page.input_value('#source')
+        page.fill('#source','姓名|'+'|'.join('科目'+str(i) for i in range(16))+'\n'+'|'.join(['---']*17)+'\nAlice|'+'|'.join(str(i) for i in range(16)))
+        page.click('#layoutMD');page.check('#splitMD');page.fill('#headerMD','TestSheet');page.click('#pageMD .btn')
+        parts=page.locator('.continuationMD').count()
+        assert parts>=2
+        with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as pdf:
+            text=''.join(p.get_text() for p in pdf)
+            assert text.count('Alice')==parts and 'TestSheet' in text,text
+        page.set_viewport_size({'width':320,'height':720})
+        page.click('#viewMD');assert not page.is_visible('#source') and page.is_visible('#paper')
+        page.click('#viewMD');assert page.is_visible('#source') and not page.is_visible('#paper')
+        page.set_viewport_size({'width':1280,'height':820})
+        page.fill('#source','# Draft')
+        with page.expect_download() as saved:page.click('#save')
+        assert saved.value.suggested_filename=='Draft.md'
+        page.evaluate('''()=>{window.print=()=>window.snapshot=paper.textContent;
+            source.value='# Newest';source.dispatchEvent(new Event('input'));printDoc.click()}''')
+        page.wait_for_function('()=>window.snapshot?.includes("Newest")')
+        page.fill('#source','# Draft')
+        page.click('#moreMD');page.check('#localMD');page.reload()
+        assert page.input_value('#source')=='# Draft'
+        page.click('#moreMD');page.uncheck('#localMD');page.reload()
+        assert page.input_value('#source')!='# Draft'
+        page.evaluate('()=>{Storage.prototype.setItem=()=>{throw Error("quota")}}')
+        page.click('#moreMD');page.check('#localMD')
+        assert page.inner_text('#savedMD')=='草稿存储失败'
+        page.uncheck('#localMD');page.reload()
+        if name=='markdown.html':
+            page.fill('#source','$abc$');page.eval_on_selector('#source','s=>s.setSelectionRange(1,4)')
+            page.click('#symbolsMD');page.fill('#mathMD input','分数');page.click('#mathMD button[title]')
+            assert page.input_value('#source')==r'$\frac{abc}{□}$'
+            page.click('#undoMD');assert page.input_value('#source')=='$abc$'
+        # 同步耗时与两帧可见延迟分开记录，首段 DOM 必须复用。
+        for n,distinct in [(20,False),(200,False),(200,True)]:
+            times=page.eval_on_selector('#source',r'''async (s,[n,distinct])=>{
+              s.value=Array.from({length:n},(_,i)=>`## 习题\n\n计算 $x^2+${distinct?i:1}$ 的值。\n\n`).join('');
+              const run=()=>s.dispatchEvent(new Event('input')), frame=()=>new Promise(requestAnimationFrame);
+              run();await frame();await frame();const first=paper.firstElementChild, times=[];
+              for(let i=0;i<9;i++){
+                s.value+='a';const t=performance.now();run();const sync=performance.now()-t;
+                await frame();await frame();times.push([sync,performance.now()-t]);
+                if(first!==paper.firstElementChild||paper.lastElementChild.textContent!=='a'.repeat(i+1))throw Error('stale');
+              }return times;
+            }''',[n,distinct])
+            print(name,n,distinct,'sync / two frames (ms)',[round(sorted(v)[4],1) for v in zip(*times)])
     assert not errors, errors
     browser.close()
     print('Markdown offline, eight languages and two-page A4 PDF passed')

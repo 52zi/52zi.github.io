@@ -34,6 +34,8 @@ function flowDiagram(text, escape) {
 
 function exportPaper(paper) {
   const copy=paper.cloneNode(true);
+  copy.querySelectorAll('.dividedMD').forEach(el=>el.remove());
+  copy.querySelectorAll('[data-src-line]').forEach(el=>delete el.dataset.srcLine);
   copy.querySelectorAll('table[data-grid]').forEach(el=>{delete el.dataset.grid;el.removeAttribute('title');});
   copy.querySelectorAll('input[type=checkbox]').forEach(el=>el.replaceWith(el.checked?'☑ ':'☐ '));
   return copy.outerHTML;
@@ -89,7 +91,7 @@ function extendMarkdown({md,source,paper,block,render,download}) {
   };
   $('newMD').onclick=()=>{
     if(source.value && !confirm(t('替换当前内容？'))) return;
-    source.value=''; source.focus(); render();
+    delete source.dataset.name; source.value=''; source.focus(); render();
   };
   $('copyMD').onclick=async()=>{
     try { await navigator.clipboard.writeText(source.value); $('notice').textContent=t('已复制'); }
@@ -97,6 +99,7 @@ function extendMarkdown({md,source,paper,block,render,download}) {
   };
   $('txtMD').onclick=()=>{
     const copy=paper.cloneNode(true);
+    copy.querySelectorAll('.continuationMD').forEach(el=>el.remove());
     copy.querySelectorAll('.katex').forEach(el=>el.replaceWith(el.querySelector('annotation')?.textContent||''));
     copy.querySelectorAll('.flowMD').forEach(el=>el.replaceWith(el.querySelector('title').textContent));
     copy.querySelectorAll('input').forEach(el=>el.replaceWith(el.checked?'[x] ':'[ ] '));
@@ -118,23 +121,34 @@ function extendMarkdown({md,source,paper,block,render,download}) {
 
   // 只在主动勾选后暂存，两个入口的原稿与排版独立恢复。
   const key='moge.markdown:'+location.pathname;
-  const draft=$('draftMD');
+  const draft=$('draftMD'), local=$('localMD'), saved=$('savedMD');
   const options=['tocMD','syncMD','breaksMD'];
-  const storageError=()=>{$('notice').textContent=t('草稿存储失败');};
+  const storageError=()=>{saved.textContent=t('草稿存储失败');};
+  saved.textContent=t('未保存');
   try {
-    const data=JSON.parse(sessionStorage.getItem(key));
+    const tab=sessionStorage.getItem(key);
+    const data=JSON.parse(tab||localStorage.getItem(key));
     if(typeof data?.text==='string') {
       source.value=data.text;
       if([...$('size').options].some(o=>o.value===data.size)) $('size').value=data.size;
       for(const id of options) $(id).checked=!!data[id];
       mdLayout.restore(data.layout);
-      draft.checked=true;
+      if(data.name) source.dataset.name=data.name;
+      (tab?draft:local).checked=true;
     }
   } catch { storageError(); }
-  draft.onchange=()=>{
-    if(draft.checked) return remember();
-    try { sessionStorage.removeItem(key); }
-    catch { draft.checked=true; storageError(); }
+  for(const option of [draft,local]) option.onchange=()=>{
+    const other=option===draft?local:draft;
+    try {
+      if(option.checked) {
+        other.checked=false;
+        if(!remember()) return;
+        (option===draft?localStorage:sessionStorage).removeItem(key);
+      } else {
+        (option===draft?sessionStorage:localStorage).removeItem(key);
+        saved.textContent=t('未保存');
+      }
+    } catch { storageError(); }
   };
   // textarea 的 setRangeText 不进入浏览器撤销栈，统一记录输入和工具命令。
   const history=[];
@@ -151,10 +165,14 @@ function extendMarkdown({md,source,paper,block,render,download}) {
     }
     $('undoMD').disabled=index<=0;
     $('redoMD').disabled=index>=history.length-1;
-    if(!draft.checked) return;
-    const data={text:source.value,size:$('size').value,layout:mdLayout.state()};
+    if(!draft.checked && !local.checked) return;
+    const data={text:source.value,name:source.dataset.name,size:$('size').value,layout:mdLayout.state()};
     for(const id of options) data[id]=$(id).checked;
-    try { sessionStorage.setItem(key,JSON.stringify(data)); }
+    try {
+      (local.checked?localStorage:sessionStorage).setItem(key,JSON.stringify(data));
+      saved.textContent=t(local.checked?'已保存到设备':'已暂存');
+      return true;
+    }
     catch { storageError(); }
   }
   function move(delta) {

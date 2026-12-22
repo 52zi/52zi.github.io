@@ -28,6 +28,7 @@ function tableEditor(source,paper,render) {
     if(starts.length) for(const m of source.value.matchAll(/\n/g)) offsets.push(m.index+1);
     tables=[];
     paper.querySelectorAll('table').forEach((el,i)=>{
+      delete el.dataset.grid;
       const node=starts[i];
       if(node?.level!==0 || !node.map) return;
       const [first,last]=node.map;
@@ -132,16 +133,24 @@ function tableEditor(source,paper,render) {
     const text=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n').replace(/\n$/,'');
     if(!/[\t\n]/.test(text)) return;
     e.preventDefault();
-    const data=text.split('\n').map(line=>line.split('\t'));
+    const {data,errors}=Papa.parse(text,{delimiter:'\t',newline:'\n',preview:501});
+    if(errors.length || !data.length || data.some(line=>line.length!==data[0].length)) {
+      dialog.querySelector('[role=status]').textContent=t('表格格式错误');return;
+    }
     const width=data.reduce((n,line)=>Math.max(n,col+line.length),align.length);
     const height=Math.max(rows.length,row+data.length);
     if(!allowed(height,width)) {
       dialog.querySelector('[role=status]').textContent=t('超出表格编辑范围');return;
     }
+    // 先确认再扩容；Markdown 管道表不支持单元格内换行。
+    if(text.includes('"') || data.length>10 || width>8) {
+      const sample=data.slice(0,5).map(line=>line.map(v=>JSON.stringify(v.slice(0,50))).join(' | ')).join('\n');
+      if(!confirm(`${data.length} × ${data[0].length}\n${sample}\n${t('粘贴并将单元格内换行转为空格？')}`)) return;
+    }
     while(align.length<width) align.push('');
     while(rows.length<height) rows.push([]);
     for(const line of rows) while(line.length<width) line.push('');
-    data.forEach((line,r)=>line.forEach((value,c)=>{rows[row+r][col+c]=value;}));
+    data.forEach((line,r)=>line.forEach((value,c)=>{rows[row+r][col+c]=value.replace(/\n/g,' ');}));
     draw();
   };
   $('cancelTableMD').onclick=()=>dialog.close();

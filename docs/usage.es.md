@@ -64,6 +64,8 @@ El [editor Markdown estándar](https://moge.i-dz.com/markdown-editor.html) permi
 
 Pegue o importe texto UTF-8 en el [editor Markdown](https://moge.i-dz.com/markdown.html). Use `$x^2$` en el texto o `$$…$$` en una línea aparte. Inserte saltos de página e imprima en PDF. Guarde el original en `.md`.
 
+Use Insertar pregunta para reservar espacio. Elija Alumno, Docente, Cuaderno o Repaso antes de imprimir. Comparta el PDF del alumno: el original incluye respuestas e imágenes. Puede guardar el borrador en el dispositivo desde Más herramientas. Desmarque la opción para borrarlo.
+
 ## Imprimir o guardar en PDF
 
 El formato inicial es A4 vertical. También puedes elegir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter o Legal. Al cambiar el tamaño o la orientación se vuelven a distribuir las páginas y se muestra la primera.

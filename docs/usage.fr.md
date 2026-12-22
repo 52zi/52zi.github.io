@@ -64,6 +64,8 @@ L’[éditeur Markdown standard](https://moge.i-dz.com/markdown-editor.html) per
 
 Collez ou importez du texte UTF-8 dans [l’éditeur Markdown](https://moge.i-dz.com/markdown.html). Utilisez `$x^2$` dans le texte ou `$$…$$` sur une ligne séparée. Ajoutez des sauts de page et imprimez en PDF. Enregistrez la source en `.md`.
 
+Insérez une question et réservez des lignes de réponse. Choisissez Élève, Enseignant, Cahier ou Révision avant l’impression. Partagez le PDF élève : la source contient les réponses et les images. Dans les outils supplémentaires, décochez le stockage local pour effacer le brouillon.
+
 ## Imprimer ou enregistrer au format PDF
 
 Le format initial est A4 portrait. Vous pouvez aussi choisir A3, A5, B5 (176 × 250 mm), 16K (184 × 260 mm), Letter ou Legal. Tout changement de format ou d’orientation recalcule la pagination et réaffiche la première page.
